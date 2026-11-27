@@ -123,45 +123,45 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="min-h-screen silk-overlay">
-      <section key="contact-hero" className="px-4 py-10 sm:py-20">
+    <div className="min-h-screen silk-overlay overflow-x-clip">
+      <section key="contact-hero" className="px-4 py-6 sm:py-14 lg:py-16">
         <div className="mx-auto max-w-7xl">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
-            className="overflow-hidden rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_top,rgba(212,175,55,0.16),transparent_30%),linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] p-[1px]"
+            transition={{ duration: 0.45 }}
+            className="overflow-hidden rounded-2xl sm:rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_top,rgba(212,175,55,0.16),transparent_30%),linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] p-[1px]"
           >
-            <div className="grid gap-0 rounded-[calc(2rem-1px)] bg-black/75 lg:grid-cols-[1.02fr_0.98fr]">
-              <div className="p-6 sm:p-10 md:p-12 lg:p-14">
-                <span className="inline-flex rounded-full border border-gold/25 bg-gold/10 px-4 py-1.5 text-[10px] sm:px-5 sm:py-2 sm:text-xs uppercase tracking-[0.32em] text-gold">
+            <div className="grid gap-0 rounded-[calc(1rem-1px)] sm:rounded-[calc(2rem-1px)] bg-black/75 lg:grid-cols-[1.02fr_0.98fr]">
+              <div className="p-5 sm:p-9 md:p-11 lg:p-12">
+                <span className="inline-flex rounded-full border border-gold/25 bg-gold/10 px-3 py-1 text-[10px] sm:px-4 sm:py-1.5 sm:text-xs uppercase tracking-[0.26em] text-gold">
                   Contact {storeSettings.storeName}
                 </span>
-                <h1 className="mt-4 sm:mt-6 font-playfair text-3xl sm:text-5xl font-bold leading-tight text-white md:text-7xl">
+                <h1 className="mt-3 sm:mt-5 font-playfair text-2xl sm:text-4xl font-bold leading-tight text-white md:text-6xl">
                   Let&apos;s help you find the right skincare direction.
                 </h1>
-                <p className="mt-4 sm:mt-6 max-w-2xl text-sm sm:text-lg leading-relaxed sm:leading-8 text-gray-300">
+                <p className="mt-3 sm:mt-5 max-w-2xl text-xs sm:text-base leading-relaxed sm:leading-7 text-gray-300">
                   Reach out for product guidance, order help, partnership enquiries, or anything
                   else related to your {storeSettings.storeName} experience.
                 </p>
-                <div className="mt-6 sm:mt-8 flex flex-wrap gap-3 sm:gap-4">
+                <div className="mt-5 sm:mt-7 flex flex-wrap gap-2.5 sm:gap-3.5">
                   <Link
                     href="/products"
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold via-gold-light to-gold px-5 py-3 text-sm sm:px-7 sm:py-4 sm:text-base font-semibold text-black transition-opacity hover:opacity-90"
+                    className="inline-flex h-9 sm:h-11 items-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-r from-gold via-gold-light to-gold px-4 sm:px-6 text-xs sm:text-sm font-semibold text-black transition-opacity hover:opacity-90"
                   >
                     Shop Collection
-                    <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
+                    <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </Link>
                   <Link
                     href="/terms"
-                    className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-5 py-3 text-sm sm:px-7 sm:py-4 sm:text-base text-white transition-colors hover:border-gold/30 hover:text-gold"
+                    className="inline-flex h-9 sm:h-11 items-center rounded-full border border-white/15 bg-white/[0.04] px-4 sm:px-6 text-xs sm:text-sm text-white transition-colors hover:border-gold/30 hover:text-gold"
                   >
                     View Terms
                   </Link>
                 </div>
               </div>
 
-              <div className="relative min-h-[280px] sm:min-h-[360px]">
+              <div className="relative min-h-[200px] sm:min-h-[340px]">
                 <Image
                   src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1400&h=1400&fit=crop&auto=format"
                   alt="Luxury contact editorial visual"
@@ -171,10 +171,10 @@ export default function ContactPage() {
                   priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-8">
-                  <div className="rounded-[1.5rem] border border-white/10 bg-black/45 p-4 sm:p-6 backdrop-blur-xl">
-                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-gold/70">Customer Care</p>
-                    <p className="mt-2 sm:mt-3 font-playfair text-xl sm:text-3xl text-white">
+                <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-7">
+                  <div className="rounded-xl sm:rounded-[1.5rem] border border-white/10 bg-black/50 p-3.5 sm:p-5 backdrop-blur-xl">
+                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-gold/80">Customer Care</p>
+                    <p className="mt-1.5 sm:mt-2 font-playfair text-base sm:text-2xl text-white">
                       Premium support for orders, routines, and beauty questions.
                     </p>
                   </div>
@@ -185,14 +185,14 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section key="contact-details" className="px-4 py-8 sm:py-10">
-        <div className="mx-auto max-w-7xl grid gap-8 lg:grid-cols-[0.92fr_1.08fr]">
+      <section key="contact-details" className="px-4 py-6 sm:py-12">
+        <div className="mx-auto max-w-7xl grid gap-5 sm:gap-8 lg:grid-cols-[0.92fr_1.08fr]">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
-            className="space-y-4 sm:space-y-6"
+            transition={{ duration: 0.4 }}
+            className="space-y-3 sm:space-y-5"
           >
             {contactDetails.map((item, index) => {
               const Icon = item.icon
@@ -200,34 +200,34 @@ export default function ContactPage() {
               return (
                 <motion.div
                   key={item.title}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.4, delay: index * 0.06 }}
-                  className="glass rounded-[1.75rem] p-5 sm:p-7"
+                  transition={{ duration: 0.35, delay: index * 0.05 }}
+                  className="glass rounded-2xl sm:rounded-[1.75rem] p-4 sm:p-6"
                 >
-                  <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/20 bg-gold/10 text-gold">
-                      <Icon className="h-5 w-5" />
+                  <div className="flex items-start gap-3 sm:gap-4">
+                    <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full border border-gold/20 bg-gold/10 text-gold">
+                      <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                     </div>
-                    <div>
-                      <h2 className="font-playfair text-xl sm:text-2xl text-white">{item.title}</h2>
-                      <p className="mt-1 sm:mt-2 text-white/90 text-sm sm:text-base">{item.value}</p>
-                      <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm leading-relaxed sm:leading-7 text-gray-400">{item.description}</p>
+                    <div className="min-w-0">
+                      <h2 className="font-playfair text-lg sm:text-2xl text-white">{item.title}</h2>
+                      <p className="mt-0.5 sm:mt-1.5 text-white/90 text-xs sm:text-base break-words">{item.value}</p>
+                      <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm leading-relaxed text-gray-400">{item.description}</p>
                     </div>
                   </div>
                 </motion.div>
               )
             })}
 
-            <div className="glass rounded-[1.75rem] p-5 sm:p-7">
-              <h3 className="font-playfair text-xl sm:text-2xl text-white">Follow the brand</h3>
-              <div className="mt-4 sm:mt-5 flex flex-wrap gap-2.5 sm:gap-3">
+            <div className="glass rounded-2xl sm:rounded-[1.75rem] p-4 sm:p-6">
+              <h3 className="font-playfair text-lg sm:text-2xl text-white">Follow the brand</h3>
+              <div className="mt-3 sm:mt-4 flex flex-wrap gap-2">
                 <a
                   href={brandSettings.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs sm:px-5 sm:py-3 sm:text-sm text-gray-300 transition-colors hover:border-gold/30 hover:text-gold"
+                  className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs sm:px-5 sm:py-2.5 sm:text-sm text-gray-300 transition-colors hover:border-gold/30 hover:text-gold"
                 >
                   Instagram
                 </a>
@@ -235,13 +235,13 @@ export default function ContactPage() {
                   href={brandSettings.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs sm:px-5 sm:py-3 sm:text-sm text-gray-300 transition-colors hover:border-gold/30 hover:text-gold"
+                  className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs sm:px-5 sm:py-2.5 sm:text-sm text-gray-300 transition-colors hover:border-gold/30 hover:text-gold"
                 >
                   Facebook
                 </a>
                 <a
                   href="#"
-                  className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs sm:px-5 sm:py-3 sm:text-sm text-gray-300 transition-colors hover:border-gold/30 hover:text-gold"
+                  className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs sm:px-5 sm:py-2.5 sm:text-sm text-gray-300 transition-colors hover:border-gold/30 hover:text-gold"
                 >
                   TikTok
                 </a>
@@ -250,43 +250,43 @@ export default function ContactPage() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 16 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.05 }}
-            className="glass rounded-[2rem] p-6 sm:p-8 md:p-10"
+            transition={{ duration: 0.4, delay: 0.05 }}
+            className="glass rounded-2xl sm:rounded-[2rem] p-5 sm:p-8 md:p-10"
           >
             <h2 className="font-playfair text-2xl sm:text-4xl font-bold text-white">
               Send us a message
             </h2>
-            <p className="mt-3 sm:mt-4 text-xs sm:text-base text-gray-400">
+            <p className="mt-2 sm:mt-3 text-xs sm:text-base text-gray-400">
               Tell us what you need and we will get back to you as soon as possible.
             </p>
 
-            <form onSubmit={handleSubmit} className="mt-6 sm:mt-8 space-y-4 sm:space-y-6">
-              <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
+            <form onSubmit={handleSubmit} className="mt-5 sm:mt-7 space-y-3.5 sm:space-y-5">
+              <div className="grid gap-3.5 sm:gap-5 md:grid-cols-2">
                 <div>
-                  <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5 sm:mb-2">
+                  <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">
                     Your Name
                   </label>
                   <input
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full rounded-full border border-white/10 bg-black/50 px-5 py-3 text-sm sm:px-6 sm:py-4 focus:outline-none focus:border-gold transition-colors"
+                    className="w-full h-10 sm:h-12 rounded-full border border-white/10 bg-black/50 px-4 sm:px-5 text-xs sm:text-sm text-white focus:outline-none focus:border-gold transition-colors"
                     placeholder="Your name"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5 sm:mb-2">
+                  <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">
                     Email Address
                   </label>
                   <input
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full rounded-full border border-white/10 bg-black/50 px-5 py-3 text-sm sm:px-6 sm:py-4 focus:outline-none focus:border-gold transition-colors"
+                    className="w-full h-10 sm:h-12 rounded-full border border-white/10 bg-black/50 px-4 sm:px-5 text-xs sm:text-sm text-white focus:outline-none focus:border-gold transition-colors"
                     placeholder="your@email.com"
                     required
                   />
@@ -294,28 +294,28 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5 sm:mb-2">
+                <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">
                   Subject
                 </label>
                 <input
                   type="text"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  className="w-full rounded-full border border-white/10 bg-black/50 px-5 py-3 text-sm sm:px-6 sm:py-4 focus:outline-none focus:border-gold transition-colors"
+                  className="w-full h-10 sm:h-12 rounded-full border border-white/10 bg-black/50 px-4 sm:px-5 text-xs sm:text-sm text-white focus:outline-none focus:border-gold transition-colors"
                   placeholder="How can we help?"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5 sm:mb-2">
+                <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">
                   Message
                 </label>
                 <textarea
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  rows={5}
-                  className="w-full rounded-[1.5rem] border border-white/10 bg-black/50 px-5 py-3 text-sm sm:px-6 sm:py-4 focus:outline-none focus:border-gold transition-colors resize-none"
+                  rows={4}
+                  className="w-full rounded-2xl border border-white/10 bg-black/50 px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-gold transition-colors resize-none"
                   placeholder="Tell us more..."
                   required
                 />
@@ -324,14 +324,14 @@ export default function ContactPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold via-gold-light to-gold px-6 py-3 text-sm sm:px-8 sm:py-4 sm:text-base font-bold text-black transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="inline-flex h-10 sm:h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold via-gold-light to-gold px-6 text-xs sm:text-sm font-bold text-black transition-opacity hover:opacity-90 disabled:opacity-50"
               >
                 {isSubmitting ? (
                   'Sending...'
                 ) : (
                   <>
                     Send Message
-                    <Send className="w-4 h-4 sm:w-5 sm:h-5" />
+                    <Send className="w-4 h-4" />
                   </>
                 )}
               </button>

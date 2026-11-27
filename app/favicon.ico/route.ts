@@ -1,3 +1,5 @@
+import fs from 'fs'
+import path from 'path'
 import { NextResponse } from 'next/server'
 import { connectDB } from '@/lib/db/connect'
 import StoreData from '@/lib/db/models/store-data'
@@ -9,7 +11,10 @@ export async function GET() {
     if (process.env.MONGODB_URI) {
       await connectDB()
       const faviconDoc = await StoreData.findOne({ key: 'favicon' }).lean()
-      let faviconUrl = faviconDoc?.data && typeof faviconDoc.data === 'string' ? faviconDoc.data.trim() : null
+      let faviconUrl =
+        faviconDoc?.data && typeof faviconDoc.data === 'string'
+          ? faviconDoc.data.trim()
+          : null
 
       if (!faviconUrl) {
         const brandDoc = await StoreData.findOne({ key: 'brand_settings' }).lean()
@@ -27,21 +32,38 @@ export async function GET() {
             return new NextResponse(arrayBuffer, {
               headers: {
                 'Content-Type': contentType,
-                'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400',
+                'Cache-Control':
+                  'public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400',
               },
             })
           }
         } catch (fetchErr) {
           console.error('Failed to proxy uploaded favicon image:', fetchErr)
         }
-        return NextResponse.redirect(faviconUrl)
       }
     }
   } catch (error) {
     console.error('Error serving dynamic favicon.ico:', error)
   }
 
-  // Fallback to static default icon if no custom uploaded favicon exists in DB
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://castleofprincess.com'
-  return NextResponse.redirect(new URL('/icon.svg', baseUrl))
+  // Serve our local multi-resolution ICO binary directly
+  try {
+    const icoPath = path.join(process.cwd(), 'public', 'favicon.ico')
+    const icoBuffer = fs.readFileSync(icoPath)
+    return new NextResponse(icoBuffer, {
+      headers: {
+        'Content-Type': 'image/x-icon',
+        'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800',
+      },
+    })
+  } catch {
+    const pngPath = path.join(process.cwd(), 'public', 'icon.png')
+    const pngBuffer = fs.readFileSync(pngPath)
+    return new NextResponse(pngBuffer, {
+      headers: {
+        'Content-Type': 'image/png',
+        'Cache-Control': 'public, max-age=86400',
+      },
+    })
+  }
 }

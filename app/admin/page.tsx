@@ -71,10 +71,18 @@ export default function AdminDashboard() {
   const [lowStockSearch, setLowStockSearch] = useState('')
 
   useEffect(() => {
-    setProducts(getAdminProducts())
-    setOrders(getAdminOrders())
-    setCustomers(getAdminCustomers())
-    setIsLoaded(true)
+    const loadDashboardData = () => {
+      setProducts(getAdminProducts())
+      setOrders(getAdminOrders())
+      setCustomers(getAdminCustomers())
+      setIsLoaded(true)
+    }
+
+    loadDashboardData()
+    window.addEventListener('cop:syncComplete', loadDashboardData)
+    return () => {
+      window.removeEventListener('cop:syncComplete', loadDashboardData)
+    }
   }, [])
 
   // Revenue chart data
@@ -194,7 +202,7 @@ export default function AdminDashboard() {
     // Mocking traffic based on customer/order counts so we get realistic ratios
     const currentVisits = totalCustomers * 20 + totalOrders * 5 + 50
     const prevVisits = prevCustomers * 20 + prevOrders * 5 + 50
-    
+
     const conversionRate = currentVisits === 0 ? 0 : Math.round((totalOrders / currentVisits) * 1000) / 10
     const prevConversionRate = prevVisits === 0 ? 0 : Math.round((prevOrders / prevVisits) * 1000) / 10
 
@@ -238,7 +246,7 @@ export default function AdminDashboard() {
   }, [products])
 
   const topProductsToShow = useMemo(() => {
-    return sortedTopProducts.slice(0, 10)
+    return sortedTopProducts.slice(0, 6)
   }, [sortedTopProducts])
 
   // Low stock products (quantity <= 10)
@@ -275,7 +283,7 @@ export default function AdminDashboard() {
         }
       />
 
-      <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-6 sm:mb-8 grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
         {dynamicMetrics.map((stat, index) => {
           const iconMap = [DollarSign, ShoppingBag, Users, TrendingUp]
           const Icon = iconMap[index]
@@ -296,7 +304,7 @@ export default function AdminDashboard() {
         })}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <AdminPanel
           title="Revenue Overview"
           description="Visual analysis of store sales income by day, month, or year."
@@ -306,11 +314,10 @@ export default function AdminDashboard() {
                 <button
                   key={type}
                   onClick={() => setRevenueFilter(type)}
-                  className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all ${
-                    revenueFilter === type
+                  className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all ${revenueFilter === type
                       ? 'bg-gold text-black shadow-md'
                       : 'text-gray-400 hover:text-white'
-                  }`}
+                    }`}
                 >
                   {type}
                 </button>
@@ -368,22 +375,39 @@ export default function AdminDashboard() {
           action={
             <button
               onClick={() => setShowTopProductsModal(true)}
-              className="text-sm text-gold hover:underline bg-transparent border-none cursor-pointer"
+              className="text-xs sm:text-sm font-medium text-gold hover:text-gold-light hover:underline bg-transparent border-none cursor-pointer whitespace-nowrap"
             >
               View all
             </button>
           }
         >
-          <div className="space-y-4">
+          <div className="space-y-2.5">
             {topProductsToShow.map((product, i) => (
-              <div key={product.id} className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gold/10 font-bold text-gold">
+              <div
+                key={product.id}
+                className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2.5 transition-colors hover:border-gold/25 hover:bg-white/[0.04]"
+              >
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <span className="tabular-price flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-gold/25 bg-gold/10 text-xs font-bold text-gold">
                     {i + 1}
                   </span>
-                  <span className="text-white font-medium">{product.name}</span>
+                  <div className="min-w-0 flex-1">
+                    <p
+                      title={product.name}
+                      className="truncate text-sm font-medium text-pearl"
+                    >
+                      {product.name}
+                    </p>
+                    {product.brand && (
+                      <p className="truncate text-[11px] text-gray-500">
+                        {product.brand}
+                      </p>
+                    )}
+                  </div>
                 </div>
-                <span className="font-semibold text-gold">{product.soldCount || 0} sold</span>
+                <span className="tabular-price shrink-0 whitespace-nowrap rounded-full border border-gold/25 bg-gold/[0.08] px-2.5 py-1 text-xs font-semibold text-gold-light">
+                  {product.soldCount || 0} sold
+                </span>
               </div>
             ))}
             {topProductsToShow.length === 0 && (
@@ -393,44 +417,44 @@ export default function AdminDashboard() {
         </AdminPanel>
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[1.5fr_0.9fr]">
+      <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,0.95fr)]">
         <AdminPanel
           title="Recent Orders"
           description="Latest customer orders that need attention from the operations team."
           action={
-            <Link href="/admin/orders" className="text-sm text-gold hover:underline">
+            <Link href="/admin/orders" className="text-xs sm:text-sm font-medium text-gold hover:text-gold-light hover:underline whitespace-nowrap">
               View all
             </Link>
           }
         >
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px]">
+            <table className="w-full min-w-[640px] text-sm">
               <thead>
-                <tr className="border-b border-white/10 text-left text-gray-400">
-                  <th className="pb-4 font-medium">Order ID</th>
-                  <th className="pb-4 font-medium">Customer</th>
-                  <th className="pb-4 font-medium">Date</th>
-                  <th className="pb-4 font-medium">Amount</th>
-                  <th className="pb-4 font-medium">Status</th>
-                  <th className="pb-4 font-medium">Actions</th>
+                <tr className="border-b border-white/10 text-left text-xs uppercase tracking-[0.14em] text-gray-400">
+                  <th className="pb-3.5 pr-3 font-medium">Order ID</th>
+                  <th className="pb-3.5 pr-3 font-medium">Customer</th>
+                  <th className="pb-3.5 pr-3 font-medium">Date</th>
+                  <th className="pb-3.5 pr-3 font-medium">Amount</th>
+                  <th className="pb-3.5 pr-3 font-medium">Status</th>
+                  <th className="pb-3.5 font-medium text-right">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {recentOrders.map((order) => (
-                  <tr key={order.id} className="border-b border-white/5">
-                    <td className="py-4 font-medium text-gold">{order.id}</td>
-                    <td className="py-4 text-white">{order.customer}</td>
-                    <td className="py-4 text-gray-400">{order.date}</td>
-                    <td className="py-4 text-white">৳{order.amount.toLocaleString()}</td>
-                    <td className="py-4">
-                      <span className={`rounded-full px-3 py-1 text-xs font-medium ${getStatusBadge(order.status)}`}>
+                  <tr key={order.id} className="border-b border-white/[0.06] hover:bg-white/[0.02] transition-colors">
+                    <td className="py-3.5 pr-3 font-medium text-gold whitespace-nowrap tabular-price">{order.id}</td>
+                    <td className="py-3.5 pr-3 text-pearl max-w-[180px] truncate">{order.customer}</td>
+                    <td className="py-3.5 pr-3 text-gray-400 whitespace-nowrap tabular-price">{order.date}</td>
+                    <td className="py-3.5 pr-3 text-pearl font-medium whitespace-nowrap tabular-price">৳{order.amount.toLocaleString()}</td>
+                    <td className="py-3.5 pr-3 whitespace-nowrap">
+                      <span className={`rounded-full px-2.5 py-1 text-xs font-medium capitalize ${getStatusBadge(order.status)}`}>
                         {order.status}
                       </span>
                     </td>
-                    <td className="py-4">
+                    <td className="py-3.5 text-right whitespace-nowrap">
                       <Link
                         href={`/admin/orders/${order.id}`}
-                        className="text-sm text-gold hover:underline"
+                        className="text-xs sm:text-sm font-medium text-gold hover:text-gold-light hover:underline"
                       >
                         View
                       </Link>
@@ -455,24 +479,49 @@ export default function AdminDashboard() {
           action={
             <button
               onClick={() => setShowLowStockModal(true)}
-              className="text-sm text-gold hover:underline bg-transparent border-none cursor-pointer"
+              className="text-xs sm:text-sm font-medium text-gold hover:text-gold-light hover:underline bg-transparent border-none cursor-pointer whitespace-nowrap"
             >
               View all
             </button>
           }
         >
-          <div className="space-y-4">
-            {lowStockToShow.map((item) => (
-              <div
-                key={item.id}
-                className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] p-4"
-              >
-                <span className="text-white font-medium">{item.name}</span>
-                <span className="font-bold text-red-400">{item.stock} left</span>
-              </div>
-            ))}
+          <div className="space-y-2.5">
+            {lowStockToShow.map((item) => {
+              const isCritical = item.stock <= 5
+              return (
+                <div
+                  key={item.id}
+                  className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-3 transition-colors ${
+                    isCritical
+                      ? 'border-red-500/20 bg-red-500/[0.04] hover:border-red-400/35'
+                      : 'border-amber-500/15 bg-amber-500/[0.03] hover:border-amber-400/30'
+                  }`}
+                >
+                  <div className="min-w-0 flex-1">
+                    <p
+                      title={item.name}
+                      className="truncate text-sm font-medium text-pearl"
+                    >
+                      {item.name}
+                    </p>
+                    <p className="mt-0.5 truncate text-[11px] text-gray-500">
+                      {item.brand}
+                    </p>
+                  </div>
+                  <span
+                    className={`tabular-price shrink-0 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold ${
+                      isCritical
+                        ? 'border-red-500/30 bg-red-500/15 text-red-300'
+                        : 'border-amber-500/30 bg-amber-500/15 text-amber-300'
+                    }`}
+                  >
+                    {item.stock} left
+                  </span>
+                </div>
+              )
+            })}
             {lowStockToShow.length === 0 && (
-              <div className="rounded-xl border border-emerald-500/10 bg-emerald-500/[0.02] p-4 text-center">
+              <div className="rounded-xl border border-emerald-500/15 bg-emerald-500/[0.04] p-4 text-center">
                 <p className="text-sm text-emerald-400 font-medium">All products are well stocked!</p>
               </div>
             )}
@@ -517,20 +566,20 @@ export default function AdminDashboard() {
                   .map((product, i) => (
                     <div
                       key={product.id}
-                      className="flex items-center justify-between p-3 rounded-xl border border-white/5 bg-white/[0.02]"
+                      className="flex items-center justify-between gap-3 p-3 rounded-xl border border-white/10 bg-white/[0.02]"
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-8 w-8 min-w-[2rem] items-center justify-center rounded-full bg-gold/10 font-bold text-gold text-sm">
+                      <div className="flex min-w-0 flex-1 items-center gap-3">
+                        <span className="tabular-price flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/25 bg-gold/10 font-bold text-gold text-xs">
                           {i + 1}
                         </span>
-                        <div>
-                          <p className="font-medium text-white">{product.name}</p>
-                          <p className="text-xs text-gray-500">{product.category} • {product.brand}</p>
+                        <div className="min-w-0 flex-1">
+                          <p title={product.name} className="truncate font-medium text-pearl text-sm">{product.name}</p>
+                          <p className="truncate text-xs text-gray-500">{product.category} • {product.brand}</p>
                         </div>
                       </div>
-                      <div className="text-right">
-                        <p className="font-semibold text-gold">{product.soldCount || 0} sold</p>
-                        <p className="text-xs text-gray-500">Stock: {product.stock}</p>
+                      <div className="shrink-0 text-right whitespace-nowrap">
+                        <p className="tabular-price font-semibold text-gold text-sm">{product.soldCount || 0} sold</p>
+                        <p className="tabular-price text-xs text-gray-500">Stock: {product.stock}</p>
                       </div>
                     </div>
                   ))}
@@ -580,20 +629,20 @@ export default function AdminDashboard() {
                   .map((product) => (
                     <div
                       key={product.id}
-                      className="flex items-center justify-between p-4 rounded-xl border border-red-500/10 bg-red-500/[0.02]"
+                      className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-red-500/15 bg-red-500/[0.03]"
                     >
-                      <div>
-                        <p className="font-medium text-white">{product.name}</p>
-                        <p className="text-xs text-gray-500">{product.category} • {product.brand}</p>
+                      <div className="min-w-0 flex-1">
+                        <p title={product.name} className="truncate font-medium text-pearl text-sm">{product.name}</p>
+                        <p className="truncate text-xs text-gray-500">{product.category} • {product.brand}</p>
                       </div>
-                      <div className="flex items-center gap-4">
-                        <span className="font-bold text-red-400 bg-red-500/10 px-3 py-1 rounded-full text-sm">
+                      <div className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
+                        <span className="tabular-price font-semibold text-red-300 bg-red-500/15 border border-red-500/25 px-2.5 py-1 rounded-full text-xs whitespace-nowrap">
                           {product.stock} left
                         </span>
                         <Link
                           href={`/admin/products`}
                           onClick={() => setShowLowStockModal(false)}
-                          className="text-xs text-gold hover:underline bg-gold/10 px-3 py-1 rounded-full transition-all"
+                          className="text-xs font-medium text-gold hover:text-gold-light bg-gold/10 border border-gold/25 px-3 py-1 rounded-full transition-all whitespace-nowrap"
                         >
                           Restock
                         </Link>

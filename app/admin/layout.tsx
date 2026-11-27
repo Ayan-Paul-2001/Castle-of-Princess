@@ -50,24 +50,24 @@ export default function AdminLayout({
           collapsed ? 'lg:pl-20' : 'lg:pl-64'
         }`}
       >
-        <div className="sticky top-0 z-30 border-b border-white/10 bg-black/70 backdrop-blur lg:hidden">
-          <div className="mx-auto flex max-w-[1600px] items-center justify-between px-4 py-4">
+        <div className="sticky top-0 z-30 border-b border-white/10 bg-black/80 backdrop-blur lg:hidden">
+          <div className="mx-auto flex max-w-[1600px] items-center justify-between px-3.5 py-2.5">
             <button
               type="button"
               aria-label="Open sidebar"
               onClick={() => setMobileOpen(true)}
-              className="glass flex h-11 w-11 items-center justify-center rounded-full text-white transition hover:border-gold/40 hover:text-gold"
+              className="glass flex h-9 w-9 items-center justify-center rounded-full text-white transition hover:border-gold/40 hover:text-gold"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-4 w-4" />
             </button>
-            <span className="font-cormorant text-sm uppercase tracking-[0.32em] text-gold/70">
-              Admin
+            <span className="font-cormorant text-xs uppercase tracking-[0.28em] text-gold/80">
+              Admin Panel
             </span>
-            <div className="h-11 w-11" />
+            <div className="h-9 w-9" />
           </div>
         </div>
 
-        <main className="min-h-screen px-4 py-5 sm:px-6 lg:p-8">
+        <main className="min-h-screen px-3.5 py-4 sm:px-6 sm:py-6 lg:p-8">
           <div className="mx-auto max-w-[1600px]">{children}</div>
         </main>
       </div>

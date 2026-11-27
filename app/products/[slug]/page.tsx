@@ -215,25 +215,25 @@ export default function ProductDetailsPage({
   }
 
   return (
-    <div className="min-h-screen py-12 px-4 silk-overlay">
+    <div className="min-h-screen py-6 sm:py-12 px-4 silk-overlay overflow-x-clip">
       <div className="max-w-7xl mx-auto">
         {/* Breadcrumbs */}
-        <nav className="flex items-center gap-2 text-sm text-gray-500 mb-8">
+        <nav className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-gray-500 mb-4 sm:mb-8 overflow-x-auto whitespace-nowrap">
           <Link href="/" className="hover:text-gold transition-colors">Home</Link>
           <span>/</span>
           <Link href="/products" className="hover:text-gold transition-colors">Products</Link>
           <span>/</span>
-          <span className="text-white">{mockProduct.name}</span>
+          <span className="text-white truncate">{mockProduct.name}</span>
         </nav>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-12">
           {/* Image Gallery */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
-            className="space-y-4"
+            className="space-y-3 sm:space-y-4"
           >
-            <div className="relative aspect-square rounded-3xl overflow-hidden glass bg-black/40">
+            <div className="relative aspect-square rounded-2xl sm:rounded-3xl overflow-hidden glass bg-black/40">
               <Image
                 src={mainImgSrc}
                 alt={mockProduct.name}
@@ -243,21 +243,21 @@ export default function ProductDetailsPage({
                 className="object-contain p-3"
                 priority
                 onError={() => {
-                  if (mainImgSrc !== '/categories/cleanser.jpg' && mainImgSrc !== '/placeholder.jpg') {
-                    setMainImgSrc('/categories/cleanser.jpg')
+                  if (mainImgSrc !== '/categories/Cleanser.jpg' && mainImgSrc !== '/placeholder.jpg') {
+                    setMainImgSrc('/categories/Cleanser.jpg')
                   }
                 }}
               />
               
               {/* Badges */}
-              <div className="absolute top-4 left-4 flex flex-col gap-2">
+              <div className="absolute top-3 left-3 sm:top-4 sm:left-4 flex flex-col gap-1.5 sm:gap-2">
                 {mockProduct.featured && (
-                  <span className="px-4 py-2 bg-gradient-to-r from-gold to-gold-light text-black text-sm font-bold rounded-full">
+                  <span className="px-2.5 py-1 sm:px-4 sm:py-1.5 bg-gradient-to-r from-gold to-gold-light text-black text-[11px] sm:text-xs font-bold rounded-full">
                     Featured
                   </span>
                 )}
                 {mockProduct.onSale && discount > 0 && (
-                  <span className="px-4 py-2 bg-red-500 text-white text-sm font-bold rounded-full animate-pulse">
+                  <span className="px-2.5 py-1 sm:px-4 sm:py-1.5 bg-red-500 text-white text-[11px] sm:text-xs font-bold rounded-full animate-pulse">
                     -{discount}% OFF
                   </span>
                 )}
@@ -266,16 +266,16 @@ export default function ProductDetailsPage({
               {/* Wishlist Button */}
               <button
                 onClick={handleToggleWishlist}
-                className={`absolute top-4 right-4 p-3 rounded-full backdrop-blur-xl transition-all hover:scale-110 ${
+                className={`absolute top-3 right-3 sm:top-4 sm:right-4 p-2 sm:p-3 rounded-full backdrop-blur-xl transition-all hover:scale-110 ${
                   inWishlist ? 'bg-red-500 text-white' : 'bg-white/10 text-white hover:bg-white/20'
                 }`}
               >
-                <Heart className={`w-6 h-6 ${inWishlist ? 'fill-current' : ''}`} />
+                <Heart className={`w-4 h-4 sm:w-5 sm:h-5 ${inWishlist ? 'fill-current' : ''}`} />
               </button>
             </div>
 
             {/* Thumbnails */}
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-4 sm:grid-cols-3 gap-2.5 sm:gap-4">
               {(mockProduct.images || []).map((image, index) => (
                 <button
                   key={index}
@@ -295,8 +295,8 @@ export default function ProductDetailsPage({
                     className="object-contain p-1"
                     onError={(e) => {
                       const target = e.currentTarget as HTMLImageElement
-                      if (target && !target.src.includes('cleanser.jpg')) {
-                        target.src = '/categories/cleanser.jpg'
+                      if (target && !target.src.includes('Cleanser.jpg')) {
+                        target.src = '/categories/Cleanser.jpg'
                       }
                     }}
                   />
@@ -307,23 +307,23 @@ export default function ProductDetailsPage({
 
           {/* Product Info */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
-            className="space-y-6"
+            className="space-y-4 sm:space-y-6"
           >
             <div>
-              <p className="text-gold font-medium mb-2">{mockProduct.brand}</p>
-              <h1 className="font-playfair text-4xl font-bold text-white mb-4">
+              <p className="text-gold text-xs sm:text-sm uppercase tracking-[0.2em] font-medium mb-1.5">{mockProduct.brand}</p>
+              <h1 className="font-playfair text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-2.5 sm:mb-4">
                 {mockProduct.name}
               </h1>
 
               {/* Rating */}
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2.5 sm:gap-4">
                 <div className="flex items-center">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
-                      className={`w-5 h-5 ${
+                      className={`w-4 h-4 sm:w-5 sm:h-5 ${
                         i < Math.floor(Number(averageRating))
                           ? 'text-gold fill-gold'
                           : 'text-gray-600'
@@ -331,71 +331,71 @@ export default function ProductDetailsPage({
                     />
                   ))}
                 </div>
-                <span className="text-gray-400">
+                <span className="text-xs sm:text-sm text-gray-400">
                   {averageRating} ({totalReviews} reviews)
                 </span>
               </div>
             </div>
 
             {/* Price */}
-            <div className="flex items-baseline gap-4">
-              <span className="text-4xl font-bold text-gold">
+            <div className="flex items-baseline gap-3 sm:gap-4">
+              <span className="text-2xl sm:text-4xl font-bold text-gold">
                 {formatPrice(mockProduct.salePrice || mockProduct.price)}
               </span>
               {mockProduct.salePrice && (
-                <span className="text-xl text-gray-500 line-through">
+                <span className="text-base sm:text-xl text-gray-500 line-through">
                   {formatPrice(mockProduct.price)}
                 </span>
               )}
             </div>
 
             {/* Short Description */}
-            <p className="text-gray-300 text-lg">
+            <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
               {mockProduct.shortDescription}
             </p>
 
             {/* Stock Status */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 text-xs sm:text-sm">
               {mockProduct.stock > 0 ? (
                 <>
-                  <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
+                  <div className="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse" />
                   <span className="text-green-500 font-medium">
                     In Stock ({mockProduct.stock} available)
                   </span>
                 </>
               ) : (
                 <>
-                  <div className="w-3 h-3 bg-red-500 rounded-full" />
+                  <div className="w-2.5 h-2.5 bg-red-500 rounded-full" />
                   <span className="text-red-500 font-medium">Out of Stock</span>
                 </>
               )}
             </div>
 
             {/* Quantity */}
-            <div className="flex items-center gap-4">
-              <span className="text-gray-400">Quantity:</span>
-              <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 sm:gap-4">
+              <span className="text-xs sm:text-sm text-gray-400">Quantity:</span>
+              <div className="flex items-center gap-2.5 sm:gap-4">
                 <button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="p-2 glass rounded-full hover:bg-white/10 transition-colors"
+                  className="p-1.5 sm:p-2 glass rounded-full hover:bg-white/10 transition-colors"
                 >
-                  <Minus className="w-5 h-5" />
+                  <Minus className="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
-                <span className="w-12 text-center text-lg font-medium">{quantity}</span>
+                <span className="w-8 sm:w-10 text-center text-sm sm:text-lg font-medium">{quantity}</span>
                 <button
                   onClick={() => setQuantity(Math.min(mockProduct.stock, quantity + 1))}
-                  className="p-2 glass rounded-full hover:bg-white/10 transition-colors"
+                  className="p-1.5 sm:p-2 glass rounded-full hover:bg-white/10 transition-colors"
                 >
-                  <Plus className="w-5 h-5" />
+                  <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
               </div>
             </div>
 
             {/* Add to Cart */}
-            <div className="flex gap-4">
+            <div className="flex gap-2.5 sm:gap-4">
               <Button
                 variant="gold"
-                size="xl"
+                size="lg"
                 className="flex-1"
                 onClick={handleAddToCart}
                 disabled={mockProduct.stock <= 0}
@@ -404,7 +404,7 @@ export default function ProductDetailsPage({
               </Button>
               <Button
                 variant="outline"
-                size="xl"
+                size="lg"
                 onClick={handleBuyNow}
                 disabled={mockProduct.stock <= 0}
               >
@@ -413,18 +413,18 @@ export default function ProductDetailsPage({
             </div>
 
             {/* Benefits */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/10">
-              <div className="flex items-center gap-3">
-                <Truck className="w-5 h-5 text-gold" />
-                <span className="text-sm text-gray-400">Free Shipping over ৳2000</span>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 pt-4 sm:pt-6 border-t border-white/10">
+              <div className="flex items-center gap-2.5">
+                <Truck className="w-4 h-4 sm:w-5 sm:h-5 text-gold shrink-0" />
+                <span className="text-xs sm:text-sm text-gray-400">Free Shipping over ৳2000</span>
               </div>
-              <div className="flex items-center gap-3">
-                <Shield className="w-5 h-5 text-gold" />
-                <span className="text-sm text-gray-400">100% Authentic</span>
+              <div className="flex items-center gap-2.5">
+                <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-gold shrink-0" />
+                <span className="text-xs sm:text-sm text-gray-400">100% Authentic</span>
               </div>
-              <div className="flex items-center gap-3">
-                <RotateCcw className="w-5 h-5 text-gold" />
-                <span className="text-sm text-gray-400">Easy Returns</span>
+              <div className="flex items-center gap-2.5">
+                <RotateCcw className="w-4 h-4 sm:w-5 sm:h-5 text-gold shrink-0" />
+                <span className="text-xs sm:text-sm text-gray-400">Easy Returns</span>
               </div>
             </div>
 
@@ -475,33 +475,33 @@ export default function ProductDetailsPage({
         </div>
 
         {/* Customer Reviews Section */}
-        <div className="mt-16 pt-12 border-t border-white/10">
-          <div className="mb-8">
-            <h2 className="font-playfair text-3xl font-bold text-white">
+        <div className="mt-10 pt-8 sm:mt-16 sm:pt-12 border-t border-white/10">
+          <div className="mb-5 sm:mb-8">
+            <h2 className="font-playfair text-2xl sm:text-3xl font-bold text-white">
               Customer Reviews
             </h2>
-            <p className="text-gray-400 text-sm mt-1">
+            <p className="text-gray-400 text-xs sm:text-sm mt-1">
               Hear what our princess community says about this item.
             </p>
           </div>
 
           {/* Premium Rating & Breakdown Card */}
-          <div className="mb-10 bg-white/[0.02] border border-white/10 rounded-3xl p-6 md:p-8">
-            <div className="flex flex-col md:flex-row items-center gap-8">
+          <div className="mb-6 sm:mb-10 bg-white/[0.02] border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8">
+            <div className="flex flex-col md:flex-row items-center gap-5 sm:gap-8">
               {/* Left Column: Big Average Score */}
-              <div className="flex flex-col items-center justify-center text-center pb-6 md:pb-0 border-b md:border-b-0 md:border-r border-white/10 md:pr-8 w-full md:w-1/3">
-                <p className="text-5xl font-extrabold text-gold tracking-tight">{averageRating}</p>
-                <div className="flex items-center justify-center mt-3 mb-2">
+              <div className="flex flex-col items-center justify-center text-center pb-4 md:pb-0 border-b md:border-b-0 md:border-r border-white/10 md:pr-8 w-full md:w-1/3">
+                <p className="text-4xl sm:text-5xl font-extrabold text-gold tracking-tight">{averageRating}</p>
+                <div className="flex items-center justify-center mt-2 mb-1.5">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
-                      className={`w-5 h-5 ${
+                      className={`w-4 h-4 sm:w-5 sm:h-5 ${
                         i < Math.floor(Number(averageRating)) ? 'text-gold fill-gold' : 'text-gray-700'
                       }`}
                     />
                   ))}
                 </div>
-                <p className="text-sm text-gray-400 font-medium">
+                <p className="text-xs sm:text-sm text-gray-400 font-medium">
                   Based on {totalReviews} review{totalReviews !== 1 ? 's' : ''}
                 </p>
               </div>

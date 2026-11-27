@@ -39,9 +39,9 @@ export const defaultCmsPages: Record<CmsPageSeed['key'], CmsPageSeed> = {
               eyebrow: 'Luxury K-Beauty',
               title: 'Glossy Rituals For Radiant Skin',
               description:
-                'Discover premium Korean skincare and cosmetics curated for modern beauty lovers in Bangladesh.',
+                'Discover authentic Korean skincare and cosmetics curated for modern beauty lovers in Bangladesh.',
               accent:
-                'Exclusive launches, bestsellers, and silky formulas in one destination.',
+                'Exclusive Seoul bestsellers, barrier icons, and silky formulas in one luxury destination.',
               image:
                 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1600&q=80',
               primaryHref: '/products',
@@ -53,7 +53,7 @@ export const defaultCmsPages: Record<CmsPageSeed['key'], CmsPageSeed> = {
               eyebrow: 'Glass Skin Edit',
               title: 'Hydration That Looks Like Light',
               description:
-                'Build a glow-first routine with essences, toners, and serums from iconic Korean skincare brands.',
+                'Build a glow-first routine with Snail Mucin, 5D Hyaluronic Acid, and Hanbang essences from iconic Korean brands.',
               accent:
                 'Shop glossy textures and barrier-loving formulas for luminous skin.',
               image:
@@ -67,9 +67,9 @@ export const defaultCmsPages: Record<CmsPageSeed['key'], CmsPageSeed> = {
               eyebrow: 'Flash Beauty Drop',
               title: 'New Season. New Princess Energy.',
               description:
-                'Elevate your beauty shelf with trending Korean skincare, makeup, and limited-time luxury offers.',
+                'Elevate your beauty shelf with trending Korean skincare, viral sunscreens, and limited-time luxury offers.',
               accent:
-                'Designed for soft glam mornings, silky nights, and premium gifting.',
+                'Use code GLOW10 for 10% off orders over ৳2,000 + free nationwide delivery.',
               image:
                 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1600&q=80',
               primaryHref: '/products?onSale=true',
@@ -87,43 +87,283 @@ export const defaultCmsPages: Record<CmsPageSeed['key'], CmsPageSeed> = {
         data: {
           eyebrow: 'Categories',
           title: 'Shop By Category',
-          description: 'Curated skincare essentials for every step of your ritual.',
+          description: 'Curated Korean skincare essentials for every step of your ritual.',
           items: [
             {
               name: 'Cleanser',
               slug: 'cleanser',
               image: '/categories/Cleanser.jpg',
-              description: 'Daily cleansing essentials for soft, balanced skin.',
+              description: 'Low-pH daily cleansing essentials for soft, balanced skin.',
             },
             {
               name: 'Toner & Mist',
               slug: 'toner-mist',
-              image: '/categories/Toner%20%26%20Mist.jpg',
-              description: 'Hydrating layers that prep your skin for glow.',
+              image: '/categories/toner-mist.jpg',
+              description: 'Calming Heartleaf & Hanbang layers that prep your skin for glow.',
             },
             {
               name: 'Serum & Essence',
               slug: 'serum-essence',
-              image: '/categories/Serum%20%26%20Essence.jpg',
-              description: 'Targeted treatments for radiance, calm, and clarity.',
+              image: '/categories/serum-essence.jpg',
+              description: 'Targeted Snail Mucin, Centella, Propolis & TXA treatments.',
             },
             {
               name: 'Moisturiser',
               slug: 'moisturiser',
               image: '/categories/Moisturiser.jpg',
-              description: 'Silky moisture to seal in hydration and comfort.',
+              description: 'Silky ceramide & deep-sea mineral moisture to seal hydration.',
             },
             {
               name: 'Sun Protection',
               slug: 'sun-protection',
-              image: '/categories/Sun%20Protection.jpg',
-              description: 'Daily SPF protection with elegant lightweight textures.',
+              image: '/categories/sun-protection.jpg',
+              description: 'Zero-white-cast Korean SPF50+ with featherlight finishes.',
             },
             {
               name: 'Face Mask',
               slug: 'face-mask',
-              image: '/categories/Face%20Mask.jpg',
-              description: 'Weekly glow rituals for a smoother, brighter finish.',
+              image: '/categories/face-mask.jpg',
+              description: 'Overnight sleeping masks and Jeju volcanic pore rituals.',
+            },
+          ],
+        },
+      },
+      {
+        id: 'home_best_selling',
+        type: 'home.bestSelling',
+        enabled: true,
+        data: {
+          eyebrow: 'Best Selling',
+          title: 'Best Selling Essentials',
+          description: 'Shop the Korean icons customers repurchase for barrier comfort and glass-skin glow.',
+          ctaHref: '/products?sort=best-selling',
+          ctaLabel: 'Explore Best Selling',
+          beautyShots: [
+            {
+              title: 'Glow Ritual',
+              image:
+                'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900&h=1200&fit=crop&auto=format',
+            },
+            {
+              title: 'Editorial Shelf',
+              image:
+                'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&h=1200&fit=crop&auto=format',
+            },
+            {
+              title: 'Soft Luxury',
+              image:
+                'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=900&h=1200&fit=crop&auto=format',
+            },
+          ],
+          products: [
+            {
+              id: 'prod_2',
+              productId: 'prod_2',
+              name: 'Beauty of Joseon Relief Sun: Rice + Probiotics SPF50+ PA++++',
+              slug: 'beauty-of-joseon-relief-sun-rice-probiotics',
+              image:
+                'https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=900&h=900&q=80',
+              price: 2250,
+              salePrice: 1890,
+              rating: 4.9,
+              reviewCount: 318,
+              featured: true,
+              trending: true,
+              onSale: true,
+              stock: 35,
+            },
+            {
+              id: 'prod_1',
+              productId: 'prod_1',
+              name: 'COSRX Advanced Snail 96 Mucin Power Essence',
+              slug: 'cosrx-advanced-snail-96-mucin-power-essence',
+              image:
+                'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&h=900&q=80',
+              price: 3200,
+              salePrice: 2650,
+              rating: 4.9,
+              reviewCount: 245,
+              featured: true,
+              trending: true,
+              onSale: true,
+              stock: 28,
+            },
+            {
+              id: 'prod_3',
+              productId: 'prod_3',
+              name: 'Anua Heartleaf 77% Soothing Toner',
+              slug: 'anua-heartleaf-77-soothing-toner',
+              image:
+                'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=900&h=900&q=80',
+              price: 2150,
+              salePrice: 1790,
+              rating: 4.8,
+              reviewCount: 194,
+              featured: true,
+              trending: true,
+              onSale: true,
+              stock: 7,
+            },
+            {
+              id: 'prod_6',
+              productId: 'prod_6',
+              name: 'COSRX Low pH Good Morning Gel Cleanser',
+              slug: 'cosrx-low-ph-good-morning-cleanser',
+              image:
+                'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=900&h=900&q=80',
+              price: 1750,
+              salePrice: 1450,
+              rating: 4.7,
+              reviewCount: 310,
+              featured: false,
+              trending: true,
+              onSale: true,
+              stock: 42,
+            },
+          ],
+        },
+      },
+      {
+        id: 'home_featured_products',
+        type: 'home.featuredProducts',
+        enabled: true,
+        data: {
+          eyebrow: 'Featured',
+          title: 'Featured Products',
+          description: 'A curated luxury edit of viral K-beauty serums, barrier creams, and gift kits.',
+          ctaHref: '/products?featured=true',
+          ctaLabel: 'Browse Featured',
+          products: [
+            {
+              id: 'prod_8',
+              productId: 'prod_8',
+              name: 'SKIN1004 Madagascar Centella Ampoule',
+              slug: 'skin1004-madagascar-centella-ampoule',
+              image:
+                'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=900&h=900&q=80',
+              price: 2650,
+              salePrice: 2290,
+              rating: 4.9,
+              reviewCount: 208,
+              featured: true,
+              trending: true,
+              onSale: true,
+              stock: 19,
+            },
+            {
+              id: 'prod_9',
+              productId: 'prod_9',
+              name: 'Anua Niacinamide 10% + TXA 4% Dark Spot Correcting Serum',
+              slug: 'anua-niacinamide-10-txa-4-dark-spot-serum',
+              image:
+                'https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=900&h=900&q=80',
+              price: 2850,
+              salePrice: 2490,
+              rating: 4.9,
+              reviewCount: 167,
+              featured: true,
+              trending: true,
+              onSale: true,
+              stock: 6,
+            },
+            {
+              id: 'prod_14',
+              productId: 'prod_14',
+              name: 'Torriden DIVE-IN Low Molecular Hyaluronic Acid Serum',
+              slug: 'torriden-dive-in-hyaluronic-acid-serum',
+              image:
+                'https://images.unsplash.com/photo-1556229010-aa3f7ff66b24?auto=format&fit=crop&w=900&h=900&q=80',
+              price: 2650,
+              salePrice: 2350,
+              rating: 4.9,
+              reviewCount: 152,
+              featured: true,
+              trending: true,
+              onSale: true,
+              stock: 21,
+            },
+            {
+              id: 'prod_20',
+              productId: 'prod_20',
+              name: 'Castle of Princess Royal Glass Skin 4-Step K-Beauty Kit',
+              slug: 'royal-glass-skin-4-step-k-beauty-kit',
+              image: '/categories/skin-care-set-kits.jpg',
+              price: 7900,
+              salePrice: 6450,
+              rating: 5.0,
+              reviewCount: 89,
+              featured: true,
+              trending: true,
+              onSale: true,
+              stock: 4,
+            },
+          ],
+        },
+      },
+      {
+        id: 'home_all_products_mini',
+        type: 'home.allProductsMini',
+        enabled: true,
+        data: {
+          eyebrow: 'All Products',
+          title: 'Curated K-Beauty Highlights',
+          description: 'A quick peek into our authentic Korean skincare shelf.',
+          items: [
+            {
+              name: 'Snail 96 Mucin Essence',
+              slug: 'cosrx-advanced-snail-96-mucin-power-essence',
+              image:
+                'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&h=400&q=80',
+              price: '৳2,650',
+            },
+            {
+              name: 'BOJ Relief Sun SPF50+',
+              slug: 'beauty-of-joseon-relief-sun-rice-probiotics',
+              image:
+                'https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=400&h=400&q=80',
+              price: '৳1,890',
+            },
+            {
+              name: 'Anua Heartleaf 77% Toner',
+              slug: 'anua-heartleaf-77-soothing-toner',
+              image:
+                'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=400&h=400&q=80',
+              price: '৳1,790',
+            },
+            {
+              name: 'Some By Mi Miracle Toner',
+              slug: 'some-by-mi-aha-bha-pha-30-days-miracle-toner',
+              image:
+                'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=400&h=400&q=80',
+              price: '৳2,290',
+            },
+            {
+              name: 'SKIN1004 Centella Ampoule',
+              slug: 'skin1004-madagascar-centella-ampoule',
+              image:
+                'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=400&h=400&q=80',
+              price: '৳2,290',
+            },
+            {
+              name: 'Laneige Berry Lip Mask',
+              slug: 'laneige-lip-sleeping-mask-berry',
+              image:
+                'https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=400&h=400&q=80',
+              price: '৳1,990',
+            },
+            {
+              name: 'Torriden DIVE-IN Serum',
+              slug: 'torriden-dive-in-hyaluronic-acid-serum',
+              image:
+                'https://images.unsplash.com/photo-1556229010-aa3f7ff66b24?auto=format&fit=crop&w=400&h=400&q=80',
+              price: '৳2,350',
+            },
+            {
+              name: 'Round Lab Dokdo Lotion',
+              slug: 'round-lab-dokdo-tone-softening-lotion',
+              image:
+                'https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=400&h=400&q=80',
+              price: '৳2,450',
             },
           ],
         },
@@ -135,7 +375,7 @@ export const defaultCmsPages: Record<CmsPageSeed['key'], CmsPageSeed> = {
         data: {
           eyebrow: 'Gallery',
           title: 'Luxury Beauty Gallery',
-          description: 'Editorial imagery that matches the mood of your routine.',
+          description: 'Editorial imagery that matches the mood of your K-beauty routine.',
           items: [
             {
               title: 'Glossy Shelf',
@@ -197,252 +437,14 @@ export const defaultCmsPages: Record<CmsPageSeed['key'], CmsPageSeed> = {
         },
       },
       {
-        id: 'home_best_selling',
-        type: 'home.bestSelling',
-        enabled: true,
-        data: {
-          eyebrow: 'Best Selling',
-          title: 'Best Selling Essentials',
-          description: 'Shop the products customers repurchase for barrier comfort and glow.',
-          ctaHref: '/products?sort=best-selling',
-          ctaLabel: 'Explore Best Selling',
-          beautyShots: [
-            {
-              title: 'Glow Ritual',
-              image:
-                'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900&h=1200&fit=crop&auto=format',
-            },
-            {
-              title: 'Editorial Shelf',
-              image:
-                'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&h=1200&fit=crop&auto=format',
-            },
-            {
-              title: 'Soft Luxury',
-              image:
-                'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=900&h=1200&fit=crop&auto=format',
-            },
-          ],
-          products: [
-            {
-              id: 'best-1',
-              productId: 'best-prod-1',
-              name: 'COSRX Advanced Snail 96 Mucin Power Essence',
-              slug: 'cosrx-advanced-snail-96-mucin-power-essence',
-              image:
-                'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=700&fit=crop',
-              price: 3500,
-              salePrice: 2800,
-              rating: 4.8,
-              reviewCount: 245,
-              featured: true,
-              trending: true,
-              onSale: true,
-              stock: 25,
-            },
-            {
-              id: 'best-2',
-              productId: 'best-prod-2',
-              name: 'Beauty of Joseon Relief Toner',
-              slug: 'beauty-of-joseon-relief-toner',
-              image:
-                'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600&h=700&fit=crop',
-              price: 2200,
-              rating: 4.9,
-              reviewCount: 189,
-              featured: true,
-              trending: false,
-              onSale: false,
-              stock: 30,
-            },
-            {
-              id: 'best-3',
-              productId: 'best-prod-3',
-              name: 'Some By Mi AHA BHA PHA Miracle Toner',
-              slug: 'some-by-mi-aha-bha-pha-miracle-toner',
-              image:
-                'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&h=700&fit=crop',
-              price: 2800,
-              salePrice: 2490,
-              rating: 4.7,
-              reviewCount: 312,
-              featured: false,
-              trending: true,
-              onSale: true,
-              stock: 18,
-            },
-            {
-              id: 'best-4',
-              productId: 'best-prod-4',
-              name: 'Anua Heartleaf 77% Soothing Toner',
-              slug: 'anua-heartleaf-77-soothing-toner',
-              image:
-                'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=600&h=700&q=80',
-              price: 1950,
-              salePrice: 1650,
-              rating: 4.7,
-              reviewCount: 156,
-              featured: false,
-              trending: true,
-              onSale: true,
-              stock: 8,
-            },
-          ],
-        },
-      },
-      {
-        id: 'home_featured_products',
-        type: 'home.featuredProducts',
-        enabled: true,
-        data: {
-          eyebrow: 'Featured',
-          title: 'Featured Products',
-          description: 'A premium edit of hero formulas and top-rated essentials.',
-          ctaHref: '/products?featured=true',
-          ctaLabel: 'Browse Featured',
-          products: [
-            {
-              id: 'feat-1',
-              productId: 'feat-prod-1',
-              name: 'Round Lab Dokdo Tone Softening Lotion',
-              slug: 'round-lab-dokdo-tone-softening-lotion',
-              image:
-                'https://images.unsplash.com/photo-1617897903246-719242758050?w=600&h=700&fit=crop',
-              price: 2400,
-              rating: 4.8,
-              reviewCount: 98,
-              featured: true,
-              trending: false,
-              onSale: false,
-              stock: 22,
-            },
-            {
-              id: 'feat-2',
-              productId: 'feat-prod-2',
-              name: 'COSRX Low pH Good Morning Cleanser',
-              slug: 'cosrx-low-ph-good-morning-cleanser',
-              image:
-                'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&h=700&fit=crop',
-              price: 1800,
-              salePrice: 1500,
-              rating: 4.5,
-              reviewCount: 423,
-              featured: true,
-              trending: true,
-              onSale: true,
-              stock: 40,
-            },
-            {
-              id: 'feat-3',
-              productId: 'feat-prod-3',
-              name: 'Premium Glow Barrier Cream',
-              slug: 'premium-glow-barrier-cream',
-              image:
-                'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=700&fit=crop',
-              price: 3200,
-              salePrice: 2890,
-              rating: 4.9,
-              reviewCount: 134,
-              featured: true,
-              trending: false,
-              onSale: true,
-              stock: 16,
-            },
-            {
-              id: 'feat-4',
-              productId: 'feat-prod-4',
-              name: 'Silky UV Defense Sun Essence',
-              slug: 'silky-uv-defense-sun-essence',
-              image:
-                'https://images.unsplash.com/photo-1619451334792-150fd785ee74?w=600&h=700&fit=crop',
-              price: 2600,
-              rating: 4.6,
-              reviewCount: 87,
-              featured: true,
-              trending: true,
-              onSale: false,
-              stock: 11,
-            },
-          ],
-        },
-      },
-      {
-        id: 'home_all_products_mini',
-        type: 'home.allProductsMini',
-        enabled: true,
-        data: {
-          eyebrow: 'All Products',
-          title: 'All Products',
-          description: 'A quick peek into the full collection.',
-          items: [
-            {
-              name: 'Snail Mucin Essence',
-              slug: 'cosrx-advanced-snail-96-mucin-power-essence',
-              image:
-                'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=300&h=300&fit=crop',
-              price: '৳2,800',
-            },
-            {
-              name: 'Relief Toner',
-              slug: 'beauty-of-joseon-relief-toner',
-              image:
-                'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=300&h=300&fit=crop',
-              price: '৳2,200',
-            },
-            {
-              name: 'Heartleaf Toner',
-              slug: 'anua-heartleaf-77-soothing-toner',
-              image:
-                'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=300&h=300&q=80',
-              price: '৳1,650',
-            },
-            {
-              name: 'Miracle Toner',
-              slug: 'some-by-mi-aha-bha-pha-miracle-toner',
-              image:
-                'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300&h=300&fit=crop',
-              price: '৳2,490',
-            },
-            {
-              name: 'Dokdo Lotion',
-              slug: 'round-lab-dokdo-tone-softening-lotion',
-              image:
-                'https://images.unsplash.com/photo-1617897903246-719242758050?w=300&h=300&fit=crop',
-              price: '৳2,400',
-            },
-            {
-              name: 'Morning Cleanser',
-              slug: 'cosrx-low-ph-good-morning-cleanser',
-              image:
-                'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=300&h=300&fit=crop',
-              price: '৳1,500',
-            },
-            {
-              name: 'Barrier Cream',
-              slug: 'premium-glow-barrier-cream',
-              image:
-                'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300&h=300&fit=crop',
-              price: '৳2,890',
-            },
-            {
-              name: 'Sun Essence',
-              slug: 'silky-uv-defense-sun-essence',
-              image:
-                'https://images.unsplash.com/photo-1619451334792-150fd785ee74?w=300&h=300&fit=crop',
-              price: '৳2,600',
-            },
-          ],
-        },
-      },
-      {
         id: 'home_featured_brands',
         type: 'home.brands',
         enabled: true,
         data: {
           eyebrow: 'Brands',
-          title: 'Featured Brands',
+          title: 'Featured Korean Brands',
           description:
-            'Discover the premium names behind Castle of Princess, selected for modern glow rituals.',
+            'Discover the authentic Seoul icons behind Castle of Princess, selected for modern glow rituals.',
           brands: [
             'COSRX',
             'Beauty of Joseon',
@@ -452,6 +454,7 @@ export const defaultCmsPages: Record<CmsPageSeed['key'], CmsPageSeed> = {
             'SKIN1004',
             'Laneige',
             'Innisfree',
+            'Torriden',
           ],
         },
       },
@@ -490,7 +493,7 @@ export const defaultCmsPages: Record<CmsPageSeed['key'], CmsPageSeed> = {
                 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop&auto=format',
               title: 'The products feel genuinely premium',
               review:
-                'My order arrived beautifully packed and every product felt authentic. The COSRX essence completely changed my skin texture within weeks.',
+                'My order arrived beautifully packed and every product felt authentic. The COSRX Snail 96 essence completely transformed my skin texture within weeks.',
             },
             {
               name: 'Farzana Ahmed',
@@ -498,9 +501,9 @@ export const defaultCmsPages: Record<CmsPageSeed['key'], CmsPageSeed> = {
               rating: 5,
               image:
                 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&auto=format',
-              title: 'Luxury shopping experience',
+              title: 'Zero white cast Korean SPF!',
               review:
-                'The website looks elegant and the skincare selection is amazing. I loved how easy it was to find products for sensitive skin.',
+                'Beauty of Joseon Relief Sun and Laneige Berry Lip Mask were 100% original and arrived super fast. I loved how easy it was to shop by skin concern.',
             },
             {
               name: 'Sadia Rahman',
@@ -510,7 +513,7 @@ export const defaultCmsPages: Record<CmsPageSeed['key'], CmsPageSeed> = {
                 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&h=300&fit=crop&auto=format',
               title: 'Best K-beauty store I have tried',
               review:
-                'I ordered toner, cleanser, and sunscreen. Everything was original, delivery was smooth, and my skin has never looked this fresh.',
+                'I ordered Anua Heartleaf Toner, Torriden DIVE-IN Serum, and Round Lab Dokdo Lotion. Everything was sealed and authentic, and my skin has never looked this calm.',
             },
           ],
         },
@@ -523,7 +526,7 @@ export const defaultCmsPages: Record<CmsPageSeed['key'], CmsPageSeed> = {
           eyebrow: 'Newsletter',
           title: 'Stay in the Glow Loop',
           description:
-            'Get early access to new arrivals, brand drops, and premium offers curated for Bangladesh.',
+            'Get early access to new Seoul arrivals, brand drops, and exclusive offers curated for Bangladesh.',
           images: [
             {
               title: 'Glow Ritual',
@@ -553,7 +556,7 @@ export const defaultCmsPages: Record<CmsPageSeed['key'], CmsPageSeed> = {
           title:
             'Curated Korean beauty brands for a more elevated skincare ritual.',
           description:
-            'Discover the premium names behind Castle of Princess, selected for visible results, luxurious textures, and formulas that fit modern skincare needs in Bangladesh.',
+            'Discover the authentic Seoul icons behind Castle of Princess, selected for visible results, luxurious textures, and formulas that fit modern skincare needs in Bangladesh.',
           primaryHref: '/products?sort=featured',
           primaryLabel: 'Shop Brand Edit',
           secondaryHref: '/concerns',
@@ -573,19 +576,19 @@ export const defaultCmsPages: Record<CmsPageSeed['key'], CmsPageSeed> = {
             {
               title: 'Authentic Sourcing',
               description:
-                'Curated from trusted Korean beauty lines with luxury retail presentation.',
+                'Direct from trusted Korean beauty houses with verified batch codes and luxury presentation.',
               icon: 'ShieldCheck',
             },
             {
               title: 'Concern-Based Selection',
               description:
-                'Chosen for acne, sensitivity, hydration, brightening, and barrier support.',
+                'Chosen for acne, dark spots, sensitivity, hydration, brightening, and barrier support.',
               icon: 'Sparkles',
             },
             {
               title: 'Premium Results',
               description:
-                'Each brand is selected for texture, finish, and visible skin confidence.',
+                'Each brand is selected for weightless texture, silky finish, and visible skin confidence.',
               icon: 'Star',
             },
           ],
@@ -605,46 +608,82 @@ export const defaultCmsPages: Record<CmsPageSeed['key'], CmsPageSeed> = {
               name: 'COSRX',
               tagline: 'Barrier-first essentials with cult-favorite actives.',
               description:
-                'Known for skin-repairing formulas, snail mucin icons, and gentle acne care that fits daily Bangladeshi routines.',
+                'Known for skin-repairing Snail 96 Mucin icons and low-pH daily cleansers that fit Bangladeshi routines.',
               image:
-                'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1200&h=1400&fit=crop&auto=format',
-              specialties: ['Barrier Repair', 'Acne Care', 'Hydration'],
+                'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=1200&h=1400&fit=crop&auto=format',
+              specialties: ['Barrier Repair', 'Snail Mucin', 'Acne Care'],
             },
             {
               name: 'Beauty of Joseon',
               tagline: 'Hanbang-inspired glow care with elegant textures.',
               description:
-                'A brand celebrated for rice and ginseng-powered formulas that deliver calm brightness and a refined glow.',
+                'Celebrated worldwide for rice, ginseng, and propolis formulas including the viral Relief Sun SPF50+.',
               image:
-                'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=1200&h=1400&fit=crop&auto=format',
-              specialties: ['Brightening', 'Hanbang', 'Glow'],
+                'https://images.unsplash.com/photo-1619451334792-150fd785ee74?w=1200&h=1400&fit=crop&auto=format',
+              specialties: ['Hanbang', 'UV Protection', 'Brightening'],
             },
             {
               name: 'Anua',
               tagline: 'Modern calming care for sensitive, stressed skin.',
               description:
-                'Heartleaf-rich, minimal formulas designed to soothe irritation, refine texture, and keep routines breathable.',
+                'Heartleaf-rich and TXA-powered minimal formulas designed to soothe redness, refine pores, and fade spots.',
               image:
-                'https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=1200&h=1400&fit=crop&auto=format',
-              specialties: ['Calming', 'Sensitive Skin', 'Balance'],
+                'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=1200&h=1400&fit=crop&auto=format',
+              specialties: ['Heartleaf', 'Dark Spots', 'Pore Care'],
             },
             {
-              name: 'Some By Mi',
-              tagline: 'AHA/BHA/PHA treatment icons with a premium feel.',
+              name: 'SKIN1004',
+              tagline: 'Pure Madagascar Centella for calm, resilient barriers.',
               description:
-                'A high-performance K-beauty brand loved for exfoliating routines and concern-focused treatment products.',
+                'Minimalist, hypoallergenic Cica ampoules and ceramide gel-creams loved by sensitive skin worldwide.',
               image:
-                'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&h=1400&fit=crop&auto=format',
-              specialties: ['Texture Care', 'Pore Refining', 'Acne Control'],
+                'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=1200&h=1400&fit=crop&auto=format',
+              specialties: ['Pure Centella', 'Redness Relief', 'Ceramides'],
             },
             {
               name: 'Round Lab',
-              tagline: 'Comforting hydration with a clean, airy feel.',
+              tagline: 'Comforting mineral hydration with a clean, airy feel.',
               description:
-                'Round Lab delivers soft, moisture-rich formulas that support skin barrier strength and everyday comfort.',
+                'Ulleungdo deep sea water and Inje birch sap formulas that quench skin and fortify moisture barriers.',
               image:
-                'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&h=1400&fit=crop&auto=format',
-              specialties: ['Moisture', 'Barrier Support', 'Softening'],
+                'https://images.unsplash.com/photo-1617897903246-719242758050?w=1200&h=1400&fit=crop&auto=format',
+              specialties: ['Deep Sea Water', 'Birch SPF', 'Barrier Support'],
+            },
+            {
+              name: 'Torriden',
+              tagline: 'Seoul’s #1 5D Hyaluronic Acid hydration specialist.',
+              description:
+                'Clean, vegan, featherlight serums engineered for instant plumping and zero-stickiness glass skin.',
+              image:
+                'https://images.unsplash.com/photo-1556229010-aa3f7ff66b24?w=1200&h=1400&fit=crop&auto=format',
+              specialties: ['5D Hyaluronic', 'Glass Skin', 'Vegan'],
+            },
+            {
+              name: 'Laneige',
+              tagline: 'Indulgent overnight moisture and glossy lip rituals.',
+              description:
+                'Pioneers of Water Science™ sleeping masks and the iconic Berry Lip Sleeping Mask.',
+              image:
+                'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=1200&h=1400&fit=crop&auto=format',
+              specialties: ['Sleeping Masks', 'Lip Care', 'Probiotics'],
+            },
+            {
+              name: 'Some By Mi',
+              tagline: 'AHA/BHA/PHA treatment icons for clear, smooth pores.',
+              description:
+                'Targeted chemical exfoliation and tea tree formulas trusted for acne-prone and textured skin.',
+              image:
+                'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=1200&h=1400&fit=crop&auto=format',
+              specialties: ['AHA/BHA/PHA', 'Pore Refining', 'Acne Control'],
+            },
+            {
+              name: 'Innisfree',
+              tagline: 'Jeju Island botanicals crafted for fresh, balanced skin.',
+              description:
+                'Home to the iconic Jeju Volcanic Pore Clay Mask for weekly oil control and deep detoxification.',
+              image:
+                'https://images.unsplash.com/photo-1598452963314-b09f397a5c48?w=1200&h=1400&fit=crop&auto=format',
+              specialties: ['Jeju Volcanic', 'Oil Control', 'Clay Detox'],
             },
           ],
         },

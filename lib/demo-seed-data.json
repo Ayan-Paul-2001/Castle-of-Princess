@@ -1,0 +1,1910 @@
+{
+  "brands": [
+    "COSRX",
+    "Beauty of Joseon",
+    "Anua",
+    "Some By Mi",
+    "Round Lab",
+    "SKIN1004",
+    "Laneige",
+    "Innisfree",
+    "Torriden"
+  ],
+  "categories": [
+    {
+      "id": "cat_1",
+      "name": "Cleanser",
+      "slug": "cleanser",
+      "productCount": 2,
+      "featured": true,
+      "image": "/categories/Cleanser.jpg"
+    },
+    {
+      "id": "cat_2",
+      "name": "Toner & Mist",
+      "slug": "toner-mist",
+      "productCount": 3,
+      "featured": true,
+      "image": "/categories/toner-mist.jpg"
+    },
+    {
+      "id": "cat_3",
+      "name": "Serum & Essence",
+      "slug": "serum-essence",
+      "productCount": 5,
+      "featured": true,
+      "image": "/categories/serum-essence.jpg"
+    },
+    {
+      "id": "cat_4",
+      "name": "Moisturiser",
+      "slug": "moisturiser",
+      "productCount": 2,
+      "featured": true,
+      "image": "/categories/Moisturiser.jpg"
+    },
+    {
+      "id": "cat_5",
+      "name": "Sun Protection",
+      "slug": "sun-protection",
+      "productCount": 2,
+      "featured": true,
+      "image": "/categories/sun-protection.jpg"
+    },
+    {
+      "id": "cat_6",
+      "name": "Face Mask",
+      "slug": "face-mask",
+      "productCount": 2,
+      "featured": true,
+      "image": "/categories/face-mask.jpg"
+    },
+    {
+      "id": "cat_7",
+      "name": "Exfoliator",
+      "slug": "exfoliator",
+      "productCount": 1,
+      "featured": false,
+      "image": "/categories/Exfoliator.jpg"
+    },
+    {
+      "id": "cat_8",
+      "name": "Eye Care",
+      "slug": "eye-care",
+      "productCount": 1,
+      "featured": false,
+      "image": "/categories/eye-care.jpg"
+    },
+    {
+      "id": "cat_9",
+      "name": "Lip Care",
+      "slug": "lip-care",
+      "productCount": 1,
+      "featured": false,
+      "image": "/categories/lip-care.jpg"
+    },
+    {
+      "id": "cat_10",
+      "name": "Makeup Remover",
+      "slug": "makeup-remover",
+      "productCount": 1,
+      "featured": false,
+      "image": "/categories/makeup-remover.jpg"
+    },
+    {
+      "id": "cat_11",
+      "name": "Skin Care Sets & Kits",
+      "slug": "skin-care-set-kits",
+      "productCount": 1,
+      "featured": false,
+      "image": "/categories/skin-care-set-kits.jpg"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod_1",
+      "name": "COSRX Advanced Snail 96 Mucin Power Essence",
+      "slug": "cosrx-advanced-snail-96-mucin-power-essence",
+      "description": "Experience the iconic Korean glass-skin treatment with COSRX Advanced Snail 96 Mucin Power Essence. Formulated with 96.3% snail secretion filtrate, this silky, lightweight essence intensely hydrates, repairs compromised skin barriers, and visibly smooths uneven texture without feeling heavy in Bangladesh's humid weather.\n\nKey benefits:\n- Deeply plumps dehydrated skin for a natural, luminous bounce\n- Supports faster barrier recovery and calms post-acne redness\n- Softens fine lines and boosts elasticity with panthenol and allantoin\n- Layers effortlessly under serums, creams, and daily sunscreen",
+      "shortDescription": "Iconic 96% snail mucin essence for deep hydration, barrier repair, and glass-skin radiance.",
+      "brand": "COSRX",
+      "category": "Serum & Essence",
+      "price": 3200,
+      "salePrice": 2650,
+      "stock": 28,
+      "soldCount": 420,
+      "createdAt": "2026-11-18",
+      "images": [
+        {
+          "id": "prod_1_img_1",
+          "url": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "COSRX Advanced Snail 96 Mucin Power Essence bottle",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_1_img_2",
+          "url": "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "COSRX Snail Mucin glossy essence texture",
+          "isPrimary": false
+        },
+        {
+          "id": "prod_1_img_3",
+          "url": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Korean hydration essence ritual",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["dry", "normal", "combination", "sensitive"],
+      "skinConcerns": ["hydration", "brightening", "aging"],
+      "tags": ["snail mucin", "glass skin", "barrier repair", "bestseller"],
+      "visibilityFlags": ["Glossy Shelf", "Radiance Ritual", "Premium Care"],
+      "ingredients": "Snail Secretion Filtrate (96.3%), Betaine, Butylene Glycol, 1,2-Hexanediol, Sodium Polyacrylate, Phenoxyethanol, Sodium Hyaluronate, Allantoin, Ethyl Hexanediol, Carbomer, Panthenol, Arginine.",
+      "howToUse": "After cleansing and toning, dispense 2-3 pumps onto clean palms and gently pat across face and neck until fully absorbed. Follow with moisturiser morning and night.",
+      "variants": [
+        { "id": "prod_1_var_1", "name": "Size", "value": "100ml", "stock": 28, "priceModifier": 0 }
+      ],
+      "rating": 4.9,
+      "reviewCount": 245,
+      "status": "active",
+      "featured": true,
+      "trending": true,
+      "onSale": true,
+      "seo": {
+        "title": "COSRX Advanced Snail 96 Mucin Power Essence in Bangladesh",
+        "description": "Shop authentic COSRX Snail 96 Mucin Essence in Bangladesh for glass-skin hydration and barrier repair.",
+        "keywords": ["cosrx snail mucin bd", "korean essence bangladesh", "glass skin essence"]
+      },
+      "sku": "COP-COSRX-001"
+    },
+    {
+      "id": "prod_2",
+      "name": "Beauty of Joseon Relief Sun: Rice + Probiotics SPF50+ PA++++",
+      "slug": "beauty-of-joseon-relief-sun-rice-probiotics",
+      "description": "A viral Korean organic sunscreen that feels just like a silky, breathable moisturiser. Enriched with 30% rice extract and grain fermented probiotics, Relief Sun provides broad-spectrum SPF50+ PA++++ UV defense with zero white cast, zero eye sting, and a softly luminous finish suited to warm weather.\n\nWhy customers love it:\n- Weightless cream texture absorbs cleanly with no greasy film\n- 30% rice extract and niacinamide nourish and brighten dull tone\n- Gentle enough for sensitive and acne-prone skin types\n- Wears seamlessly beneath makeup or alone for a satin glow",
+      "shortDescription": "Weightless Korean SPF50+ PA++++ rice & probiotics sunscreen with zero white cast.",
+      "brand": "Beauty of Joseon",
+      "category": "Sun Protection",
+      "price": 2250,
+      "salePrice": 1890,
+      "stock": 35,
+      "soldCount": 510,
+      "createdAt": "2026-11-22",
+      "images": [
+        {
+          "id": "prod_2_img_1",
+          "url": "https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Beauty of Joseon Relief Sun SPF50+ tube",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_2_img_2",
+          "url": "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Lightweight Korean sunscreen cream swatch",
+          "isPrimary": false
+        },
+        {
+          "id": "prod_2_img_3",
+          "url": "/categories/sun-protection.jpg",
+          "alt": "Daily Korean UV protection ritual",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["dry", "normal", "combination", "sensitive", "oily"],
+      "skinConcerns": ["hydration", "brightening", "dark spots"],
+      "tags": ["spf50", "rice extract", "no white cast", "bestseller"],
+      "visibilityFlags": ["Glossy Shelf", "K-Beauty Mood", "Silk Glow"],
+      "ingredients": "Water, Oryza Sativa (Rice) Extract (30%), Dibutyl Adipate, Propanediol, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Niacinamide, Lactobacillus/Pumpkin Ferment Extract, Camellia Sinensis Leaf Extract, Adenosine.",
+      "howToUse": "As the final step of your morning skincare routine, apply two finger-lengths evenly over face, ears, and neck 15 minutes before sun exposure. Reapply every 2-3 hours outdoors.",
+      "variants": [
+        { "id": "prod_2_var_1", "name": "Size", "value": "50ml", "stock": 35, "priceModifier": 0 }
+      ],
+      "rating": 4.9,
+      "reviewCount": 318,
+      "status": "active",
+      "featured": true,
+      "trending": true,
+      "onSale": true,
+      "seo": {
+        "title": "Beauty of Joseon Relief Sun SPF50+ in Bangladesh",
+        "description": "Authentic Beauty of Joseon Rice + Probiotics sunscreen in Bangladesh with no white cast.",
+        "keywords": ["beauty of joseon sunscreen bd", "korean sunscreen bangladesh", "relief sun spf50"]
+      },
+      "sku": "COP-BOJ-002"
+    },
+    {
+      "id": "prod_3",
+      "name": "Anua Heartleaf 77% Soothing Toner",
+      "slug": "anua-heartleaf-77-soothing-toner",
+      "description": "Korea's cult-favorite calming toner infused with 77% Houttuynia Cordata (Heartleaf) extract harvested in Korea. Specially crafted to visibly calm redness, refine congested pores, and restore optimal pH balance for sensitive, reactive, or breakout-prone skin.\n\nWhy it stands out:\n- Watery, fast-absorbing texture ideal for multi-layer hydration\n- Non-comedogenic and fragrance-free formula\n- Works brilliantly as a 5-minute calming toner pad compress on inflamed spots",
+      "shortDescription": "Cult-favorite calming toner with 77% Heartleaf extract to soothe redness and breakouts.",
+      "brand": "Anua",
+      "category": "Toner & Mist",
+      "price": 2150,
+      "salePrice": 1790,
+      "stock": 7,
+      "soldCount": 365,
+      "createdAt": "2026-11-15",
+      "images": [
+        {
+          "id": "prod_3_img_1",
+          "url": "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Anua Heartleaf 77% Soothing Toner bottle",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_3_img_2",
+          "url": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Calming heartleaf skincare ritual",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["oily", "combination", "sensitive", "normal"],
+      "skinConcerns": ["acne", "pore", "hydration"],
+      "tags": ["heartleaf", "calming toner", "sensitive skin", "acne care"],
+      "visibilityFlags": ["K-Beauty Mood", "Premium Care"],
+      "ingredients": "Houttuynia Cordata Extract (77%), Water, 1,2-Hexanediol, Glycerin, Betaine, Panthenol, Saccharum Officinarum (Sugarcane) Extract, Portulaca Oleracea Extract, Butylene Glycol, Centella Asiatica Extract.",
+      "howToUse": "After cleansing, apply a generous amount onto palms or cotton pads and gently pat over skin. Layer 2-3 times whenever skin feels flushed or dehydrated.",
+      "variants": [
+        { "id": "prod_3_var_1", "name": "Size", "value": "250ml", "stock": 7, "priceModifier": 0 },
+        { "id": "prod_3_var_2", "name": "Size", "value": "500ml Jumbo", "stock": 4, "priceModifier": 1150 }
+      ],
+      "rating": 4.8,
+      "reviewCount": 194,
+      "status": "active",
+      "featured": true,
+      "trending": true,
+      "onSale": true,
+      "seo": {
+        "title": "Anua Heartleaf 77% Soothing Toner Bangladesh",
+        "description": "Authentic Anua Heartleaf 77% Soothing Toner for calm, clear, acne-safe hydration.",
+        "keywords": ["anua toner bd", "heartleaf 77 toner", "soothing korean toner"]
+      },
+      "sku": "COP-ANUA-003"
+    },
+    {
+      "id": "prod_4",
+      "name": "Some By Mi AHA BHA PHA 30 Days Miracle Toner",
+      "slug": "some-by-mi-aha-bha-pha-30-days-miracle-toner",
+      "description": "Clarify congestion and smooth bumpy skin texture in 30 days with Some By Mi's iconic triple-acid exfoliating toner. Balancing AHA, BHA, and PHA with 10,000ppm natural tea tree leaf water and 2% niacinamide, it lifts dead cells and excess sebum at a skin-friendly pH 5.5.\n\nIdeal for:\n- Enlarged pores, blackheads, and recurring breakouts\n- Uneven skin texture and post-blemish dullness\n- Oily and combination skin types seeking a clearer glow",
+      "shortDescription": "Triple-acid AHA/BHA/PHA and tea tree clarifying toner for clearer pores and smoother skin.",
+      "brand": "Some By Mi",
+      "category": "Exfoliator",
+      "price": 2650,
+      "salePrice": 2290,
+      "stock": 18,
+      "soldCount": 340,
+      "createdAt": "2026-10-28",
+      "images": [
+        {
+          "id": "prod_4_img_1",
+          "url": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Some By Mi AHA BHA PHA 30 Days Miracle Toner",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_4_img_2",
+          "url": "/categories/Exfoliator.jpg",
+          "alt": "Clarifying chemical exfoliant ritual",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["oily", "combination"],
+      "skinConcerns": ["acne", "pore", "dark spots"],
+      "tags": ["aha bha pha", "tea tree", "pore care", "exfoliating toner"],
+      "visibilityFlags": ["Night Ritual", "Beauty Ritual"],
+      "ingredients": "Water, Butylene Glycol, Dipropylene Glycol, Glycerin, Niacinamide, Melaleuca Alternifolia (Tea Tree) Leaf Water (10,000ppm), Salicylic Acid (BHA), Lactobionic Acid (PHA), Citric Acid (AHA), Witch Hazel Extract.",
+      "howToUse": "Soak a cotton pad and sweep gently across clean, dry skin in the evening, avoiding eye and lip areas. Follow with soothing hydration and wear SPF the next morning.",
+      "variants": [
+        { "id": "prod_4_var_1", "name": "Size", "value": "150ml", "stock": 18, "priceModifier": 0 }
+      ],
+      "rating": 4.7,
+      "reviewCount": 276,
+      "status": "active",
+      "featured": false,
+      "trending": true,
+      "onSale": true,
+      "seo": {
+        "title": "Some By Mi AHA BHA PHA Miracle Toner Bangladesh",
+        "description": "Original Some By Mi 30 Days Miracle Toner for acne-prone and pore-congested skin.",
+        "keywords": ["some by mi miracle toner bd", "aha bha pha toner", "korean acne toner"]
+      },
+      "sku": "COP-SBM-004"
+    },
+    {
+      "id": "prod_5",
+      "name": "Beauty of Joseon Glow Serum: Propolis + Niacinamide",
+      "slug": "beauty-of-joseon-glow-serum-propolis-niacinamide",
+      "description": "A honey-like golden Hanbang serum crafted with 60% propolis extract and 2% niacinamide to calm inflammation, balance oil, and deliver a coveted lit-from-within Korean glow.\n\nHighlights:\n- Enriched with 0.5% BHA (betaine salicylate) to keep pores refined\n- Soothes stressed, blemish-prone skin while boosting luminosity\n- Silky honey texture sinks in smoothly with zero stickiness",
+      "shortDescription": "60% Propolis + 2% Niacinamide Hanbang glow serum for radiant, refined pores.",
+      "brand": "Beauty of Joseon",
+      "category": "Serum & Essence",
+      "price": 2350,
+      "stock": 24,
+      "soldCount": 295,
+      "createdAt": "2026-11-10",
+      "images": [
+        {
+          "id": "prod_5_img_1",
+          "url": "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Beauty of Joseon Glow Serum bottle",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_5_img_2",
+          "url": "https://images.unsplash.com/photo-1626784215021-2e39ccf971cd?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Propolis honey glow serum dropper",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["combination", "oily", "normal", "sensitive"],
+      "skinConcerns": ["brightening", "pore", "acne", "hydration"],
+      "tags": ["propolis", "niacinamide", "hanbang", "glow serum"],
+      "visibilityFlags": ["Radiance Ritual", "Silk Glow", "Gloss Finish"],
+      "ingredients": "Propolis Extract (60%), Dipropylene Glycol, Glycerin, Butylene Glycol, Water, Niacinamide (2%), 1,2-Hexanediol, Melia Azadirachta Flower Extract, Betaine Salicylate, Tamanu Oil, Centella Asiatica Extract.",
+      "howToUse": "Apply 2-3 drops onto clean, toned skin and pat gently to promote absorption. Use morning and evening.",
+      "variants": [
+        { "id": "prod_5_var_1", "name": "Size", "value": "30ml", "stock": 24, "priceModifier": 0 }
+      ],
+      "rating": 4.9,
+      "reviewCount": 184,
+      "status": "active",
+      "featured": true,
+      "trending": true,
+      "onSale": false,
+      "seo": {
+        "title": "Beauty of Joseon Glow Serum Propolis + Niacinamide BD",
+        "description": "Shop authentic Beauty of Joseon Glow Serum in Bangladesh for glass-skin radiance.",
+        "keywords": ["beauty of joseon glow serum bd", "propolis serum", "niacinamide korean serum"]
+      },
+      "sku": "COP-BOJ-005"
+    },
+    {
+      "id": "prod_6",
+      "name": "COSRX Low pH Good Morning Gel Cleanser",
+      "slug": "cosrx-low-ph-good-morning-cleanser",
+      "description": "Start every morning fresh with COSRX's bestselling mildly acidic gel cleanser. Formulated at skin-neutral pH 5.0–6.0 with botanical tea tree leaf oil and natural BHA, it melts overnight sebum and impurities without stripping your moisture barrier.\n\nPerfect as:\n- Your refreshing morning cleanse\n- Step 2 of a Korean double-cleansing evening routine",
+      "shortDescription": "Gentle pH-balanced daily gel cleanser with tea tree oil and natural BHA.",
+      "brand": "COSRX",
+      "category": "Cleanser",
+      "price": 1750,
+      "salePrice": 1450,
+      "stock": 42,
+      "soldCount": 460,
+      "createdAt": "2026-10-15",
+      "images": [
+        {
+          "id": "prod_6_img_1",
+          "url": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "COSRX Low pH Good Morning Gel Cleanser",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_6_img_2",
+          "url": "/categories/Cleanser.jpg",
+          "alt": "Daily low-pH Korean gel cleansing",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["oily", "combination", "normal", "sensitive"],
+      "skinConcerns": ["acne", "pore"],
+      "tags": ["low ph cleanser", "tea tree", "gel cleanser", "daily essential"],
+      "visibilityFlags": ["Premium Care", "K-Beauty Mood"],
+      "ingredients": "Water, Cocamidopropyl Betaine, Sodium Lauroyl Methyl Isethionate, Polysorbate 20, Styrax Japonicus Branch/Fruit/Leaf Extract, Saccharomyces Ferment, Cryptomeria Japonica Leaf Extract, Tea Tree Leaf Oil, Betaine Salicylate, Allantoin.",
+      "howToUse": "Massage a pea-sized amount onto damp face in gentle circular motions for 30-45 seconds, then rinse thoroughly with lukewarm water.",
+      "variants": [
+        { "id": "prod_6_var_1", "name": "Size", "value": "150ml", "stock": 42, "priceModifier": 0 }
+      ],
+      "rating": 4.7,
+      "reviewCount": 310,
+      "status": "active",
+      "featured": false,
+      "trending": true,
+      "onSale": true,
+      "seo": {
+        "title": "COSRX Low pH Good Morning Gel Cleanser Bangladesh",
+        "description": "Gentle low-pH Korean gel cleanser for balanced, fresh skin every day.",
+        "keywords": ["cosrx good morning cleanser bd", "low ph face wash", "korean cleanser"]
+      },
+      "sku": "COP-COSRX-006"
+    },
+    {
+      "id": "prod_7",
+      "name": "Round Lab 1025 Dokdo Lotion",
+      "slug": "round-lab-dokdo-tone-softening-lotion",
+      "description": "Infused with 72 natural ocean minerals from Ulleungdo deep sea water, Round Lab 1025 Dokdo Lotion wraps dehydrated skin in weightless, breathable 24-hour moisture.\n\nTriple Hyaluronic Acid, Panthenol, and Macadamia Seed Oil work harmoniously to reinforce the moisture barrier without clogging pores—making it an ideal daily moisturiser for tropical humidity.",
+      "shortDescription": "Silky deep-sea mineral lotion with triple hyaluronic acid for breathable 24-hour hydration.",
+      "brand": "Round Lab",
+      "category": "Moisturiser",
+      "price": 2450,
+      "stock": 22,
+      "soldCount": 215,
+      "createdAt": "2026-10-05",
+      "images": [
+        {
+          "id": "prod_7_img_1",
+          "url": "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Round Lab 1025 Dokdo Lotion bottle",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_7_img_2",
+          "url": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Round Lab silky moisturiser flatlay",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["dry", "normal", "sensitive", "combination"],
+      "skinConcerns": ["hydration", "aging"],
+      "tags": ["dokdo", "deep sea water", "barrier lotion", "lightweight moisturiser"],
+      "visibilityFlags": ["Glossy Shelf", "Silk Glow"],
+      "ingredients": "Water, Glycerin, Macadamia Integrifolia Seed Oil, 1,2-Hexanediol, Pentylene Glycol, Chondrus Crispus Extract, Sea Water, Panthenol, Triple Hyaluronic Acid, Allantoin.",
+      "howToUse": "After serum, apply an appropriate amount smoothly across face and neck, patting lightly until absorbed.",
+      "variants": [
+        { "id": "prod_7_var_1", "name": "Size", "value": "200ml", "stock": 22, "priceModifier": 0 }
+      ],
+      "rating": 4.8,
+      "reviewCount": 142,
+      "status": "active",
+      "featured": true,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Round Lab 1025 Dokdo Lotion in Bangladesh",
+        "description": "Mineral-rich Korean moisturising lotion for soft, barrier-protected hydration.",
+        "keywords": ["round lab dokdo lotion bd", "korean moisturiser", "barrier lotion"]
+      },
+      "sku": "COP-RLAB-007"
+    },
+    {
+      "id": "prod_8",
+      "name": "SKIN1004 Madagascar Centella Ampoule",
+      "slug": "skin1004-madagascar-centella-ampoule",
+      "description": "Powered by 100% pure Centella Asiatica extract sourced from untouched Madagascar highlands, this minimalist golden ampoule delivers instant relief to irritated, over-exfoliated, or sun-stressed skin.\n\nIts water-light texture rapidly cools redness, restores oil-water balance, and reinforces compromised skin barriers—making it a must-have staple for sensitive routines.",
+      "shortDescription": "100% pure Madagascar Centella Asiatica calming ampoule for instant barrier relief.",
+      "brand": "SKIN1004",
+      "category": "Serum & Essence",
+      "price": 2650,
+      "salePrice": 2290,
+      "stock": 19,
+      "soldCount": 312,
+      "createdAt": "2026-11-12",
+      "images": [
+        {
+          "id": "prod_8_img_1",
+          "url": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "SKIN1004 Madagascar Centella Ampoule dropper bottle",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_8_img_2",
+          "url": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Soothing Centella botanical ampoule",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["sensitive", "oily", "combination", "dry", "normal"],
+      "skinConcerns": ["acne", "hydration", "aging"],
+      "tags": ["centella", "cica", "soothing ampoule", "sensitive safe"],
+      "visibilityFlags": ["Premium Care", "Radiance Ritual"],
+      "ingredients": "Centella Asiatica Extract (100%).",
+      "howToUse": "Drop 2-3 pipettes directly onto cheeks and forehead after toning and press gently into skin. Can also be blended with moisturiser.",
+      "variants": [
+        { "id": "prod_8_var_1", "name": "Size", "value": "55ml", "stock": 19, "priceModifier": 0 },
+        { "id": "prod_8_var_2", "name": "Size", "value": "100ml", "stock": 9, "priceModifier": 700 }
+      ],
+      "rating": 4.9,
+      "reviewCount": 208,
+      "status": "active",
+      "featured": true,
+      "trending": true,
+      "onSale": true,
+      "seo": {
+        "title": "SKIN1004 Madagascar Centella Ampoule Bangladesh",
+        "description": "100% pure Madagascar Centella Asiatica ampoule for sensitive and acne-prone skin.",
+        "keywords": ["skin1004 centella ampoule bd", "cica serum bangladesh", "calming ampoule"]
+      },
+      "sku": "COP-S1004-008"
+    },
+    {
+      "id": "prod_9",
+      "name": "Anua Niacinamide 10% + TXA 4% Dark Spot Correcting Serum",
+      "slug": "anua-niacinamide-10-txa-4-dark-spot-serum",
+      "description": "Target stubborn hyperpigmentation, post-acne marks, and uneven skin tone with Anua's powerhouse brightening serum. Combining 10% Niacinamide, 4% Tranexamic Acid (TXA), and 2% Arbutin in a rosy-tinted lightweight drop, it visibly clarifies discoloration while Ceramides and Hyaluronic Acid keep the barrier calm.\n\nClinical-grade tone care without irritation or heaviness.",
+      "shortDescription": "10% Niacinamide + 4% Tranexamic Acid + 2% Arbutin serum to fade dark spots and acne marks.",
+      "brand": "Anua",
+      "category": "Serum & Essence",
+      "price": 2850,
+      "salePrice": 2490,
+      "stock": 6,
+      "soldCount": 284,
+      "createdAt": "2026-11-20",
+      "images": [
+        {
+          "id": "prod_9_img_1",
+          "url": "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Anua Niacinamide 10% + TXA 4% Serum bottle",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_9_img_2",
+          "url": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Brightening serum droplet skincare",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["normal", "oily", "combination", "dry"],
+      "skinConcerns": ["dark spots", "brightening", "pore", "acne"],
+      "tags": ["txa", "niacinamide", "dark spots", "hyperpigmentation"],
+      "visibilityFlags": ["Radiance Ritual", "Beauty Ritual", "Gloss Finish"],
+      "ingredients": "Water, Glycerin, Niacinamide (10%), Tranexamic Acid (4%), Butylene Glycol, Arbutin (2%), Sodium Hyaluronate, Ceramide NP, Centella Asiatica Extract, Vitamin B12.",
+      "howToUse": "Apply 3-4 drops onto clean skin after toner, focusing on areas with dark spots or post-blemish marks. Always pair with broad-spectrum SPF during the day.",
+      "variants": [
+        { "id": "prod_9_var_1", "name": "Size", "value": "30ml", "stock": 6, "priceModifier": 0 }
+      ],
+      "rating": 4.9,
+      "reviewCount": 167,
+      "status": "active",
+      "featured": true,
+      "trending": true,
+      "onSale": true,
+      "seo": {
+        "title": "Anua Niacinamide 10% + TXA 4% Dark Spot Serum BD",
+        "description": "Fade dark spots and post-acne marks with authentic Anua Niacinamide + TXA serum.",
+        "keywords": ["anua txa serum bd", "dark spot serum bangladesh", "niacinamide 10 serum"]
+      },
+      "sku": "COP-ANUA-009"
+    },
+    {
+      "id": "prod_10",
+      "name": "Laneige Lip Sleeping Mask EX — Berry",
+      "slug": "laneige-lip-sleeping-mask-berry",
+      "description": "Wake up to baby-soft, pillowy lips with Korea's #1 overnight lip treatment. Powered by Laneige's Berry Fruit Complex™, Vitamin C, Shea Butter, and Coconut Oil, this lush balm-mask gently melts away dry, flaky skin while locking in deep moisture all night long.\n\nDelicately scented with sweet ripe berries for a luxurious bedtime ritual.",
+      "shortDescription": "Cult-favorite overnight Berry lip mask with Vitamin C and Berry Fruit Complex for plump, smooth lips.",
+      "brand": "Laneige",
+      "category": "Lip Care",
+      "price": 2350,
+      "salePrice": 1990,
+      "stock": 16,
+      "soldCount": 330,
+      "createdAt": "2026-11-08",
+      "images": [
+        {
+          "id": "prod_10_img_1",
+          "url": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Laneige Lip Sleeping Mask Berry luxury beauty",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_10_img_2",
+          "url": "/categories/lip-care.jpg",
+          "alt": "Overnight lip care treatment",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["dry", "normal", "sensitive", "combination", "oily"],
+      "skinConcerns": ["hydration", "aging"],
+      "tags": ["lip mask", "berry", "overnight care", "bestseller"],
+      "visibilityFlags": ["Night Ritual", "Gloss Finish", "K-Beauty Mood"],
+      "ingredients": "Diisostearyl Malate, Hydrogenated Polyisobutene, Shea Butter, Murumuru Seed Butter, Berry Fruit Complex (Raspberry, Strawberry, Cranberry, Blueberry), Ascorbic Acid (Vitamin C), Coconut Oil.",
+      "howToUse": "Before bed, apply a generous layer to clean lips using the included spatula. Gently wipe away any excess in the morning, or dab lightly during the day as a glossy balm.",
+      "variants": [
+        { "id": "prod_10_var_1", "name": "Size", "value": "20g Full Size", "stock": 16, "priceModifier": 0 },
+        { "id": "prod_10_var_2", "name": "Size", "value": "8g Mini", "stock": 12, "priceModifier": -900 }
+      ],
+      "rating": 4.9,
+      "reviewCount": 265,
+      "status": "active",
+      "featured": false,
+      "trending": true,
+      "onSale": true,
+      "seo": {
+        "title": "Laneige Lip Sleeping Mask Berry in Bangladesh",
+        "description": "Shop original Laneige Berry Lip Sleeping Mask in Bangladesh for soft, nourished lips.",
+        "keywords": ["laneige lip mask bd", "berry lip sleeping mask", "korean lip care"]
+      },
+      "sku": "COP-LAN-010"
+    },
+    {
+      "id": "prod_11",
+      "name": "Laneige Water Sleeping Mask EX",
+      "slug": "laneige-water-sleeping-mask-ex",
+      "description": "Recharge tired, dull skin overnight with Laneige's refreshing probiotic gel sleeping mask. Formulated with Sleeping Micro Biome™ technology and Squalane, this cooling aqua-gel replenishes lost moisture and strengthens the skin's natural glow while you sleep.\n\nWakes up dry, fatigued complexions looking visibly rested, dewy, and supple.",
+      "shortDescription": "Cooling overnight probiotic gel mask with squalane for deeply rested, radiant morning skin.",
+      "brand": "Laneige",
+      "category": "Face Mask",
+      "price": 3400,
+      "salePrice": 2950,
+      "stock": 14,
+      "soldCount": 190,
+      "createdAt": "2026-10-22",
+      "images": [
+        {
+          "id": "prod_11_img_1",
+          "url": "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Laneige Water Sleeping Mask EX jar",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_11_img_2",
+          "url": "/categories/face-mask.jpg",
+          "alt": "Hydrating Korean overnight face mask",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["dry", "normal", "combination", "sensitive"],
+      "skinConcerns": ["hydration", "brightening", "aging"],
+      "tags": ["sleeping mask", "probiotics", "squalane", "overnight glow"],
+      "visibilityFlags": ["Night Ritual", "Glossy Shelf"],
+      "ingredients": "Water, Butylene Glycol, Glycerin, Trehalose, Squalane, Lactobacillus Ferment Lysate, Beta-Glucan, Tocopherol, Evening Primrose Root Extract, Apricot Fruit Extract.",
+      "howToUse": "Apply evenly as the final step of your evening routine 2-3 times per week. Leave on overnight and rinse gently with lukewarm water in the morning.",
+      "variants": [
+        { "id": "prod_11_var_1", "name": "Size", "value": "70ml", "stock": 14, "priceModifier": 0 }
+      ],
+      "rating": 4.8,
+      "reviewCount": 134,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": true,
+      "seo": {
+        "title": "Laneige Water Sleeping Mask EX Bangladesh",
+        "description": "Hydrating probiotic overnight mask for radiant, plump morning skin.",
+        "keywords": ["laneige water sleeping mask bd", "korean sleeping mask", "overnight hydration"]
+      },
+      "sku": "COP-LAN-011"
+    },
+    {
+      "id": "prod_12",
+      "name": "Anua Heartleaf Pore Control Cleansing Oil",
+      "slug": "anua-heartleaf-pore-control-cleansing-oil",
+      "description": "Melt away waterproof makeup, sunscreen, and stubborn sebaceous filaments with Anua's lightweight, non-comedogenic Heartleaf Pore Control Cleansing Oil. Blending Heartleaf extract with botanical jojoba, olive, and grape seed oils, it emulsifies effortlessly into a milky rinse with zero greasy residue.\n\nClinically tested safe for acne-prone skin and essential for K-beauty double cleansing.",
+      "shortDescription": "Non-comedogenic Heartleaf cleansing oil that dissolves waterproof makeup and unclogs pores.",
+      "brand": "Anua",
+      "category": "Makeup Remover",
+      "price": 2400,
+      "stock": 15,
+      "soldCount": 278,
+      "createdAt": "2026-11-04",
+      "images": [
+        {
+          "id": "prod_12_img_1",
+          "url": "https://images.unsplash.com/photo-1556228852-6d35a585d566?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Anua Heartleaf Pore Control Cleansing Oil",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_12_img_2",
+          "url": "/categories/makeup-remover.jpg",
+          "alt": "Korean oil cleansing ritual",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["oily", "combination", "sensitive", "normal"],
+      "skinConcerns": ["pore", "acne"],
+      "tags": ["cleansing oil", "double cleanse", "blackhead care", "heartleaf"],
+      "visibilityFlags": ["Beauty Ritual", "Night Ritual"],
+      "ingredients": "Ethylhexyl Palmitate, Sorbeth-30 Tetraoleate, Houttuynia Cordata Extract (10,000ppm), Simmondsia Chinensis (Jojoba) Seed Oil, Vitis Vinifera (Grape) Seed Oil, Olive Fruit Oil, Tocopherol.",
+      "howToUse": "Pump 2-3 times onto dry hands and massage over dry face for 60 seconds, concentrating on nose and T-zone. Add a splash of lukewarm water to emulsify into a milky fluid, then rinse and follow with a water-based cleanser.",
+      "variants": [
+        { "id": "prod_12_var_1", "name": "Size", "value": "200ml", "stock": 15, "priceModifier": 0 }
+      ],
+      "rating": 4.8,
+      "reviewCount": 162,
+      "status": "active",
+      "featured": false,
+      "trending": true,
+      "onSale": false,
+      "seo": {
+        "title": "Anua Heartleaf Pore Control Cleansing Oil Bangladesh",
+        "description": "Dissolve SPF, makeup, and blackheads with authentic Anua Cleansing Oil in Bangladesh.",
+        "keywords": ["anua cleansing oil bd", "korean makeup remover", "pore cleansing oil"]
+      },
+      "sku": "COP-ANUA-012"
+    },
+    {
+      "id": "prod_13",
+      "name": "Beauty of Joseon Revive Eye Serum: Ginseng + Retinal",
+      "slug": "beauty-of-joseon-revive-eye-serum-ginseng-retinal",
+      "description": "Brighten and firm delicate under-eye skin with 10% ginseng root extract and 2% encapsulated retinal liposome. Faster-acting yet gentler than classic retinol, this silky Hanbang eye serum targets fine lines, crow's feet, and dark circles without irritation.\n\nCan also be dotted on smile lines and neck creases for targeted anti-aging care.",
+      "shortDescription": "10% Ginseng + 2% Retinal Liposome eye serum for smoother, brighter, firmer under-eyes.",
+      "brand": "Beauty of Joseon",
+      "category": "Eye Care",
+      "price": 2450,
+      "salePrice": 2150,
+      "stock": 9,
+      "soldCount": 176,
+      "createdAt": "2026-10-19",
+      "images": [
+        {
+          "id": "prod_13_img_1",
+          "url": "https://images.unsplash.com/photo-1601612628452-9e99ced43524?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Beauty of Joseon Revive Eye Serum",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_13_img_2",
+          "url": "/categories/eye-care.jpg",
+          "alt": "Gentle Korean under-eye retinal serum",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["dry", "normal", "combination", "sensitive"],
+      "skinConcerns": ["aging", "dark spots", "brightening"],
+      "tags": ["retinal", "ginseng", "eye cream", "anti-aging"],
+      "visibilityFlags": ["Night Ritual", "Premium Care", "Silk Glow"],
+      "ingredients": "Water, Panax Ginseng Root Extract (10%), Glycerin, Dipropylene Glycol, Retinal Liposome (2%), Niacinamide, Adenosine, Cholesterol, Ceramide NP, Macadamia Seed Oil.",
+      "howToUse": "In your evening routine, tap 1-2 half-pumps gently around the orbital eye contour using your ring finger. Use SPF around the eye area during daytime.",
+      "variants": [
+        { "id": "prod_13_var_1", "name": "Size", "value": "30ml", "stock": 9, "priceModifier": 0 }
+      ],
+      "rating": 4.8,
+      "reviewCount": 119,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": true,
+      "seo": {
+        "title": "Beauty of Joseon Revive Eye Serum Ginseng + Retinal BD",
+        "description": "Smooth fine lines and brighten dark circles with Beauty of Joseon Revive Eye Serum.",
+        "keywords": ["beauty of joseon eye serum bd", "retinal eye cream", "korean eye care"]
+      },
+      "sku": "COP-BOJ-013"
+    },
+    {
+      "id": "prod_14",
+      "name": "Torriden DIVE-IN Low Molecular Hyaluronic Acid Serum",
+      "slug": "torriden-dive-in-hyaluronic-acid-serum",
+      "description": "Winner of multiple Olive Young #1 Serum awards in Seoul, Torriden's DIVE-IN Serum features a 5D Hyaluronic Acid Complex that penetrates multiple layers of the epidermis for instant, weightless quenching.\n\nInfused with D-Panthenol, Allantoin, and naturally pastel-blue Malachite Extract, it leaves parched or dehydrated skin instantly plumped with a satin, non-tacky finish.",
+      "shortDescription": "Award-winning 5D Low Molecular Hyaluronic Acid serum for instant, non-sticky deep plumping.",
+      "brand": "Torriden",
+      "category": "Serum & Essence",
+      "price": 2650,
+      "salePrice": 2350,
+      "stock": 21,
+      "soldCount": 248,
+      "createdAt": "2026-11-24",
+      "images": [
+        {
+          "id": "prod_14_img_1",
+          "url": "https://images.unsplash.com/photo-1556229010-aa3f7ff66b24?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Torriden DIVE-IN Hyaluronic Acid Serum bottle",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_14_img_2",
+          "url": "https://images.unsplash.com/photo-1590156546946-ce55a12a6a5d?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Hydrating hyaluronic acid glass skin drop",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["dry", "oily", "combination", "sensitive", "normal"],
+      "skinConcerns": ["hydration", "aging", "brightening"],
+      "tags": ["hyaluronic acid", "olive young #1", "plumping", "vegan"],
+      "visibilityFlags": ["Glossy Shelf", "Gloss Finish", "K-Beauty Mood"],
+      "ingredients": "Water, Butylene Glycol, Glycerin, 5D Hyaluronic Acid Complex, Panthenol, Allantoin, Trehalose, Betaine, Madecassoside, Malachite Extract, Ceramide NP.",
+      "howToUse": "Apply 3-5 drops to slightly damp skin after toner and press gently with palms. Layer an extra drop on dry patches before sealing with moisturiser.",
+      "variants": [
+        { "id": "prod_14_var_1", "name": "Size", "value": "50ml", "stock": 21, "priceModifier": 0 }
+      ],
+      "rating": 4.9,
+      "reviewCount": 152,
+      "status": "active",
+      "featured": true,
+      "trending": true,
+      "onSale": true,
+      "seo": {
+        "title": "Torriden DIVE-IN Hyaluronic Acid Serum Bangladesh",
+        "description": "Shop Seoul's #1 Torriden DIVE-IN 5D Hyaluronic Acid Serum in Bangladesh.",
+        "keywords": ["torriden dive in serum bd", "hyaluronic acid serum bangladesh", "korean hydrating serum"]
+      },
+      "sku": "COP-TOR-014"
+    },
+    {
+      "id": "prod_15",
+      "name": "Innisfree Super Volcanic Pore Clay Mask",
+      "slug": "innisfree-super-volcanic-pore-clay-mask",
+      "description": "Formulated with mineral-rich Jeju Volcanic Clusters & Spheres™, this creamy 10-in-1 wash-off clay mask absorbs excess sebum, minimizes visible pores, gently exfoliates with AHA, and cools overheated skin in just 10 minutes.\n\nA weekly detox staple for humid days and T-zone congestion that rinses off comfortably without over-drying.",
+      "shortDescription": "Jeju Volcanic Clusters clay mask to detoxify pores, control oil, and smooth skin texture.",
+      "brand": "Innisfree",
+      "category": "Face Mask",
+      "price": 2150,
+      "stock": 17,
+      "soldCount": 205,
+      "createdAt": "2026-09-25",
+      "images": [
+        {
+          "id": "prod_15_img_1",
+          "url": "https://images.unsplash.com/photo-1598452963314-b09f397a5c48?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Innisfree Super Volcanic Pore Clay Mask jar",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_15_img_2",
+          "url": "/categories/face-mask.jpg",
+          "alt": "Jeju volcanic clay pore detox ritual",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["oily", "combination", "normal"],
+      "skinConcerns": ["pore", "acne"],
+      "tags": ["clay mask", "jeju volcanic", "pore detox", "sebum control"],
+      "visibilityFlags": ["Beauty Ritual", "K-Beauty Mood"],
+      "ingredients": "Water, Titanium Dioxide, Butylene Glycol, Silica, Glycerin, Volcanic Ash (Jeju), Kaolin, Bentonite, Lactic Acid (AHA), Walnut Shell Powder.",
+      "howToUse": "After cleansing, apply an even layer over dry face, avoiding eye and lip areas. Leave on for 10 minutes, then rinse thoroughly with lukewarm water while gently massaging.",
+      "variants": [
+        { "id": "prod_15_var_1", "name": "Size", "value": "100ml", "stock": 17, "priceModifier": 0 }
+      ],
+      "rating": 4.7,
+      "reviewCount": 148,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Innisfree Super Volcanic Pore Clay Mask Bangladesh",
+        "description": "Deep pore-clearing Jeju volcanic clay mask by Innisfree available in Bangladesh.",
+        "keywords": ["innisfree volcanic clay mask bd", "korean clay mask", "pore control mask"]
+      },
+      "sku": "COP-INN-015"
+    },
+    {
+      "id": "prod_16",
+      "name": "SKIN1004 Madagascar Centella Soothing Cream",
+      "slug": "skin1004-madagascar-centella-soothing-cream",
+      "description": "A featherlight, translucent gel-cream infused with 72% Madagascar Centella Asiatica and 4 plant-derived Ceramides to instantly cool flushed skin and fortify a weakened lipid barrier.\n\nAbsorbs in seconds with zero heaviness—tailor-made for humid Bangladesh days and sensitive, redness-prone complexions.",
+      "shortDescription": "Cooling 72% Centella & 4-Ceramide barrier gel-cream for calm, supple skin.",
+      "brand": "SKIN1004",
+      "category": "Moisturiser",
+      "price": 2550,
+      "salePrice": 2250,
+      "stock": 8,
+      "soldCount": 198,
+      "createdAt": "2026-10-30",
+      "images": [
+        {
+          "id": "prod_16_img_1",
+          "url": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "SKIN1004 Madagascar Centella Soothing Cream",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_16_img_2",
+          "url": "/categories/Moisturiser.jpg",
+          "alt": "Soothing barrier gel-cream",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["sensitive", "oily", "combination", "normal"],
+      "skinConcerns": ["hydration", "acne"],
+      "tags": ["ceramides", "centella cream", "barrier cream", "gel moisturiser"],
+      "visibilityFlags": ["Premium Care", "Silk Glow"],
+      "ingredients": "Centella Asiatica Extract (72%), Glycerin, Propanediol, Trehalose, Ceramide EOP, Ceramide NS, Ceramide NP, Ceramide AP, Phytosphingosine, Tranexamic Acid, Ginger Root Extract.",
+      "howToUse": "Apply a generous pearl-sized amount over face and neck as the final step of your hydration routine, morning and night.",
+      "variants": [
+        { "id": "prod_16_var_1", "name": "Size", "value": "75ml", "stock": 8, "priceModifier": 0 }
+      ],
+      "rating": 4.8,
+      "reviewCount": 112,
+      "status": "active",
+      "featured": false,
+      "trending": true,
+      "onSale": true,
+      "seo": {
+        "title": "SKIN1004 Madagascar Centella Soothing Cream Bangladesh",
+        "description": "Lightweight Centella and Ceramide barrier gel-cream for sensitive skin in Bangladesh.",
+        "keywords": ["skin1004 soothing cream bd", "ceramide gel cream", "korean moisturiser"]
+      },
+      "sku": "COP-S1004-016"
+    },
+    {
+      "id": "prod_17",
+      "name": "Round Lab Birch Juice Moisturizing Sun Cream SPF50+ PA++++",
+      "slug": "round-lab-birch-juice-moisturizing-sun-cream",
+      "description": "Awarded Korea's #1 Glowpick & Hwahae sunscreen multiple years running, Round Lab's Birch Juice Sun Cream delivers hydrating Inje Birch Sap and Vita Hyaluronic Acid alongside silky SPF50+ PA++++ UV protection.\n\nLeaves a crisp, dewy glass-skin finish with zero pilling, zero chalkiness, and soothing daytime moisture.",
+      "shortDescription": "Award-winning Inje Birch Sap & Hyaluronic Acid SPF50+ PA++++ hydrating Korean sunscreen.",
+      "brand": "Round Lab",
+      "category": "Sun Protection",
+      "price": 2600,
+      "stock": 5,
+      "soldCount": 264,
+      "createdAt": "2026-11-16",
+      "images": [
+        {
+          "id": "prod_17_img_1",
+          "url": "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Round Lab Birch Juice Moisturizing Sun Cream",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_17_img_2",
+          "url": "/categories/sun-protection.jpg",
+          "alt": "Hydrating Korean birch juice SPF50+",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["dry", "normal", "combination", "sensitive"],
+      "skinConcerns": ["hydration", "brightening", "dark spots"],
+      "tags": ["birch juice", "spf50", "hwahae winner", "dewy sunscreen"],
+      "visibilityFlags": ["Glossy Shelf", "Silk Glow", "Gloss Finish"],
+      "ingredients": "Water, Dibutyl Adipate, Propanediol, Betula Platyphylla Japonica Juice (1,425ppm), Niacinamide, Sodium Hyaluronate, Hyaluronic Acid, Ascorbic Acid, Portulaca Oleracea Extract, Adenosine.",
+      "howToUse": "Apply generously over face and neck as the last step of your morning routine. Reapply throughout the day as needed.",
+      "variants": [
+        { "id": "prod_17_var_1", "name": "Size", "value": "50ml", "stock": 5, "priceModifier": 0 }
+      ],
+      "rating": 4.9,
+      "reviewCount": 189,
+      "status": "active",
+      "featured": true,
+      "trending": true,
+      "onSale": false,
+      "seo": {
+        "title": "Round Lab Birch Juice Sun Cream SPF50+ Bangladesh",
+        "description": "Authentic Round Lab Birch Juice Moisturizing Sun Cream in Bangladesh.",
+        "keywords": ["round lab sunscreen bd", "birch juice sun cream", "korean spf50"]
+      },
+      "sku": "COP-RLAB-017"
+    },
+    {
+      "id": "prod_18",
+      "name": "Beauty of Joseon Ginseng Essence Water",
+      "slug": "beauty-of-joseon-ginseng-essence-water",
+      "description": "Inspired by Joseon Dynasty Hanbang traditions, this luxurious essence-toner contains 80% ginseng root water paired with 2% niacinamide and adenosine to revitalize dull, tired skin.\n\nDelivers deep antioxidant hydration, balances excess oil, and preps your complexion for maximum absorption of serums and ampoules.",
+      "shortDescription": "80% Ginseng Root Water & 2% Niacinamide Hanbang essence-toner for luminous vitality.",
+      "brand": "Beauty of Joseon",
+      "category": "Toner & Mist",
+      "price": 2200,
+      "stock": 26,
+      "soldCount": 235,
+      "createdAt": "2026-10-12",
+      "images": [
+        {
+          "id": "prod_18_img_1",
+          "url": "https://images.unsplash.com/photo-1626784215021-2e39ccf971cd?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Beauty of Joseon Ginseng Essence Water bottle",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_18_img_2",
+          "url": "/categories/toner-mist.jpg",
+          "alt": "Hanbang ginseng essence toner",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["dry", "normal", "combination", "sensitive"],
+      "skinConcerns": ["hydration", "brightening", "aging"],
+      "tags": ["ginseng", "hanbang", "essence water", "brightening toner"],
+      "visibilityFlags": ["Radiance Ritual", "Beauty Ritual"],
+      "ingredients": "Panax Ginseng Root Water (80%), Butylene Glycol, Glycerin, Propanediol, Niacinamide (2%), 1,2-Hexanediol, Sodium Hyaluronate, Adenosine, Panax Ginseng Callus Culture Extract.",
+      "howToUse": "Pour a few drops into palms after cleansing and pat gently onto face and neck until absorbed. Repeat for extra glow.",
+      "variants": [
+        { "id": "prod_18_var_1", "name": "Size", "value": "150ml", "stock": 26, "priceModifier": 0 }
+      ],
+      "rating": 4.8,
+      "reviewCount": 158,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Beauty of Joseon Ginseng Essence Water Bangladesh",
+        "description": "Authentic Beauty of Joseon Ginseng Essence Water for radiant, hydrated skin.",
+        "keywords": ["beauty of joseon ginseng essence bd", "hanbang toner", "korean essence water"]
+      },
+      "sku": "COP-BOJ-018"
+    },
+    {
+      "id": "prod_19",
+      "name": "Round Lab 1025 Dokdo Cleanser",
+      "slug": "round-lab-1025-dokdo-cleanser",
+      "description": "A rich, cushiony micro-foam cleanser infused with Ulleungdo deep sea water, triple hyaluronic acid, and soothing ceramide NP. Effortlessly lifts fine urban dust, sunscreen residue, and daily impurities while leaving sensitive skin calm, soft, and comfortably hydrated.\n\nLow-pH, fragrance-free, and gentle enough for twice-daily use.",
+      "shortDescription": "Creamy low-pH deep-sea mineral foam cleanser that purifies without drying sensitive skin.",
+      "brand": "Round Lab",
+      "category": "Cleanser",
+      "price": 1850,
+      "salePrice": 1590,
+      "stock": 24,
+      "soldCount": 212,
+      "createdAt": "2026-10-25",
+      "images": [
+        {
+          "id": "prod_19_img_1",
+          "url": "/categories/Cleanser.jpg",
+          "alt": "Round Lab 1025 Dokdo Cleanser",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_19_img_2",
+          "url": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Gentle Korean micro-foam cleansing",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["dry", "sensitive", "normal", "combination"],
+      "skinConcerns": ["hydration", "pore"],
+      "tags": ["dokdo cleanser", "low ph", "sensitive cleanser", "micro foam"],
+      "visibilityFlags": ["Premium Care"],
+      "ingredients": "Water, Sodium Cocoyl Isethionate, Glycerin, Sea Water, Panthenol, Allantoin, Ceramide NP, Triple Hyaluronic Acid, Chamomile Flower Oil.",
+      "howToUse": "Lather a small amount with water in palms, massage gently across damp skin, and rinse thoroughly with lukewarm water.",
+      "variants": [
+        { "id": "prod_19_var_1", "name": "Size", "value": "150ml", "stock": 24, "priceModifier": 0 }
+      ],
+      "rating": 4.8,
+      "reviewCount": 136,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": true,
+      "seo": {
+        "title": "Round Lab 1025 Dokdo Cleanser in Bangladesh",
+        "description": "Gentle mineral-rich Korean foam cleanser for sensitive and dry skin.",
+        "keywords": ["round lab dokdo cleanser bd", "sensitive foam cleanser", "korean face wash"]
+      },
+      "sku": "COP-RLAB-019"
+    },
+    {
+      "id": "prod_20",
+      "name": "Castle of Princess Royal Glass Skin 4-Step K-Beauty Kit",
+      "slug": "royal-glass-skin-4-step-k-beauty-kit",
+      "description": "Our signature luxury gift set curated for effortless Korean glass skin in Bangladesh's climate. Includes four full-size iconic formulas: COSRX Low pH Good Morning Cleanser, Anua Heartleaf 77% Soothing Toner, COSRX Snail 96 Mucin Power Essence, and Beauty of Joseon Relief Sun SPF50+—housed in a keepsake black-and-gold gift box.\n\nSave over 18% compared to purchasing each essential individually.",
+      "shortDescription": "Curated 4-step luxury K-beauty gift box for clean, hydrated, luminous glass skin.",
+      "brand": "COSRX",
+      "category": "Skin Care Sets & Kits",
+      "price": 7900,
+      "salePrice": 6450,
+      "stock": 4,
+      "soldCount": 146,
+      "createdAt": "2026-11-26",
+      "images": [
+        {
+          "id": "prod_20_img_1",
+          "url": "/categories/skin-care-set-kits.jpg",
+          "alt": "Royal Glass Skin 4-Step K-Beauty Kit",
+          "isPrimary": true
+        },
+        {
+          "id": "prod_20_img_2",
+          "url": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Luxury Korean skincare gift set",
+          "isPrimary": false
+        },
+        {
+          "id": "prod_20_img_3",
+          "url": "https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=900&h=900&q=80",
+          "alt": "Curated K-beauty ritual presentation",
+          "isPrimary": false
+        }
+      ],
+      "skinTypes": ["dry", "normal", "combination", "sensitive", "oily"],
+      "skinConcerns": ["hydration", "brightening", "acne", "pore"],
+      "tags": ["gift set", "glass skin kit", "routine bundle", "value set"],
+      "visibilityFlags": ["Glossy Shelf", "Radiance Ritual", "Beauty Ritual", "Silk Glow"],
+      "ingredients": "Includes full-size COSRX Low pH Cleanser (150ml), Anua Heartleaf 77% Toner (250ml), COSRX Snail 96 Essence (100ml), and Beauty of Joseon Relief Sun SPF50+ (50ml).",
+      "howToUse": "Step 1: Cleanse with COSRX Low pH Gel. Step 2: Pat in Anua Heartleaf Toner. Step 3: Layer COSRX Snail 96 Essence. Step 4 (AM): Finish with Beauty of Joseon Relief Sun SPF50+.",
+      "variants": [
+        { "id": "prod_20_var_1", "name": "Edition", "value": "Full-Size Luxury Box", "stock": 4, "priceModifier": 0 }
+      ],
+      "rating": 5.0,
+      "reviewCount": 89,
+      "status": "active",
+      "featured": true,
+      "trending": true,
+      "onSale": true,
+      "seo": {
+        "title": "Royal Glass Skin 4-Step K-Beauty Kit Bangladesh",
+        "description": "Complete 4-step luxury Korean glass skin routine gift box at Castle of Princess.",
+        "keywords": ["korean skincare kit bd", "glass skin gift set", "k-beauty bundle bangladesh"]
+      },
+      "sku": "COP-KIT-020"
+    }
+  ],
+  "orders": [
+    {
+      "id": "CP2026110016",
+      "customer": "Nusrat Jahan",
+      "email": "nusrat.jahan@example.com",
+      "amount": 6450,
+      "status": "processing",
+      "paymentStatus": "paid",
+      "date": "2026-11-27",
+      "items": 1,
+      "city": "Dhaka",
+      "paymentMethod": "bKash",
+      "transactionId": "BKX94A21K8",
+      "walletPhone": "01711223344",
+      "shippingAddress": {
+        "name": "Nusrat Jahan",
+        "phone": "+8801711223344",
+        "address": "House 14, Road 7, Dhanmondi",
+        "city": "Dhaka",
+        "postalCode": "1209"
+      }
+    },
+    {
+      "id": "CP2026110015",
+      "customer": "Fatima Rahman",
+      "email": "fatima@example.com",
+      "amount": 4940,
+      "status": "shipped",
+      "paymentStatus": "paid",
+      "date": "2026-11-26",
+      "items": 2,
+      "city": "Dhaka",
+      "paymentMethod": "Nagad",
+      "transactionId": "NGD72C88P4",
+      "walletPhone": "01712345678",
+      "shippingAddress": {
+        "name": "Fatima Rahman",
+        "phone": "+8801712345678",
+        "address": "Apartment 5B, Road 11, Banani",
+        "city": "Dhaka",
+        "postalCode": "1213"
+      }
+    },
+    {
+      "id": "CP2026110014",
+      "customer": "Farzana Ahmed",
+      "email": "farzana.ahmed@example.com",
+      "amount": 4540,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "date": "2026-11-25",
+      "items": 2,
+      "city": "Chattogram",
+      "paymentMethod": "bKash",
+      "transactionId": "BKX81M19L2",
+      "walletPhone": "01819223344",
+      "shippingAddress": {
+        "name": "Farzana Ahmed",
+        "phone": "+8801819223344",
+        "address": "Plot 22, Nasirabad Housing Society",
+        "city": "Chattogram",
+        "postalCode": "4203"
+      }
+    },
+    {
+      "id": "CP2026110013",
+      "customer": "Tasnim Chowdhury",
+      "email": "tasnim.c@example.com",
+      "amount": 3880,
+      "status": "pending",
+      "paymentStatus": "pending",
+      "date": "2026-11-24",
+      "items": 2,
+      "city": "Sylhet",
+      "paymentMethod": "Cash on Delivery",
+      "shippingAddress": {
+        "name": "Tasnim Chowdhury",
+        "phone": "+8801915566778",
+        "address": "House 9, Zindabazar Main Road",
+        "city": "Sylhet",
+        "postalCode": "3100"
+      }
+    },
+    {
+      "id": "CP2026110012",
+      "customer": "Ayesha Khan",
+      "email": "ayesha@example.com",
+      "amount": 5140,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "date": "2026-11-23",
+      "items": 2,
+      "city": "Chattogram",
+      "paymentMethod": "bKash",
+      "transactionId": "BKX70R55T1",
+      "walletPhone": "01812345678",
+      "shippingAddress": {
+        "name": "Ayesha Khan",
+        "phone": "+8801812345678",
+        "address": "House 41, Agrabad Commercial Area",
+        "city": "Chattogram",
+        "postalCode": "4100"
+      }
+    },
+    {
+      "id": "CP2026110011",
+      "customer": "Mehzabin Haque",
+      "email": "mehzabin.h@example.com",
+      "amount": 7290,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "date": "2026-11-22",
+      "items": 3,
+      "city": "Dhaka",
+      "paymentMethod": "Nagad",
+      "transactionId": "NGD55V12Q9",
+      "walletPhone": "01755443322",
+      "shippingAddress": {
+        "name": "Mehzabin Haque",
+        "phone": "+8801755443322",
+        "address": "House 8, Sector 4, Uttara",
+        "city": "Dhaka",
+        "postalCode": "1230"
+      }
+    },
+    {
+      "id": "CP2026110010",
+      "customer": "Sadia Islam",
+      "email": "sadia@example.com",
+      "amount": 4240,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "date": "2026-10-19",
+      "items": 2,
+      "city": "Sylhet",
+      "paymentMethod": "bKash",
+      "transactionId": "BKX44D90W3",
+      "walletPhone": "01912345678",
+      "shippingAddress": {
+        "name": "Sadia Islam",
+        "phone": "+8801912345678",
+        "address": "24 Amberkhana Point",
+        "city": "Sylhet",
+        "postalCode": "3100"
+      }
+    },
+    {
+      "id": "CP2026090009",
+      "customer": "Nadia Hassan",
+      "email": "nadia@example.com",
+      "amount": 5600,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "date": "2026-09-14",
+      "items": 3,
+      "city": "Khulna",
+      "paymentMethod": "bKash",
+      "transactionId": "BKX33N41E6",
+      "walletPhone": "01788990011",
+      "shippingAddress": {
+        "name": "Nadia Hassan",
+        "phone": "+8801788990011",
+        "address": "18 KDA Avenue, Sonadanga",
+        "city": "Khulna",
+        "postalCode": "9100"
+      }
+    },
+    {
+      "id": "CP2026080008",
+      "customer": "Lamia Akter",
+      "email": "lamia.akter@example.com",
+      "amount": 6850,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "date": "2026-08-22",
+      "items": 3,
+      "city": "Dhaka",
+      "paymentMethod": "Nagad",
+      "transactionId": "NGD29J77H5",
+      "walletPhone": "01677889900",
+      "shippingAddress": {
+        "name": "Lamia Akter",
+        "phone": "+8801677889900",
+        "address": "House 32, Road 2, Gulshan 1",
+        "city": "Dhaka",
+        "postalCode": "1212"
+      }
+    },
+    {
+      "id": "CP2026070007",
+      "customer": "Raisa Karim",
+      "email": "raisa.karim@example.com",
+      "amount": 4950,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "date": "2026-07-18",
+      "items": 2,
+      "city": "Rajshahi",
+      "paymentMethod": "Cash on Delivery",
+      "shippingAddress": {
+        "name": "Raisa Karim",
+        "phone": "+8801744556677",
+        "address": "House 12, Upashahar Sector 2",
+        "city": "Rajshahi",
+        "postalCode": "6202"
+      }
+    },
+    {
+      "id": "CP2026060006",
+      "customer": "Fatima Rahman",
+      "email": "fatima@example.com",
+      "amount": 8400,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "date": "2026-06-11",
+      "items": 4,
+      "city": "Dhaka",
+      "paymentMethod": "bKash",
+      "transactionId": "BKX21P63Z0",
+      "walletPhone": "01712345678",
+      "shippingAddress": {
+        "name": "Fatima Rahman",
+        "phone": "+8801712345678",
+        "address": "Apartment 5B, Road 11, Banani",
+        "city": "Dhaka",
+        "postalCode": "1213"
+      }
+    },
+    {
+      "id": "CP2026050005",
+      "customer": "Samira Hossain",
+      "email": "samira.h@example.com",
+      "amount": 3650,
+      "status": "cancelled",
+      "paymentStatus": "refunded",
+      "date": "2026-05-09",
+      "items": 2,
+      "city": "Cumilla",
+      "paymentMethod": "bKash",
+      "transactionId": "BKX15K22M4",
+      "walletPhone": "01833445566",
+      "shippingAddress": {
+        "name": "Samira Hossain",
+        "phone": "+8801833445566",
+        "address": "Kandirpar Main Lane",
+        "city": "Cumilla",
+        "postalCode": "3500"
+      }
+    },
+    {
+      "id": "CP2026040004",
+      "customer": "Nusrat Jahan",
+      "email": "nusrat.jahan@example.com",
+      "amount": 5300,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "date": "2026-04-16",
+      "items": 2,
+      "city": "Dhaka",
+      "paymentMethod": "bKash",
+      "transactionId": "BKX09F34C7",
+      "walletPhone": "01711223344"
+    },
+    {
+      "id": "CP2026020003",
+      "customer": "Farzana Ahmed",
+      "email": "farzana.ahmed@example.com",
+      "amount": 4450,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "date": "2026-02-20",
+      "items": 2,
+      "city": "Chattogram",
+      "paymentMethod": "Nagad",
+      "transactionId": "NGD04B91R2",
+      "walletPhone": "01819223344"
+    },
+    {
+      "id": "CP2025110002",
+      "customer": "Fatima Rahman",
+      "email": "fatima@example.com",
+      "amount": 11200,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "date": "2025-11-15",
+      "items": 4,
+      "city": "Dhaka",
+      "paymentMethod": "bKash",
+      "transactionId": "BKX25L09A1",
+      "walletPhone": "01712345678"
+    },
+    {
+      "id": "CP2025080001",
+      "customer": "Ayesha Khan",
+      "email": "ayesha@example.com",
+      "amount": 7800,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "date": "2025-08-10",
+      "items": 3,
+      "city": "Chattogram",
+      "paymentMethod": "bKash",
+      "transactionId": "BKX25E84V5",
+      "walletPhone": "01812345678"
+    }
+  ],
+  "customers": [
+    {
+      "id": "cus_1",
+      "name": "Fatima Rahman",
+      "email": "fatima@example.com",
+      "contactNumber": "+8801712345678",
+      "orders": 9,
+      "spent": 34540,
+      "city": "Dhaka",
+      "status": "vip",
+      "lastOrder": "2026-11-26"
+    },
+    {
+      "id": "cus_2",
+      "name": "Nusrat Jahan",
+      "email": "nusrat.jahan@example.com",
+      "contactNumber": "+8801711223344",
+      "orders": 6,
+      "spent": 24850,
+      "city": "Dhaka",
+      "status": "vip",
+      "lastOrder": "2026-11-27"
+    },
+    {
+      "id": "cus_3",
+      "name": "Farzana Ahmed",
+      "email": "farzana.ahmed@example.com",
+      "contactNumber": "+8801819223344",
+      "orders": 5,
+      "spent": 18990,
+      "city": "Chattogram",
+      "status": "vip",
+      "lastOrder": "2026-11-25"
+    },
+    {
+      "id": "cus_4",
+      "name": "Ayesha Khan",
+      "email": "ayesha@example.com",
+      "contactNumber": "+8801812345678",
+      "orders": 5,
+      "spent": 16440,
+      "city": "Chattogram",
+      "status": "active",
+      "lastOrder": "2026-11-23"
+    },
+    {
+      "id": "cus_5",
+      "name": "Mehzabin Haque",
+      "email": "mehzabin.h@example.com",
+      "contactNumber": "+8801755443322",
+      "orders": 3,
+      "spent": 14190,
+      "city": "Dhaka",
+      "status": "active",
+      "lastOrder": "2026-11-22"
+    },
+    {
+      "id": "cus_6",
+      "name": "Lamia Akter",
+      "email": "lamia.akter@example.com",
+      "contactNumber": "+8801677889900",
+      "orders": 3,
+      "spent": 11650,
+      "city": "Dhaka",
+      "status": "active",
+      "lastOrder": "2026-08-22"
+    },
+    {
+      "id": "cus_7",
+      "name": "Sadia Islam",
+      "email": "sadia@example.com",
+      "contactNumber": "+8801912345678",
+      "orders": 2,
+      "spent": 8940,
+      "city": "Sylhet",
+      "status": "active",
+      "lastOrder": "2026-10-19"
+    },
+    {
+      "id": "cus_8",
+      "name": "Nadia Hassan",
+      "email": "nadia@example.com",
+      "contactNumber": "+8801788990011",
+      "orders": 2,
+      "spent": 7400,
+      "city": "Khulna",
+      "status": "active",
+      "lastOrder": "2026-09-14"
+    },
+    {
+      "id": "cus_9",
+      "name": "Tasnim Chowdhury",
+      "email": "tasnim.c@example.com",
+      "contactNumber": "+8801915566778",
+      "orders": 1,
+      "spent": 3880,
+      "city": "Sylhet",
+      "status": "active",
+      "lastOrder": "2026-11-24"
+    },
+    {
+      "id": "cus_10",
+      "name": "Maliha Noor",
+      "email": "maliha@example.com",
+      "contactNumber": "+8801612345678",
+      "orders": 0,
+      "spent": 0,
+      "city": "Dhaka",
+      "status": "inactive",
+      "lastOrder": "No orders yet"
+    }
+  ],
+  "coupons": [
+    {
+      "id": "coupon_1",
+      "code": "GLOW10",
+      "discount": 10,
+      "type": "percent",
+      "minimumSpend": 2000,
+      "expiresAt": "2027-12-31",
+      "active": true,
+      "description": "10% off your Korean skincare order over ৳2,000"
+    },
+    {
+      "id": "coupon_2",
+      "code": "PRINCESS500",
+      "discount": 500,
+      "type": "fixed",
+      "minimumSpend": 4000,
+      "expiresAt": "2027-12-31",
+      "active": true,
+      "description": "Flat ৳500 off luxury orders over ৳4,000"
+    },
+    {
+      "id": "coupon_3",
+      "code": "KBEAUTY15",
+      "discount": 15,
+      "type": "percent",
+      "minimumSpend": 5000,
+      "expiresAt": "2027-06-30",
+      "active": true,
+      "description": "15% off K-Beauty bundles & routine builds over ৳5,000"
+    },
+    {
+      "id": "coupon_4",
+      "code": "WELCOME200",
+      "discount": 200,
+      "type": "fixed",
+      "minimumSpend": 1500,
+      "expiresAt": "2027-12-31",
+      "active": true,
+      "description": "৳200 welcome gift for first-time Princess shoppers"
+    },
+    {
+      "id": "coupon_5",
+      "code": "VIPGLOW20",
+      "discount": 20,
+      "type": "percent",
+      "minimumSpend": 8000,
+      "expiresAt": "2027-09-30",
+      "active": false,
+      "description": "Seasonal VIP flash campaign (paused)"
+    }
+  ],
+  "banners": [
+    {
+      "id": "banner_1",
+      "title": "Winter Glow Sale — Up to 20% Off K-Beauty Icons",
+      "placement": "home-hero",
+      "cta": "Shop the sale",
+      "active": true
+    },
+    {
+      "id": "banner_2",
+      "title": "Sensitive Skin Week — Centella & Heartleaf Edit",
+      "placement": "category-strip",
+      "cta": "Explore calming care",
+      "active": true
+    },
+    {
+      "id": "banner_3",
+      "title": "Royal Glass Skin Gift Box — Save ৳1,450",
+      "placement": "flash-sale",
+      "cta": "Shop Gift Kit",
+      "active": true
+    },
+    {
+      "id": "banner_4",
+      "title": "Free Express Delivery Across Bangladesh Over ৳2,000",
+      "placement": "category-strip",
+      "cta": "Browse Bestsellers",
+      "active": false
+    }
+  ],
+  "subscribers": [
+    {
+      "id": "sub_1",
+      "email": "nusrat.jahan@example.com",
+      "source": "Homepage newsletter",
+      "subscribedAt": "2026-11-24",
+      "status": "subscribed"
+    },
+    {
+      "id": "sub_2",
+      "email": "fatima@example.com",
+      "source": "Checkout opt-in",
+      "subscribedAt": "2026-11-20",
+      "status": "subscribed"
+    },
+    {
+      "id": "sub_3",
+      "email": "farzana.ahmed@example.com",
+      "source": "Blog article",
+      "subscribedAt": "2026-11-15",
+      "status": "subscribed"
+    },
+    {
+      "id": "sub_4",
+      "email": "mehzabin.h@example.com",
+      "source": "Homepage newsletter",
+      "subscribedAt": "2026-11-11",
+      "status": "subscribed"
+    },
+    {
+      "id": "sub_5",
+      "email": "lamia.akter@example.com",
+      "source": "Glass Skin campaign",
+      "subscribedAt": "2026-10-29",
+      "status": "subscribed"
+    },
+    {
+      "id": "sub_6",
+      "email": "beautyfeed@example.com",
+      "source": "Blog article",
+      "subscribedAt": "2026-10-18",
+      "status": "subscribed"
+    },
+    {
+      "id": "sub_7",
+      "email": "glowlover@example.com",
+      "source": "Homepage newsletter",
+      "subscribedAt": "2026-09-22",
+      "status": "subscribed"
+    },
+    {
+      "id": "sub_8",
+      "email": "optout@example.com",
+      "source": "Campaign landing page",
+      "subscribedAt": "2026-08-11",
+      "status": "unsubscribed"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev_1",
+      "product": "COSRX Advanced Snail 96 Mucin Power Essence",
+      "customer": "Nusrat Jahan",
+      "rating": 5,
+      "title": "Instant glass-skin bounce!",
+      "comment": "I apply two pumps on damp skin right after toner and my dry patches vanished within a week. Authentic Korean stock and gorgeous luxury packaging from Castle of Princess.",
+      "status": "approved",
+      "reply": "Thank you so much, Nusrat! Applying Snail 96 on damp skin is our favorite K-beauty tip for maximum glass-skin glow.",
+      "replyBy": "Castle of Princess"
+    },
+    {
+      "id": "rev_2",
+      "product": "COSRX Advanced Snail 96 Mucin Power Essence",
+      "customer": "Fatima Rahman",
+      "rating": 5,
+      "title": "Holy grail barrier repair essence",
+      "comment": "My third bottle already! Soothes irritation after retinoids and gives such a healthy glow without feeling greasy in Dhaka weather.",
+      "status": "approved"
+    },
+    {
+      "id": "rev_3",
+      "product": "Beauty of Joseon Relief Sun: Rice + Probiotics SPF50+ PA++++",
+      "customer": "Farzana Ahmed",
+      "rating": 5,
+      "title": "Zero white cast and feels like silk",
+      "comment": "Finally a sunscreen I actually look forward to wearing every morning. No greasiness, no eye sting, and my foundation glides right over it.",
+      "status": "approved",
+      "reply": "We love hearing that, Farzana! Relief Sun is our #1 bestseller for Bangladesh weather.",
+      "replyBy": "Castle of Princess"
+    },
+    {
+      "id": "rev_4",
+      "product": "Beauty of Joseon Relief Sun: Rice + Probiotics SPF50+ PA++++",
+      "customer": "Mehzabin Haque",
+      "rating": 5,
+      "title": "100% authentic and super lightweight",
+      "comment": "Checked the batch code on arrival—completely genuine. Leaves a soft natural glow rather than oily shine.",
+      "status": "approved"
+    },
+    {
+      "id": "rev_5",
+      "product": "Anua Heartleaf 77% Soothing Toner",
+      "customer": "Ayesha Khan",
+      "rating": 5,
+      "title": "Calmed my redness overnight",
+      "comment": "Soaking cotton pads with this toner for 5 minutes completely calms angry breakouts and heat redness. Refreshing and featherlight!",
+      "status": "approved"
+    },
+    {
+      "id": "rev_6",
+      "product": "Anua Heartleaf 77% Soothing Toner",
+      "customer": "Sadia Islam",
+      "rating": 4,
+      "title": "Gentle everyday staple",
+      "comment": "Very soothing for my sensitive combination skin. Wish the 500ml jumbo bottle stayed in stock longer!",
+      "status": "approved"
+    },
+    {
+      "id": "rev_7",
+      "product": "Some By Mi AHA BHA PHA 30 Days Miracle Toner",
+      "customer": "Lamia Akter",
+      "rating": 5,
+      "title": "Cleared my stubborn forehead texture",
+      "comment": "Used it three nights a week and noticed much smaller-looking pores and fewer breakouts by week three. Never felt harsh or stinging.",
+      "status": "approved"
+    },
+    {
+      "id": "rev_8",
+      "product": "Beauty of Joseon Glow Serum: Propolis + Niacinamide",
+      "customer": "Nusrat Jahan",
+      "rating": 5,
+      "title": "Lit-from-within honey glow",
+      "comment": "The texture feels so luxe! My skin looks noticeably brighter and my T-zone stays balanced all day.",
+      "status": "approved"
+    },
+    {
+      "id": "rev_9",
+      "product": "COSRX Low pH Good Morning Gel Cleanser",
+      "customer": "Raisa Karim",
+      "rating": 5,
+      "title": "Clean without any tight feeling",
+      "comment": "Love the mild tea tree scent and gentle lather. My skin feels fresh, balanced, and never stripped after washing.",
+      "status": "approved"
+    },
+    {
+      "id": "rev_10",
+      "product": "Round Lab 1025 Dokdo Lotion",
+      "customer": "Nadia Hassan",
+      "rating": 5,
+      "title": "Best lightweight daytime moisturiser",
+      "comment": "Absorbs instantly with zero heaviness yet keeps my skin hydrated under AC all day long.",
+      "status": "approved"
+    },
+    {
+      "id": "rev_11",
+      "product": "SKIN1004 Madagascar Centella Ampoule",
+      "customer": "Fatima Rahman",
+      "rating": 5,
+      "title": "Liquid calm in a bottle",
+      "comment": "Whenever my skin feels stressed from sun or new actives, two droppers of this Centella ampoule bring it straight back to peace.",
+      "status": "approved",
+      "reply": "Pure Madagascar Centella really is magic for sensitive days—thank you for sharing, Fatima!",
+      "replyBy": "Castle of Princess"
+    },
+    {
+      "id": "rev_12",
+      "product": "Anua Niacinamide 10% + TXA 4% Dark Spot Correcting Serum",
+      "customer": "Mehzabin Haque",
+      "rating": 5,
+      "title": "Visibly faded old acne marks",
+      "comment": "After 4 weeks of consistent use with sunscreen, my post-acne dark spots have faded dramatically. Zero irritation too!",
+      "status": "approved"
+    },
+    {
+      "id": "rev_13",
+      "product": "Laneige Lip Sleeping Mask EX — Berry",
+      "customer": "Farzana Ahmed",
+      "rating": 5,
+      "title": "Softest lips by morning",
+      "comment": "A tiny swipe lasts all night and one jar lasts almost a year. Matte lipsticks go on effortlessly now.",
+      "status": "approved"
+    },
+    {
+      "id": "rev_14",
+      "product": "Laneige Water Sleeping Mask EX",
+      "customer": "Lamia Akter",
+      "rating": 5,
+      "title": "Feels like 8 hours of beauty sleep",
+      "comment": "Super cooling gel texture that sinks right in without transferring onto my pillow. Skin looks plumper every morning.",
+      "status": "approved"
+    },
+    {
+      "id": "rev_15",
+      "product": "Anua Heartleaf Pore Control Cleansing Oil",
+      "customer": "Ayesha Khan",
+      "rating": 5,
+      "title": "Melts waterproof mascara effortlessly",
+      "comment": "Emulsifies cleanly with water and completely cleared the tiny bumps around my nose without breaking me out.",
+      "status": "approved"
+    },
+    {
+      "id": "rev_16",
+      "product": "Beauty of Joseon Revive Eye Serum: Ginseng + Retinal",
+      "customer": "Nadia Hassan",
+      "rating": 5,
+      "title": "Gentle yet effective under-eye care",
+      "comment": "Zero milia and zero irritation. My under-eye concealer creases far less since adding this to my PM routine.",
+      "status": "approved"
+    },
+    {
+      "id": "rev_17",
+      "product": "Torriden DIVE-IN Low Molecular Hyaluronic Acid Serum",
+      "customer": "Sadia Islam",
+      "rating": 5,
+      "title": "Seoul #1 serum lives up to the hype",
+      "comment": "Instant hydration without any stickiness. Works wonders layered under moisturiser during dry winter air.",
+      "status": "approved"
+    },
+    {
+      "id": "rev_18",
+      "product": "Innisfree Super Volcanic Pore Clay Mask",
+      "customer": "Raisa Karim",
+      "rating": 5,
+      "title": "Instant pore refresh in 10 minutes",
+      "comment": "Controls T-zone oil beautifully and makes my nose look noticeably smoother after just one wash.",
+      "status": "approved"
+    },
+    {
+      "id": "rev_19",
+      "product": "SKIN1004 Madagascar Centella Soothing Cream",
+      "customer": "Tasnim Chowdhury",
+      "rating": 5,
+      "title": "Cooling gel-cream dream",
+      "comment": "Feels so refreshing when applied and strengthens my skin barrier without ever feeling heavy.",
+      "status": "approved"
+    },
+    {
+      "id": "rev_20",
+      "product": "Round Lab Birch Juice Moisturizing Sun Cream SPF50+ PA++++",
+      "customer": "Nusrat Jahan",
+      "rating": 5,
+      "title": "Dewy glow with zero pilling",
+      "comment": "So hydrating I can skip daytime moisturiser in summer and go straight from serum to this SPF.",
+      "status": "approved"
+    },
+    {
+      "id": "rev_21",
+      "product": "Beauty of Joseon Ginseng Essence Water",
+      "customer": "Fatima Rahman",
+      "rating": 5,
+      "title": "Luxurious Hanbang hydration",
+      "comment": "Makes my skin look rested and bright even on busy mornings. Subtle herbal scent feels like a spa.",
+      "status": "approved"
+    },
+    {
+      "id": "rev_22",
+      "product": "Castle of Princess Royal Glass Skin 4-Step K-Beauty Kit",
+      "customer": "Mehzabin Haque",
+      "rating": 5,
+      "title": "Best K-beauty gift box in Dhaka!",
+      "comment": "Ordered this for my sister's birthday—the black and gold presentation looked straight out of a boutique and every full-size product was 100% original.",
+      "status": "approved",
+      "reply": "Happy Birthday to your sister! We're thrilled she loved the Royal Glass Skin Kit.",
+      "replyBy": "Castle of Princess"
+    },
+    {
+      "id": "rev_23",
+      "product": "Round Lab 1025 Dokdo Cleanser",
+      "customer": "Tasnim Chowdhury",
+      "rating": 5,
+      "title": "Soft micro-foam for sensitive skin",
+      "comment": "Just tried this for the first time and it leaves my skin super clean without redness. Excited to keep using it!",
+      "status": "pending"
+    },
+    {
+      "id": "rev_24",
+      "product": "Some By Mi AHA BHA PHA 30 Days Miracle Toner",
+      "customer": "Samira Hossain",
+      "rating": 3,
+      "title": "Courier box arrived slightly dented",
+      "comment": "Product inside was sealed and fine, though outer courier carton had a corner dent.",
+      "status": "rejected"
+    }
+  ],
+  "shippingSettings": {
+    "state": {
+      "active": true,
+      "condition": "upper",
+      "threshold": 2000,
+      "shippingDhaka": 70,
+      "shippingOutside": 120
+    },
+    "version": 0
+  },
+  "storeSettings": {
+    "storeName": "Castle of Princess",
+    "supportEmail": "hello@castleofprincess.com",
+    "supportPhone": "+880 1712-345678",
+    "currency": "BDT",
+    "sslcommerzSandbox": true,
+    "freeShippingThreshold": "2000",
+    "location": "Banani, Dhaka, Bangladesh",
+    "hours": "Sat - Thu, 10AM - 8PM"
+  },
+  "brandSettings": {
+    "homepageHeadline": "Glossy Rituals For Radiant Skin",
+    "metaDescription": "Discover authentic Korean skincare and K-beauty icons curated for Bangladesh—COSRX, Beauty of Joseon, Anua, SKIN1004, Laneige, Round Lab & Torriden.",
+    "instagram": "https://instagram.com/castleofprincessbd",
+    "facebook": "https://facebook.com/castleofprincessbd"
+  }
+}

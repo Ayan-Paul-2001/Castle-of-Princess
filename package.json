@@ -2,12 +2,18 @@
   "name": "castle-of-princess",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=10.0.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "seed:demo": "node scripts/seed-demo-data.js",
+    "seed:admins": "node scripts/seed-admins.js"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -26,8 +32,8 @@
     "framer-motion": "^11.5.4",
     "lucide-react": "^0.454.0",
     "marked": "^18.0.4",
-    "mongoose": "^8.5.0",
-    "next": "^15.0.0",
+    "mongoose": "^8.24.11",
+    "next": "^15.5.29",
     "next-auth": "^5.0.0-beta.22",
     "nodemailer": "^7.0.13",
     "react": "^18.3.1",
@@ -43,14 +49,14 @@
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
-    "@types/node": "^22.9.0",
+    "@types/node": "^26.6.11",
     "@types/nodemailer": "^8.0.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@types/sanitize-html": "^2.16.1",
     "autoprefixer": "^10.4.20",
     "eslint": "^8.57.1",
-    "eslint-config-next": "^15.0.0",
+    "eslint-config-next": "^15.5.29",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.14",
     "typescript": "^5.6.3"

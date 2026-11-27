@@ -11,9 +11,14 @@ import {
   type AdminBanner,
   adminCategories,
   type AdminCategory,
+  adminBrands,
 } from './admin-data'
 export type { AdminProduct, AdminCoupon, AdminReview, AdminBanner, AdminCategory } from './admin-data'
-import { mockProducts, type MockProduct } from './products-mock'
+import {
+  normalizeCategorySlug,
+  toTitleCase,
+  type MockProduct,
+} from './products-mock'
 import { syncToDb } from '@/lib/utils/sync'
 import { getOptimizedImageUrl } from '@/lib/utils/cloudinary-url'
 
@@ -117,27 +122,14 @@ export function mapAdminToMock(prod: AdminProduct): MockProduct {
   }
 
   const uniqueUrls = Array.from(new Set(imageList.filter(Boolean)))
-  const imageUrl = uniqueUrls[0] ? getOptimizedImageUrl(uniqueUrls[0]) : '/categories/cleanser.jpg'
+  const imageUrl = uniqueUrls[0] ? getOptimizedImageUrl(uniqueUrls[0]) : '/categories/Cleanser.jpg'
   const finalImages = uniqueUrls.length > 0
     ? uniqueUrls.map((u) => getOptimizedImageUrl(u))
     : [imageUrl]
 
-  const categoryName = prod.category || ''
-  const norm = categoryName.trim().toLowerCase()
-  let categorySlug = 'cleanser'
-
-  if (norm.includes('cleanser')) categorySlug = 'cleanser'
-  else if (norm.includes('toner') || norm.includes('mist')) categorySlug = 'toner-mist'
-  else if (norm.includes('serum') || norm.includes('essence')) categorySlug = 'serum-essence'
-  else if (norm.includes('moisturiser') || norm.includes('moisturizer')) categorySlug = 'moisturiser'
-  else if (norm.includes('sun') || norm.includes('spf')) categorySlug = 'sun-protection'
-  else if (norm.includes('mask')) categorySlug = 'face-mask'
-  else categorySlug = categoryName.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'cleanser'
-
-  const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
-
-  const skinTypes = (prod.skinTypes || []).map((t) => capitalize(t))
-  const skinConcerns = (prod.skinConcerns || []).map((c) => capitalize(c))
+  const categorySlug = normalizeCategorySlug(prod.category || '')
+  const skinTypes = (prod.skinTypes || []).map((t) => toTitleCase(t))
+  const skinConcerns = (prod.skinConcerns || []).map((c) => toTitleCase(c))
 
   return {
     id: prod.id,
@@ -159,7 +151,7 @@ export function mapAdminToMock(prod: AdminProduct): MockProduct {
     skinTypes,
     skinConcerns,
     soldCount: prod.soldCount || 0,
-    createdAt: new Date().toISOString().split('T')[0],
+    createdAt: prod.createdAt || new Date().toISOString().split('T')[0],
     description: prod.description,
     shortDescription: prod.shortDescription,
     ingredients: prod.ingredients || '',
@@ -195,14 +187,19 @@ export function getAdminProducts(): AdminProduct[] {
       (r) => r.product === prod.name && r.status === 'approved'
     )
     const count = prodReviews.length
-    const avg =
-      count > 0
-        ? Math.round((prodReviews.reduce((sum, r) => sum + r.rating, 0) / count) * 10) / 10
-        : 0
+    if (count > 0) {
+      const avg =
+        Math.round((prodReviews.reduce((sum, r) => sum + r.rating, 0) / count) * 10) / 10
+      return {
+        ...prod,
+        rating: avg,
+        reviewCount: count,
+      }
+    }
     return {
       ...prod,
-      rating: avg,
-      reviewCount: count,
+      rating: prod.rating || 0,
+      reviewCount: prod.reviewCount || 0,
     }
   })
 
@@ -334,12 +331,12 @@ export type PromoPopupConfig = {
 
 export const defaultPromoPopupConfig: PromoPopupConfig = {
   enabled: false,
-  title: 'Limited Time Offer',
-  message: 'Shop our premium edits and save on best sellers.',
+  title: 'Royal Glow Welcome Offer',
+  message: 'Enjoy 10% off authentic Korean skincare over ৳2,000 with code GLOW10.',
   bannerImageUrl: '',
-  bannerAlt: 'Promotional banner',
-  ctaLabel: 'Shop Now',
-  ctaHref: '/products',
+  bannerAlt: 'Castle of Princess promotional banner',
+  ctaLabel: 'Shop Offers',
+  ctaHref: '/products?onSale=true',
   dismissHours: 24,
 }
 
@@ -583,7 +580,7 @@ export function getAdminCategories(): AdminCategory[] {
       const pCat = (p.category || '').toLowerCase().trim()
       const catName = (cat.name || '').toLowerCase().trim()
       const catSlug = (cat.slug || '').toLowerCase().trim()
-      return pCat === catName || pCat === catSlug
+      return pCat === catName || pCat === catSlug || normalizeCategorySlug(p.category) === catSlug
     }).length
     return {
       ...cat,
@@ -623,7 +620,7 @@ export function saveAdminCategoriesList(categories: AdminCategory[]): void {
 }
 
 const BRANDS_KEY = 'cop_brands'
-const DEFAULT_BRANDS = ['COSRX', 'Beauty of Joseon', 'Anua', 'Some By Mi', 'Round Lab']
+const DEFAULT_BRANDS = adminBrands
 
 export function getAdminBrands(): string[] {
   if (typeof window === 'undefined') {

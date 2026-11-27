@@ -141,51 +141,51 @@ export default function BlogPage() {
     : posts
 
   return (
-    <div className="min-h-screen silk-overlay">
-      <section key="blog-hero" className="px-4 py-10 sm:py-20">
+    <div className="min-h-screen silk-overlay overflow-x-clip">
+      <section key="blog-hero" className="px-4 py-6 sm:py-14 lg:py-16">
         <div className="mx-auto max-w-7xl">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_top,rgba(212,175,55,0.18),transparent_30%),linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] p-[1px]"
+            transition={{ duration: 0.45 }}
+            className="rounded-2xl sm:rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_top,rgba(212,175,55,0.18),transparent_30%),linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] p-[1px]"
           >
-            <div className="grid gap-0 overflow-hidden rounded-[calc(2rem-1px)] bg-black/75 lg:grid-cols-[1.05fr_0.95fr]">
-              <div className="p-6 sm:p-10 md:p-12">
-                <span className="inline-flex rounded-full border border-gold/25 bg-gold/10 px-4 py-1.5 text-[10px] sm:px-5 sm:py-2 sm:text-xs uppercase tracking-[0.32em] text-gold">
+            <div className="grid gap-0 overflow-hidden rounded-[calc(1rem-1px)] sm:rounded-[calc(2rem-1px)] bg-black/75 lg:grid-cols-[1.05fr_0.95fr]">
+              <div className="p-5 sm:p-9 md:p-11">
+                <span className="luxury-pill px-3.5 py-1 text-[10px] sm:px-4 sm:py-1.5 sm:text-[11px] font-cinzel uppercase tracking-[0.26em] text-gold-light">
                   Beauty Journal
                 </span>
-                <h1 className="mt-4 sm:mt-6 font-playfair text-3xl sm:text-5xl font-bold leading-tight text-white md:text-7xl">
+                <h1 className="mt-3 sm:mt-5 font-playfair text-2xl sm:text-4xl font-bold leading-tight text-pearl md:text-6xl">
                   Editorial skincare guidance with a luxury brand voice.
                 </h1>
-                <p className="mt-4 sm:mt-6 max-w-2xl text-sm sm:text-lg leading-relaxed sm:leading-8 text-gray-300">
+                <p className="mt-3 sm:mt-5 max-w-2xl font-lora text-xs sm:text-base leading-relaxed sm:leading-7 text-gray-300">
                   Explore routines, ingredient insights, brand reviews, and glow-focused articles
                   designed to educate and convert with premium polish.
                 </p>
 
-                <div className="mt-6 sm:mt-8 flex flex-wrap gap-2.5 sm:gap-4">
+                <div className="mt-4 sm:mt-7 flex flex-wrap gap-2 sm:gap-3">
                   {categories.map((category) => (
                     <Link
                       key={category.name}
                       href={category.href}
-                      className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs sm:px-5 sm:py-3 sm:text-sm text-gray-200 transition-colors hover:border-gold/30 hover:text-gold"
+                      className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm text-gray-200 transition-colors hover:border-gold/30 hover:text-gold"
                     >
                       {category.name}
                     </Link>
                   ))}
                 </div>
 
-                <div className="mt-8 sm:mt-10 space-y-3 sm:space-y-4">
+                <div className="mt-5 sm:mt-8 space-y-2.5 sm:space-y-3">
                   {editorialPoints.map((point) => (
-                    <div key={point} className="flex items-start gap-3 text-xs sm:text-base text-gray-300">
-                      <Sparkles className="mt-1 h-3.5 w-3.5 sm:h-4 sm:w-4 flex-shrink-0 text-gold" />
+                    <div key={point} className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-300">
+                      <Sparkles className="mt-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 flex-shrink-0 text-gold" />
                       <span>{point}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="relative min-h-[280px] sm:min-h-[360px]">
+              <div className="relative min-h-[200px] sm:min-h-[340px]">
                 <Image
                   src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1400&h=1200&fit=crop&auto=format"
                   alt="Luxury skincare editorial"
@@ -194,10 +194,10 @@ export default function BlogPage() {
                   sizes="(max-width: 1024px) 100vw, 40vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-8">
-                  <div className="rounded-[1.5rem] border border-white/10 bg-black/45 p-4 sm:p-6 backdrop-blur-xl">
-                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.34em] text-gold/70">Content That Converts</p>
-                    <p className="mt-2 sm:mt-3 font-playfair text-xl sm:text-3xl text-white">
+                <div className="absolute bottom-0 left-0 right-0 p-3.5 sm:p-7">
+                  <div className="rounded-xl sm:rounded-[1.5rem] border border-white/10 bg-black/50 p-3.5 sm:p-5 backdrop-blur-xl">
+                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-gold/80">Content That Converts</p>
+                    <p className="mt-1.5 sm:mt-2 font-playfair text-base sm:text-2xl text-white">
                       Skincare storytelling designed to support SEO, trust, and product discovery.
                     </p>
                   </div>
@@ -209,20 +209,20 @@ export default function BlogPage() {
       </section>
 
       {featuredPost && (
-        <section key="featured-post" className="px-4 py-8 sm:py-10">
+        <section key="featured-post" className="px-4 py-6 sm:py-10">
           <div className="mx-auto max-w-7xl">
-            <div className="mb-8 sm:mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div className="mb-5 sm:mb-10 flex flex-col gap-2.5 sm:gap-4 md:flex-row md:items-end md:justify-between">
               <div>
-                <span className="text-gold font-cormorant text-base sm:text-lg uppercase tracking-[0.32em]">
+                <span className="text-gold font-cormorant text-xs sm:text-base uppercase tracking-[0.26em]">
                   Featured Article
                 </span>
-                <h2 className="mt-3 sm:mt-4 font-playfair text-3xl sm:text-4xl font-bold text-gradient-gold md:text-5xl">
+                <h2 className="mt-1.5 sm:mt-3 font-playfair text-2xl sm:text-4xl font-bold text-gradient-gold md:text-5xl">
                   The premium edit
                 </h2>
               </div>
               <Link
                 href={featuredPost.href}
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium uppercase tracking-[0.22em] text-gold transition-colors hover:text-gold-light"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium uppercase tracking-[0.18em] text-gold transition-colors hover:text-gold-light"
               >
                 Read article
                 <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -230,13 +230,13 @@ export default function BlogPage() {
             </div>
 
             <motion.article
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03]"
+              className="overflow-hidden rounded-2xl sm:rounded-[2rem] border border-white/10 bg-white/[0.03]"
             >
               <div className="grid gap-0 lg:grid-cols-[1.05fr_0.95fr]">
-                <div className="relative min-h-[240px] sm:min-h-[360px]">
+                <div className="relative min-h-[190px] sm:min-h-[320px]">
                   <Image
                     src={featuredPost.image}
                     alt={featuredPost.title}
@@ -247,9 +247,9 @@ export default function BlogPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
                 </div>
 
-                <div className="flex flex-col p-6 sm:p-8 md:p-10">
-                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-400">
-                    <span className="rounded-full border border-gold/20 bg-gold/10 px-3.5 py-1.5 uppercase tracking-[0.24em] text-gold">
+                <div className="flex flex-col p-5 sm:p-8 md:p-10">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-gray-400">
+                    <span className="rounded-full border border-gold/20 bg-gold/10 px-3 py-1 uppercase tracking-[0.2em] text-gold">
                       {featuredPost.category}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
@@ -257,12 +257,12 @@ export default function BlogPage() {
                       {featuredPost.readTime}
                     </span>
                   </div>
-                  <h3 className="mt-4 sm:mt-6 font-playfair text-2xl sm:text-4xl text-white">{featuredPost.title}</h3>
-                  <p className="mt-4 sm:mt-5 max-w-xl text-sm sm:text-lg leading-relaxed sm:leading-8 text-gray-300">{featuredPost.excerpt}</p>
-                  <div className="mt-6 sm:mt-auto pt-6 sm:pt-10">
+                  <h3 className="mt-3 sm:mt-5 font-playfair text-xl sm:text-3xl text-white">{featuredPost.title}</h3>
+                  <p className="mt-2.5 sm:mt-4 max-w-xl text-xs sm:text-base leading-relaxed text-gray-300">{featuredPost.excerpt}</p>
+                  <div className="mt-5 sm:mt-auto pt-4 sm:pt-8">
                     <Link
                       href={featuredPost.href}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-5 py-3 text-xs sm:px-6 sm:py-3 sm:text-base text-white transition-colors hover:border-gold/30 hover:text-gold"
+                      className="inline-flex h-9 sm:h-11 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 sm:px-6 text-xs sm:text-sm text-white transition-colors hover:border-gold/30 hover:text-gold"
                     >
                       Explore topic
                       <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -275,24 +275,24 @@ export default function BlogPage() {
         </section>
       )}
 
-      <section key="latest-posts" className="px-4 py-10 sm:py-20">
+      <section key="latest-posts" className="px-4 py-8 sm:py-16">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-8 sm:mb-12 flex items-center gap-3">
-            <BookOpen className="h-5 w-5 text-gold" />
-            <h2 className="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-white">Latest Reads</h2>
+          <div className="mb-5 sm:mb-10 flex items-center gap-2.5">
+            <BookOpen className="h-4 w-4 sm:h-5 sm:w-5 text-gold" />
+            <h2 className="font-playfair text-2xl sm:text-4xl md:text-5xl font-bold text-white">Latest Reads</h2>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
             {secondaryPosts.map((post, index) => (
               <motion.article
                 key={post.slug}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: index * 0.06 }}
-                className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03]"
+                transition={{ duration: 0.4, delay: index * 0.05 }}
+                className="overflow-hidden rounded-2xl sm:rounded-[2rem] border border-white/10 bg-white/[0.03]"
               >
-                <div className="relative aspect-[4/3]">
+                <div className="relative aspect-[16/10] sm:aspect-[4/3]">
                   <Image
                     src={post.image}
                     alt={post.title}
@@ -302,19 +302,19 @@ export default function BlogPage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent" />
                 </div>
-                <div className="p-6 sm:p-7">
-                  <div className="flex items-center justify-between gap-3 text-xs sm:text-sm text-gray-400">
+                <div className="p-4 sm:p-6">
+                  <div className="flex items-center justify-between gap-2 text-xs text-gray-400">
                     <span className="text-gold">{post.category}</span>
-                    <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1">
                       <Clock3 className="h-3.5 w-3.5" />
                       {post.readTime}
                     </span>
                   </div>
-                  <h3 className="mt-3 sm:mt-4 font-playfair text-xl sm:text-2xl text-white">{post.title}</h3>
-                  <p className="mt-3 sm:mt-4 text-xs sm:text-base text-gray-300 leading-relaxed">{post.excerpt}</p>
+                  <h3 className="mt-2.5 sm:mt-3 font-playfair text-lg sm:text-2xl text-white">{post.title}</h3>
+                  <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-gray-300 leading-relaxed">{post.excerpt}</p>
                   <Link
                     href={post.href}
-                    className="mt-6 sm:mt-8 inline-flex items-center gap-2 text-xs sm:text-sm font-medium uppercase tracking-[0.22em] text-gold transition-colors hover:text-gold-light"
+                    className="mt-4 sm:mt-6 inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium uppercase tracking-[0.18em] text-gold transition-colors hover:text-gold-light"
                   >
                     Explore topic
                     <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />

@@ -3,6 +3,7 @@
 import { ReactNode, useEffect, useState, Suspense } from 'react'
 import Header from './header/header'
 import Footer from './footer/footer'
+import PageTransition from './page-transition'
 import { SessionProvider, useSession } from 'next-auth/react'
 import { useCartStore } from '@/stores/cart-store'
 import { useWishlistStore } from '@/stores/wishlist-store'
@@ -324,7 +325,11 @@ export default function Providers({ children }: { children: ReactNode }) {
       <Suspense fallback={<div className="h-20" />}>
         <Header />
       </Suspense>
-      <div className="min-h-screen">{children}</div>
+      {isAdmin ? (
+        <div className="min-h-screen">{children}</div>
+      ) : (
+        <PageTransition>{children}</PageTransition>
+      )}
       {!isAdmin && <Footer />}
       {!isAdmin && <CartDrawer />}
       {!isAdmin && <PromoPopup />}

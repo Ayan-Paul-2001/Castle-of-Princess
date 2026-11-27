@@ -20,7 +20,7 @@ export function getOptimizedImageUrl(
     urlStr.trim() === 'null' ||
     urlStr.trim() === '[object Object]'
   ) {
-    return '/categories/cleanser.jpg'
+    return '/categories/Cleanser.jpg'
   }
 
   let cleanUrl = urlStr.trim()

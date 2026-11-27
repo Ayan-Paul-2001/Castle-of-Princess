@@ -69,85 +69,85 @@ function LoginPageInner() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12 silk-overlay">
+    <div className="min-h-screen flex items-center justify-center px-4 py-8 sm:py-12 silk-overlay">
       <div className="w-full max-w-md">
         {/* Back Button */}
         <Link
           href="/"
-          className="inline-flex items-center text-gray-400 hover:text-gold transition-colors mb-8"
+          className="inline-flex items-center text-xs sm:text-sm text-gray-400 hover:text-gold transition-colors mb-5 sm:mb-8"
         >
-          <ArrowLeft className="w-4 h-4 mr-2" />
+          <ArrowLeft className="w-4 h-4 mr-1.5" />
           Back to Home
         </Link>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="glass rounded-3xl p-8 glow-gold"
+          transition={{ duration: 0.45 }}
+          className="glass rounded-2xl sm:rounded-3xl p-5 sm:p-8 glow-gold"
         >
-          <div className="text-center mb-8">
-            <h1 className="font-playfair text-4xl font-bold text-gradient-gold mb-2">
+          <div className="text-center mb-5 sm:mb-8">
+            <h1 className="font-playfair text-2xl sm:text-4xl font-bold text-gradient-gold mb-1.5">
               Welcome Back
             </h1>
-            <p className="text-gray-400">
+            <p className="text-xs sm:text-sm text-gray-400">
               Sign in to continue your skincare journey
             </p>
           </div>
 
           {errorMsg && (
-            <div className="mb-6 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-full text-center text-sm text-red-400">
+            <div className="mb-5 px-4 py-2.5 bg-red-500/10 border border-red-500/20 rounded-full text-center text-xs sm:text-sm text-red-400">
               {errorMsg}
             </div>
           )}
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 sm:space-y-5">
             {/* Email */}
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+                <Mail className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-gray-500" />
                 <input
                   type="email"
                   {...register('email')}
-                  className="w-full pl-12 pr-4 py-3 bg-black/50 border border-white/10 rounded-full focus:outline-none focus:border-gold transition-colors"
+                  className="w-full h-10 sm:h-11 pl-10 sm:pl-12 pr-4 text-xs sm:text-sm bg-black/50 border border-white/10 rounded-full text-white focus:outline-none focus:border-gold transition-colors"
                   placeholder="your@email.com"
                 />
               </div>
               {errors.email && (
-                <p className="mt-2 text-sm text-red-500">{errors.email.message}</p>
+                <p className="mt-1.5 text-xs text-red-500">{errors.email.message}</p>
               )}
             </div>
 
             {/* Password */}
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">
                 Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+                <Lock className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-gray-500" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   {...register('password')}
-                  className="w-full pl-12 pr-12 py-3 bg-black/50 border border-white/10 rounded-full focus:outline-none focus:border-gold transition-colors"
+                  className="w-full h-10 sm:h-11 pl-10 sm:pl-12 pr-10 sm:pr-12 text-xs sm:text-sm bg-black/50 border border-white/10 rounded-full text-white focus:outline-none focus:border-gold transition-colors"
                   placeholder="••••••••"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gold transition-colors"
+                  className="absolute right-3.5 sm:right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gold transition-colors"
                 >
                   {showPassword ? (
-                    <EyeOff className="w-5 h-5" />
+                    <EyeOff className="w-4 h-4 sm:w-5 sm:h-5" />
                   ) : (
-                    <Eye className="w-5 h-5" />
+                    <Eye className="w-4 h-4 sm:w-5 sm:h-5" />
                   )}
                 </button>
               </div>
               {errors.password && (
-                <p className="mt-2 text-sm text-red-500">
+                <p className="mt-1.5 text-xs text-red-500">
                   {errors.password.message}
                 </p>
               )}
@@ -157,7 +157,7 @@ function LoginPageInner() {
             <div className="flex items-center justify-end">
               <Link
                 href="/auth/forgot-password"
-                className="text-sm text-gold hover:underline"
+                className="text-xs sm:text-sm text-gold hover:underline"
               >
                 Forgot Password?
               </Link>
@@ -167,7 +167,7 @@ function LoginPageInner() {
             <Button
               type="submit"
               variant="gold"
-              size="xl"
+              size="lg"
               className="w-full"
               disabled={isLoading}
             >
@@ -176,7 +176,7 @@ function LoginPageInner() {
           </form>
 
           {/* Sign Up Link */}
-          <p className="mt-8 text-center text-gray-400">
+          <p className="mt-6 text-center text-xs sm:text-sm text-gray-400">
             Do not have an account?{' '}
             <Link href="/auth/signup" className="text-gold hover:underline">
               Sign up

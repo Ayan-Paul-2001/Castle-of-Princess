@@ -1,28 +1,67 @@
 import type { Metadata } from 'next'
-import { Playfair_Display, Inter, Cormorant_Garamond } from 'next/font/google'
+import {
+  Playfair_Display,
+  Inter,
+  Cormorant_Garamond,
+  Cinzel,
+  Lora,
+  Bodoni_Moda,
+  Plus_Jakarta_Sans,
+} from 'next/font/google'
 import './globals.css'
 import { Toaster } from 'react-hot-toast'
 import Providers from '@/components/layout/providers'
-import { connectDB } from '@/lib/db/connect'
-import StoreData from '@/lib/db/models/store-data'
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
   variable: '--font-playfair',
-  display: 'optional',
+  display: 'swap',
+})
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-jakarta',
+  display: 'swap',
 })
 
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
-  display: 'optional',
+  display: 'swap',
 })
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
   variable: '--font-cormorant',
-  display: 'optional',
+  display: 'swap',
+})
+
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-cinzel',
+  display: 'swap',
+})
+
+const bodoni = Bodoni_Moda({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-bodoni',
+  display: 'swap',
+})
+
+const lora = Lora({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-lora',
+  display: 'swap',
 })
 
 function getSafeSiteUrl(): URL {
@@ -37,13 +76,8 @@ function getSafeSiteUrl(): URL {
   return new URL('https://castleofprincess.com')
 }
 
-async function getFaviconUrl(): Promise<string> {
-  return '/icon.svg'
-}
-
 export async function generateMetadata(): Promise<Metadata> {
   const safeSiteUrl = getSafeSiteUrl()
-  const customFavicon = await getFaviconUrl()
 
   return {
     title: {
@@ -66,18 +100,14 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: safeSiteUrl,
     icons: {
       icon: [
-        { url: customFavicon },
-        { url: customFavicon, sizes: '32x32' },
-        { url: customFavicon, sizes: '48x48' },
-        { url: customFavicon, sizes: '96x96' },
-        { url: customFavicon, sizes: '144x144' },
-        { url: customFavicon, sizes: '192x192' },
-        { url: customFavicon, sizes: '512x512' },
+        { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+        { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+        { url: '/icon.png', sizes: '64x64', type: 'image/png' },
+        { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+        { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
       ],
-      shortcut: [{ url: customFavicon }],
-      apple: [
-        { url: customFavicon, sizes: '180x180' },
-      ],
+      shortcut: [{ url: '/favicon.ico', type: 'image/x-icon' }],
+      apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
     },
     manifest: '/manifest.json',
     openGraph: {
@@ -128,7 +158,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${inter.variable} ${cormorant.variable}`}
+      className={`${playfair.variable} ${jakarta.variable} ${inter.variable} ${cormorant.variable} ${cinzel.variable} ${bodoni.variable} ${lora.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -138,7 +168,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
       </head>
-      <body className="font-inter" suppressHydrationWarning>
+      <body className="font-jakarta selection:bg-gold/30 selection:text-white" suppressHydrationWarning>
         <Providers>
           {children}
           <Toaster
@@ -146,14 +176,18 @@ export default function RootLayout({
             toastOptions={{
               duration: 4000,
               style: {
-                background: '#0a0a0a',
-                color: '#ffffff',
-                border: '1px solid rgba(212, 175, 55, 0.2)',
+                background: 'rgba(11, 10, 14, 0.94)',
+                color: '#fbf8f3',
+                border: '1px solid rgba(212, 175, 55, 0.28)',
+                backdropFilter: 'blur(16px)',
+                boxShadow: '0 16px 40px rgba(0, 0, 0, 0.55), 0 0 18px rgba(212, 175, 55, 0.14)',
+                borderRadius: '14px',
+                fontSize: '13px',
               },
               success: {
                 iconTheme: {
                   primary: '#d4af37',
-                  secondary: '#ffffff',
+                  secondary: '#0b0a0e',
                 },
               },
             }}

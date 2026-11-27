@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowRight, Crown, Gem, ShieldCheck, Sparkles, Star } from 'lucide-react'
 import { useCmsPage } from '@/lib/cms/use-cms-page'
+import CmsRichText from '@/components/cms/cms-rich-text'
+import { stripCmsHtml } from '@/lib/cms/rich-text'
 
 export default function AboutPage() {
   const { page } = useCmsPage('about')
@@ -34,74 +36,79 @@ export default function AboutPage() {
   const pillars = pillarsSection.items ?? []
 
   return (
-    <div className="min-h-screen silk-overlay">
+    <div className="min-h-screen silk-overlay overflow-x-clip">
       {page.sections.map((section) => {
         if (!section.enabled) return null
 
         switch (section.type) {
           case 'about.hero':
             return (
-              <section key={section.id} className="px-4 py-10 sm:py-20">
+              <section key={section.id} className="px-4 py-6 sm:py-14 lg:py-16">
                 <div className="mx-auto max-w-7xl">
                   <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                    className="overflow-hidden rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_top,rgba(212,175,55,0.16),transparent_30%),linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] p-[1px]"
+                    transition={{ duration: 0.5 }}
+                    className="overflow-hidden rounded-2xl sm:rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_top,rgba(212,175,55,0.16),transparent_30%),linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] p-[1px]"
                   >
-                    <div className="grid gap-0 rounded-[calc(2rem-1px)] bg-black/75 lg:grid-cols-[1.05fr_0.95fr]">
-                      <div className="p-6 sm:p-10 md:p-12 lg:p-14">
-                        <span className="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-gold/10 px-4 py-1.5 text-[10px] sm:px-5 sm:py-2 sm:text-xs uppercase tracking-[0.32em] text-gold">
-                          <Crown className="h-3 w-3 sm:h-4 sm:w-4" />
-                          {hero.badge}
+                    <div className="grid gap-0 rounded-[calc(1rem-1px)] sm:rounded-[calc(2rem-1px)] bg-black/75 lg:grid-cols-[1.05fr_0.95fr]">
+                      <div className="p-5 sm:p-9 md:p-11 lg:p-12">
+                        <span className="luxury-pill px-3.5 py-1 text-[10px] sm:px-4 sm:py-1.5 sm:text-[11px] font-cinzel uppercase tracking-[0.26em] text-gold-light">
+                          <Crown className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-gold" />
+                          <CmsRichText content={hero.badge} as="span" />
                         </span>
-                        <h1 className="mt-4 sm:mt-6 font-playfair text-3xl sm:text-5xl font-bold leading-tight text-white md:text-7xl">
-                          {hero.title}
+                        <h1 className="mt-3 sm:mt-5 font-playfair text-2xl sm:text-4xl font-bold leading-tight text-pearl md:text-6xl">
+                          <CmsRichText content={hero.title} as="span" />
                         </h1>
-                        <p className="mt-4 sm:mt-6 max-w-2xl text-sm sm:text-lg leading-relaxed sm:leading-8 text-gray-300">
-                          {hero.description}
-                        </p>
-                        <div className="mt-6 sm:mt-8 flex flex-wrap gap-3 sm:gap-4">
+                        <CmsRichText
+                          content={hero.description}
+                          as="div"
+                          className="mt-3 sm:mt-5 max-w-2xl font-lora text-xs sm:text-base leading-relaxed sm:leading-7 text-gray-300"
+                        />
+                        <div className="mt-5 sm:mt-7 flex flex-wrap gap-2.5 sm:gap-3.5">
                           <Link
-                            href={hero.primaryHref}
-                            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold via-gold-light to-gold px-5 py-3 text-sm sm:px-7 sm:py-4 sm:text-base font-semibold text-black transition-opacity hover:opacity-90"
+                            href={hero.primaryHref || '/products'}
+                            className="btn-luxury-sheen inline-flex h-9 sm:h-11 items-center gap-1.5 sm:gap-2 rounded-full bg-[linear-gradient(125deg,#c99c28_0%,#f6e4a0_45%,#d4af37_80%,#faeec4_100%)] px-4 sm:px-6 text-xs sm:text-sm font-semibold text-[#09080c] shadow-[0_8px_24px_-6px_rgba(212,175,55,0.45)] transition-all hover:opacity-95"
                           >
-                            {hero.primaryLabel}
-                            <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
+                            {hero.primaryLabel || 'Explore Shop'}
+                            <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                           </Link>
                           <Link
-                            href={hero.secondaryHref}
-                            className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-5 py-3 text-sm sm:px-7 sm:py-4 sm:text-base text-white transition-colors hover:border-gold/30 hover:text-gold"
+                            href={hero.secondaryHref || '/brands'}
+                            className="inline-flex h-9 sm:h-11 items-center rounded-full border border-white/15 bg-white/[0.04] px-4 sm:px-6 text-xs sm:text-sm text-pearl transition-colors hover:border-gold/40 hover:text-gold-light"
                           >
-                            {hero.secondaryLabel}
+                            {hero.secondaryLabel || 'Explore Brands'}
                           </Link>
                         </div>
                       </div>
 
-                      <div className="relative min-h-[280px] sm:min-h-[360px]">
+                      <div className="relative min-h-[210px] sm:min-h-[340px]">
                         <Image
-                          src={hero.heroImage}
-                          alt={hero.heroImageAlt || hero.title}
+                          src={hero.heroImage || '/categories/Cleanser.jpg'}
+                          alt={hero.heroImageAlt || stripCmsHtml(hero.title) || 'About hero'}
                           fill
                           className="object-cover opacity-80"
                           sizes="(max-width: 1024px) 100vw, 40vw"
                           priority
                           onError={(e) => {
                             const target = e.currentTarget as HTMLImageElement
-                            if (target && !target.src.includes('cleanser.jpg')) {
-                              target.src = '/categories/cleanser.jpg'
+                            if (target && !target.src.includes('Cleanser.jpg')) {
+                              target.src = '/categories/Cleanser.jpg'
                             }
                           }}
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" />
-                        <div className="absolute inset-x-0 bottom-0 p-4 sm:p-8">
-                          <div className="rounded-[1.5rem] border border-white/10 bg-black/45 p-4 sm:p-6 backdrop-blur-xl">
-                            <p className="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-gold/70">
-                              {hero.sideCardEyebrow || 'Luxury Beauty House'}
+                        <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-7">
+                          <div className="rounded-xl sm:rounded-[1.5rem] border border-white/10 bg-black/50 p-3.5 sm:p-5 backdrop-blur-xl">
+                            <p className="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-gold/80">
+                              <CmsRichText content={hero.sideCardEyebrow} fallback="Luxury Beauty House" as="span" />
                             </p>
-                            <p className="mt-2 sm:mt-3 font-playfair text-xl sm:text-3xl text-white">
-                              {hero.sideCardTitle ||
-                                'Curated K-beauty with a polished retail atmosphere.'}
+                            <p className="mt-1.5 sm:mt-2 font-playfair text-base sm:text-2xl text-white">
+                              <CmsRichText
+                                content={hero.sideCardTitle}
+                                fallback="Curated K-beauty with a polished retail atmosphere."
+                                as="span"
+                              />
                             </p>
                           </div>
                         </div>
@@ -113,25 +120,31 @@ export default function AboutPage() {
             )
           case 'about.highlights':
             return (
-              <section key={section.id} className="py-10 sm:py-20 px-4">
-                <div className="max-w-7xl mx-auto grid gap-6 md:grid-cols-3">
+              <section key={section.id} className="py-6 sm:py-14 px-4">
+                <div className="max-w-7xl mx-auto grid gap-3.5 sm:gap-6 md:grid-cols-3">
                   {highlights.map((item: any, index: number) => {
                     const Icon = item.icon
 
                     return (
                       <motion.div
-                        key={item.title}
-                        initial={{ opacity: 0, y: 20 }}
+                        key={`${stripCmsHtml(item.title)}-${index}`}
+                        initial={{ opacity: 0, y: 18 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.2 }}
-                        transition={{ duration: 0.45, delay: index * 0.08 }}
-                        className="glass rounded-[1.75rem] p-6 sm:p-8"
+                        transition={{ duration: 0.4, delay: index * 0.06 }}
+                        className="glass rounded-2xl sm:rounded-[1.75rem] p-4 sm:p-7"
                       >
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/20 bg-gold/10 text-gold">
-                          <Icon className="h-5 w-5" />
+                        <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-gold/20 bg-gold/10 text-gold">
+                          <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                         </div>
-                        <h2 className="mt-5 sm:mt-6 font-playfair text-2xl sm:text-3xl text-white">{item.title}</h2>
-                        <p className="mt-3 sm:mt-4 text-sm sm:text-base text-gray-400">{item.description}</p>
+                        <h2 className="mt-3 sm:mt-5 font-playfair text-lg sm:text-2xl text-white">
+                          <CmsRichText content={item.title} as="span" />
+                        </h2>
+                        <CmsRichText
+                          content={item.description}
+                          as="div"
+                          className="mt-2 sm:mt-3 text-xs sm:text-sm leading-relaxed text-gray-400"
+                        />
                       </motion.div>
                     )
                   })}
@@ -140,26 +153,26 @@ export default function AboutPage() {
             )
           case 'about.mission':
             return (
-              <section key={section.id} className="px-4 py-8 sm:py-10">
-                <div className="mx-auto max-w-7xl grid gap-6 sm:gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
+              <section key={section.id} className="px-4 py-6 sm:py-12">
+                <div className="mx-auto max-w-7xl grid gap-5 sm:gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
                   <motion.div
-                    initial={{ opacity: 0, x: -24 }}
+                    initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.5 }}
-                    className="relative overflow-hidden rounded-[2rem] border border-white/10"
+                    transition={{ duration: 0.45 }}
+                    className="relative overflow-hidden rounded-2xl sm:rounded-[2rem] border border-white/10"
                   >
-                    <div className="relative aspect-[4/4.8]">
+                    <div className="relative aspect-[16/10] sm:aspect-[4/4.5]">
                       <Image
-                        src={mission.image}
-                        alt={mission.imageAlt || mission.title || 'Brand mission'}
+                        src={mission.image || '/categories/Cleanser.jpg'}
+                        alt={mission.imageAlt || stripCmsHtml(mission.title) || 'Brand mission'}
                         fill
                         className="object-cover opacity-80"
                         sizes="(max-width: 1024px) 100vw, 40vw"
                         onError={(e) => {
                           const target = e.currentTarget as HTMLImageElement
-                          if (target && !target.src.includes('cleanser.jpg')) {
-                            target.src = '/categories/cleanser.jpg'
+                          if (target && !target.src.includes('Cleanser.jpg')) {
+                            target.src = '/categories/Cleanser.jpg'
                           }
                         }}
                       />
@@ -168,25 +181,29 @@ export default function AboutPage() {
                   </motion.div>
 
                   <motion.div
-                    initial={{ opacity: 0, x: 24 }}
+                    initial={{ opacity: 0, x: 20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.5, delay: 0.05 }}
-                    className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 sm:p-8 md:p-10"
+                    transition={{ duration: 0.45, delay: 0.05 }}
+                    className="rounded-2xl sm:rounded-[2rem] border border-white/10 bg-white/[0.03] p-5 sm:p-8 md:p-10"
                   >
-                    <span className="text-gold font-cormorant text-base sm:text-lg uppercase tracking-[0.32em]">
-                      {mission.eyebrow || 'Brand Mission'}
+                    <span className="text-gold font-cormorant text-xs sm:text-base uppercase tracking-[0.26em]">
+                      <CmsRichText content={mission.eyebrow} fallback="Brand Mission" as="span" />
                     </span>
-                    <h2 className="mt-3 sm:mt-4 font-playfair text-3xl sm:text-4xl font-bold text-white md:text-5xl">
-                      {mission.title}
+                    <h2 className="mt-2 sm:mt-3 font-playfair text-2xl sm:text-4xl font-bold text-white md:text-5xl">
+                      <CmsRichText content={mission.title} as="span" />
                     </h2>
                     {(mission.paragraphs ?? []).map((paragraph: string, index: number) => (
-                      <p
+                      <CmsRichText
                         key={index}
-                        className={index === 0 ? 'mt-4 sm:mt-6 text-sm sm:text-lg leading-relaxed sm:leading-8 text-gray-300' : 'mt-3 sm:mt-5 text-xs sm:text-base text-gray-400 leading-relaxed sm:leading-8'}
-                      >
-                        {paragraph}
-                      </p>
+                        content={paragraph}
+                        as="div"
+                        className={
+                          index === 0
+                            ? 'mt-3 sm:mt-5 text-xs sm:text-base leading-relaxed sm:leading-7 text-gray-300'
+                            : 'mt-2.5 sm:mt-4 text-xs sm:text-sm text-gray-400 leading-relaxed sm:leading-7'
+                        }
+                      />
                     ))}
                   </motion.div>
                 </div>
@@ -194,31 +211,35 @@ export default function AboutPage() {
             )
           case 'about.pillars':
             return (
-              <section key={section.id} className="py-10 sm:py-20 px-4">
+              <section key={section.id} className="py-8 sm:py-16 px-4">
                 <div className="max-w-7xl mx-auto">
-                  <div className="mb-8 sm:mb-14 text-center">
-                    <span className="text-gold font-cormorant text-base sm:text-lg uppercase tracking-[0.32em]">
-                      {pillarsSection.eyebrow || 'Core Pillars'}
+                  <div className="mb-6 sm:mb-12 text-center">
+                    <span className="text-gold font-cormorant text-xs sm:text-base uppercase tracking-[0.26em]">
+                      <CmsRichText content={pillarsSection.eyebrow} fallback="Core Pillars" as="span" />
                     </span>
-                    <h2 className="mt-3 sm:mt-4 font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-gradient-gold">
-                      {pillarsSection.title || 'What defines the brand'}
+                    <h2 className="mt-1.5 sm:mt-3 font-playfair text-2xl sm:text-4xl md:text-5xl font-bold text-gradient-gold">
+                      <CmsRichText content={pillarsSection.title} fallback="What defines the brand" as="span" />
                     </h2>
                   </div>
 
-                  <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
+                  <div className="grid md:grid-cols-3 gap-3.5 sm:gap-6">
                     {pillars.map((value: any, i: number) => (
                       <motion.div
-                        key={value.title}
-                        initial={{ opacity: 0, y: 20 }}
+                        key={`${stripCmsHtml(value.title)}-${i}`}
+                        initial={{ opacity: 0, y: 18 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ delay: i * 0.2 }}
-                        className="glass rounded-[1.75rem] p-6 sm:p-8 hover:glow-gold transition-all"
+                        transition={{ delay: i * 0.1 }}
+                        className="glass rounded-2xl sm:rounded-[1.75rem] p-4 sm:p-7 hover:glow-gold transition-all"
                       >
-                        <h3 className="font-playfair text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4">
-                          {value.title}
+                        <h3 className="font-playfair text-lg sm:text-2xl font-bold text-white mb-2 sm:mb-3">
+                          <CmsRichText content={value.title} as="span" />
                         </h3>
-                        <p className="text-sm sm:text-base text-gray-400">{value.description}</p>
+                        <CmsRichText
+                          content={value.description}
+                          as="div"
+                          className="text-xs sm:text-sm leading-relaxed text-gray-400"
+                        />
                       </motion.div>
                     ))}
                   </div>
@@ -227,33 +248,35 @@ export default function AboutPage() {
             )
           case 'about.cta':
             return (
-              <section key={section.id} className="py-10 sm:py-20 px-4">
+              <section key={section.id} className="py-8 sm:py-16 px-4">
                 <div className="max-w-4xl mx-auto text-center">
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
+                    initial={{ opacity: 0, scale: 0.97 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    className="glass rounded-[2rem] p-6 sm:p-12 glow-gold"
+                    className="glass rounded-2xl sm:rounded-[2rem] p-5 sm:p-10 glow-gold"
                   >
-                    <h2 className="font-playfair text-3xl sm:text-4xl font-bold text-gradient-gold mb-4 sm:mb-6">
-                      {cta.title}
+                    <h2 className="font-playfair text-xl sm:text-3xl md:text-4xl font-bold text-gradient-gold mb-2.5 sm:mb-4">
+                      <CmsRichText content={cta.title} as="span" />
                     </h2>
-                    <p className="text-gray-300 text-sm sm:text-lg mb-6 sm:mb-8">
-                      {cta.description}
-                    </p>
-                    <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
+                    <CmsRichText
+                      content={cta.description}
+                      as="div"
+                      className="text-gray-300 text-xs sm:text-base mb-5 sm:mb-7"
+                    />
+                    <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3.5">
                       <Link
-                        href={cta.primaryHref}
-                        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold via-gold-light to-gold px-6 py-3 text-sm sm:px-8 sm:py-4 sm:text-base font-bold text-black transition-opacity hover:opacity-90"
+                        href={cta.primaryHref || '/products'}
+                        className="inline-flex h-9 sm:h-11 items-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-r from-gold via-gold-light to-gold px-5 sm:px-7 text-xs sm:text-sm font-bold text-black transition-opacity hover:opacity-90"
                       >
-                        {cta.primaryLabel}
-                        <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                        {cta.primaryLabel || 'Shop Now'}
+                        <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       </Link>
                       <Link
-                        href={cta.secondaryHref}
-                        className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-6 py-3 text-sm sm:px-8 sm:py-4 sm:text-base text-white transition-colors hover:border-gold/30 hover:text-gold"
+                        href={cta.secondaryHref || '/contact'}
+                        className="inline-flex h-9 sm:h-11 items-center rounded-full border border-white/15 bg-white/[0.04] px-5 sm:px-7 text-xs sm:text-sm text-white transition-colors hover:border-gold/30 hover:text-gold"
                       >
-                        {cta.secondaryLabel}
+                        {cta.secondaryLabel || 'Contact Us'}
                       </Link>
                     </div>
                   </motion.div>

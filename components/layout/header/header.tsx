@@ -4,52 +4,15 @@ import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import Image from 'next/image'
 import { ShoppingBag, User, Search, Menu, X, Heart } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { useCartStore } from '@/stores/cart-store'
 import { useWishlistStore } from '@/stores/wishlist-store'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSession } from 'next-auth/react'
 import { getOptimizedImageUrl } from '@/lib/utils/cloudinary-url'
-
-const headerSearchCatalog = [
-  {
-    name: 'COSRX Advanced Snail 96 Mucin Power Essence',
-    slug: 'cosrx-advanced-snail-96-mucin-power-essence',
-    image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=160&h=160&fit=crop',
-    brand: 'COSRX',
-  },
-  {
-    name: 'Beauty of Joseon Relief Toner',
-    slug: 'beauty-of-joseon-relief-toner',
-    image: 'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=160&h=160&fit=crop',
-    brand: 'Beauty of Joseon',
-  },
-  {
-    name: 'Some By Mi AHA BHA PHA Miracle Toner',
-    slug: 'some-by-mi-aha-bha-pha-miracle-toner',
-    image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=160&h=160&fit=crop',
-    brand: 'Some By Mi',
-  },
-  {
-    name: 'Anua Heartleaf 77% Soothing Toner',
-    slug: 'anua-heartleaf-77-soothing-toner',
-    image: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=160&h=160&q=80',
-    brand: 'Anua',
-  },
-  {
-    name: 'Round Lab Dokdo Tone Softening Lotion',
-    slug: 'round-lab-dokdo-tone-softening-lotion',
-    image: 'https://images.unsplash.com/photo-1617897903246-719242758050?w=160&h=160&fit=crop',
-    brand: 'Round Lab',
-  },
-  {
-    name: 'COSRX Low pH Good Morning Cleanser',
-    slug: 'cosrx-low-ph-good-morning-cleanser',
-    image: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=160&h=160&fit=crop',
-    brand: 'COSRX',
-  },
-]
+import { mockProducts, type MockProduct } from '@/lib/products-mock'
+import { getMockProducts } from '@/lib/products-store'
 
 const navigation = [
   { name: 'Home', href: '/' },
@@ -67,8 +30,16 @@ export default function Header() {
   const { getTotalItems, openCart } = useCartStore()
   const { getTotalItems: getWishlistTotalItems } = useWishlistStore()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [hoveredNav, setHoveredNav] = useState<string | null>(null)
   const [showSuggestions, setShowSuggestions] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
+  const { scrollYProgress } = useScroll()
+  const smoothScrollProgress = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  })
+  const [catalog, setCatalog] = useState<MockProduct[]>(mockProducts)
   const [storeSettings, setStoreSettings] = useState({
     storeName: 'Castle of Princess',
   })
@@ -102,7 +73,7 @@ export default function Header() {
     const query = searchQuery.trim().toLowerCase()
     if (!query) return []
 
-    const ranked = headerSearchCatalog
+    const ranked = catalog
       .map((item) => {
         const name = item.name.toLowerCase()
         const brand = item.brand.toLowerCase()
@@ -118,7 +89,7 @@ export default function Header() {
       .map((row) => row.item)
 
     return ranked
-  }, [searchQuery])
+  }, [catalog, searchQuery])
 
   const navigateToSearch = (query: string) => {
     const trimmed = query.trim()
@@ -132,6 +103,7 @@ export default function Header() {
   useEffect(() => {
     setIsMounted(true)
     const loadLocalData = () => {
+      setCatalog(getMockProducts())
       const savedStore = localStorage.getItem('cop_store_settings')
       if (savedStore) {
         try {
@@ -174,31 +146,94 @@ export default function Header() {
 
   return (
     <>
-      <header className="relative lg:sticky lg:top-0 z-50 glass-dark">
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+      <header className="relative lg:sticky lg:top-0 z-50 glass-dark border-b border-gold/15">
+        <nav className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-14 sm:h-16 lg:h-20">
             {/* Logo */}
             <div className="flex-shrink-0">
-              <Link href="/" className="flex items-center">
-                <span className="font-playfair text-2xl md:text-3xl font-bold text-gradient-gold">
-                  {storeSettings.storeName}
+              <Link href="/" className="group flex items-center gap-2 sm:gap-2.5">
+                <span className="relative h-8 w-8 sm:h-10 sm:w-10 shrink-0 overflow-hidden rounded-xl shadow-[0_0_16px_rgba(212,175,55,0.28)] transition-transform duration-300 group-hover:scale-105">
+                  <Image
+                    src="/icon-192.png"
+                    alt="Castle of Princess emblem"
+                    fill
+                    sizes="40px"
+                    className="object-contain"
+                    priority
+                  />
+                </span>
+                <span className="flex flex-col leading-none">
+                  <span className="font-playfair text-lg sm:text-2xl md:text-[1.7rem] font-bold tracking-tight text-gradient-gold">
+                    {storeSettings.storeName}
+                  </span>
+                  <span className="hidden sm:block mt-0.5 font-cinzel text-[8px] uppercase tracking-[0.38em] text-gold/65">
+                    Seoul Curated Atelier
+                  </span>
                 </span>
               </Link>
             </div>
 
-            {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center space-x-8">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={`text-sm font-medium transition-colors hover:text-gold ${
-                    pathname === item.href ? 'text-gold' : 'text-gray-300'
-                  }`}
-                >
-                  {item.name}
-                </Link>
-              ))}
+            {/* Desktop Navigation — Floating Luxury Glass Rail with Spring Morphing */}
+            <div
+              onMouseLeave={() => setHoveredNav(null)}
+              className="hidden lg:flex items-center gap-0.5 rounded-full border border-white/[0.08] bg-white/[0.025] p-1 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(246,228,160,0.09),0_10px_28px_-14px_rgba(0,0,0,0.8)]"
+            >
+              {navItems.map((item) => {
+                const isActive =
+                  item.href === '/'
+                    ? pathname === '/'
+                    : pathname === item.href || pathname.startsWith(`${item.href}/`)
+                const isHovered = hoveredNav === item.href
+
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    onMouseEnter={() => setHoveredNav(item.href)}
+                    className={`relative rounded-full px-3.5 py-1.5 text-[13px] font-medium tracking-[0.03em] transition-colors duration-200 ${
+                      isActive
+                        ? 'text-gold-light'
+                        : 'text-pearl/75 hover:text-pearl'
+                    }`}
+                  >
+                    {/* Gliding soft frosted hover halo */}
+                    {isHovered && !isActive && (
+                      <motion.span
+                        layoutId="header-nav-hover-halo"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-full bg-white/[0.06] border border-white/[0.08]"
+                      />
+                    )}
+
+                    {/* Shared-element spring morphing champagne-gold active pill */}
+                    {isActive && (
+                      <>
+                        <motion.span
+                          layoutId="header-nav-active-pill"
+                          transition={{
+                            type: 'spring',
+                            stiffness: 360,
+                            damping: 30,
+                            mass: 0.85,
+                          }}
+                          className="absolute inset-0 rounded-full border border-gold/40 bg-[linear-gradient(135deg,rgba(212,175,55,0.22)_0%,rgba(246,228,160,0.08)_55%,rgba(232,196,196,0.12)_100%)] shadow-[inset_0_1px_0_rgba(255,250,224,0.34),0_0_22px_-4px_rgba(212,175,55,0.45)]"
+                        />
+                        <motion.span
+                          layoutId="header-nav-active-beam"
+                          transition={{
+                            type: 'spring',
+                            stiffness: 380,
+                            damping: 32,
+                          }}
+                          className="absolute -bottom-[1px] left-1/2 h-[2px] w-7 -translate-x-1/2 rounded-full bg-[linear-gradient(90deg,transparent,#f8e9ae,#d4af37,#f8e9ae,transparent)] shadow-[0_0_10px_rgba(212,175,55,0.95)]"
+                        />
+                      </>
+                    )}
+
+                    <span className="relative z-10">{item.name}</span>
+                  </Link>
+                )
+              })}
             </div>
 
             {/* Desktop Actions */}
@@ -258,15 +293,15 @@ export default function Header() {
             </div>
 
             {/* Mobile menu button */}
-            <div className="flex lg:hidden items-center space-x-4">
+            <div className="flex lg:hidden items-center space-x-1.5 sm:space-x-3">
               <Link
                 href="/wishlist"
-                className="relative p-2 text-gray-300 hover:text-gold"
+                className="relative p-1.5 sm:p-2 text-gray-300 hover:text-gold"
                 title="Wishlist"
               >
                 <Heart className="w-5 h-5" />
                 {safeWishlistTotalItems > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-gold text-black text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                  <span className="absolute -top-0.5 -right-0.5 bg-gold text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                     {safeWishlistTotalItems}
                   </span>
                 )}
@@ -274,12 +309,12 @@ export default function Header() {
 
               <button
                 onClick={openCart}
-                className="relative p-2 text-gray-300 hover:text-gold"
+                className="relative p-1.5 sm:p-2 text-gray-300 hover:text-gold"
                 aria-label="Shopping Cart"
               >
                 <ShoppingBag className="w-5 h-5" />
                 {safeTotalItems > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-gold text-black text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                  <span className="absolute -top-0.5 -right-0.5 bg-gold text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                     {safeTotalItems}
                   </span>
                 )}
@@ -287,114 +322,111 @@ export default function Header() {
 
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 text-gray-300 hover:text-gold"
+                className="p-1.5 sm:p-2 text-gray-300 hover:text-gold"
                 aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               >
                 {mobileMenuOpen ? (
-                  <X className="w-6 h-6" />
+                  <X className="w-5 h-5 sm:w-6 sm:h-6" />
                 ) : (
-                  <Menu className="w-6 h-6" />
+                  <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
                 )}
               </button>
             </div>
           </div>
 
-          {/* Search Drawer removed in favor of always-visible header search inputs */}
-
-          {/* Header Search Bar (always visible, positioned down below main navigation section) */}
-          <div className="pb-4 relative max-w-xl mx-auto w-full" ref={searchBoxRef}>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault()
-                navigateToSearch(searchQuery)
-                setShowSuggestions(false)
-              }}
-              className="relative"
-            >
-              <input
-                type="text"
-                inputMode="search"
-                value={searchQuery}
-                onFocus={() => setShowSuggestions(true)}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value)
-                  setActiveSuggestion(-1)
-                  setShowSuggestions(true)
+          {/* Header Search Bar (only visible on the Home page) */}
+          {pathname === '/' && (
+            <div className="pb-3 sm:pb-4 relative max-w-xl mx-auto w-full" ref={searchBoxRef}>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  navigateToSearch(searchQuery)
+                  setShowSuggestions(false)
                 }}
-                placeholder="Search products..."
-                className="w-full h-10 pl-5 pr-16 bg-black/50 border border-white/10 rounded-full focus:outline-none focus:border-gold transition-colors text-sm text-white placeholder-gray-400"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery('')
-                    setShowSuggestions(false)
-                    if (pathname === '/products') {
-                      router.push('/products')
-                    }
-                  }}
-                  className="absolute right-10 top-1/2 -translate-y-1/2 p-2 text-gray-400 hover:text-gold transition-colors"
-                  aria-label="Clear search input"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-              <button
-                type="submit"
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-gray-400 hover:text-gold transition-colors"
-                aria-label="Search"
+                className="relative"
               >
-                <Search className="w-4 h-4" />
-              </button>
-            </form>
+                <input
+                  type="text"
+                  inputMode="search"
+                  value={searchQuery}
+                  onFocus={() => setShowSuggestions(true)}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value)
+                    setActiveSuggestion(-1)
+                    setShowSuggestions(true)
+                  }}
+                  placeholder="Search products..."
+                  className="w-full h-9 sm:h-10 pl-4 pr-14 bg-black/50 border border-white/10 rounded-full focus:outline-none focus:border-gold transition-colors text-xs sm:text-sm text-white placeholder-gray-400"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery('')
+                      setShowSuggestions(false)
+                    }}
+                    className="absolute right-10 top-1/2 -translate-y-1/2 p-2 text-gray-400 hover:text-gold transition-colors"
+                    aria-label="Clear search input"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+                <button
+                  type="submit"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-gray-400 hover:text-gold transition-colors"
+                  aria-label="Search"
+                >
+                  <Search className="w-4 h-4" />
+                </button>
+              </form>
 
-            {/* Suggestions Dropdown */}
-            {showSuggestions && suggestions.length > 0 && (
-              <div className="absolute left-0 right-0 top-[calc(100%-0.25rem)] overflow-hidden rounded-2xl border border-white/10 bg-black/95 backdrop-blur-xl z-50 shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
-                <div className="max-h-[300px] overflow-y-auto p-2">
-                  {suggestions.map((suggestion, index) => (
-                    <button
-                      key={suggestion.slug}
-                      type="button"
-                      onMouseEnter={() => setActiveSuggestion(index)}
-                      onClick={() => {
-                        setSearchQuery('')
-                        setShowSuggestions(false)
-                        setMobileMenuOpen(false)
-                        router.push(`/products/${suggestion.slug}`)
-                      }}
-                      className="flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left transition-colors text-gray-200 hover:bg-white/[0.04]"
-                    >
-                      <span className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black/40">
-                        <Image
-                          src={getOptimizedImageUrl(suggestion.image)}
-                          alt={suggestion.name}
-                          fill
-                          className="object-cover opacity-95"
-                          sizes="40px"
-                          onError={(e) => {
-                            const target = e.currentTarget as HTMLImageElement
-                            if (target && !target.src.includes('cleanser.jpg')) {
-                              target.src = '/categories/cleanser.jpg'
-                            }
-                          }}
-                        />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-medium">
-                          {suggestion.name}
+              {/* Suggestions Dropdown */}
+              {showSuggestions && suggestions.length > 0 && (
+                <div className="absolute left-0 right-0 top-[calc(100%-0.25rem)] overflow-hidden rounded-2xl border border-white/10 bg-black/95 backdrop-blur-xl z-50 shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
+                  <div className="max-h-[300px] overflow-y-auto p-2">
+                    {suggestions.map((suggestion, index) => (
+                      <button
+                        key={suggestion.slug}
+                        type="button"
+                        onMouseEnter={() => setActiveSuggestion(index)}
+                        onClick={() => {
+                          setSearchQuery('')
+                          setShowSuggestions(false)
+                          setMobileMenuOpen(false)
+                          router.push(`/products/${suggestion.slug}`)
+                        }}
+                        className="flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left transition-colors text-gray-200 hover:bg-white/[0.04]"
+                      >
+                        <span className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black/40">
+                          <Image
+                            src={getOptimizedImageUrl(suggestion.image)}
+                            alt={suggestion.name}
+                            fill
+                            className="object-cover opacity-95"
+                            sizes="40px"
+                            onError={(e) => {
+                              const target = e.currentTarget as HTMLImageElement
+                              if (target && !target.src.includes('Cleanser.jpg')) {
+                                target.src = '/categories/Cleanser.jpg'
+                              }
+                            }}
+                          />
                         </span>
-                        <span className="mt-1 block text-[10px] uppercase tracking-[0.24em] text-gold/70">
-                          {suggestion.brand}
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-medium">
+                            {suggestion.name}
+                          </span>
+                          <span className="mt-1 block text-[10px] uppercase tracking-[0.24em] text-gold/70">
+                            {suggestion.brand}
+                          </span>
                         </span>
-                      </span>
-                    </button>
-                  ))}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          )}
         </nav>
 
         {/* Mobile Menu */}
@@ -404,27 +436,45 @@ export default function Header() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="lg:hidden glass-dark border-t border-white/10"
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:hidden overflow-hidden glass-dark border-t border-gold/15"
             >
-              <div className="px-4 py-6 space-y-4">
-                {navItems.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`block text-base font-medium transition-colors hover:text-gold ${
-                      pathname === item.href ? 'text-gold' : 'text-gray-300'
-                    }`}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-                <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
+              <div className="px-4 py-4 space-y-1.5">
+                {navItems.map((item, idx) => {
+                  const isActive =
+                    item.href === '/'
+                      ? pathname === '/'
+                      : pathname === item.href || pathname.startsWith(`${item.href}/`)
+                  return (
+                    <motion.div
+                      key={item.name}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.24, delay: idx * 0.035 }}
+                    >
+                      <Link
+                        href={item.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`flex items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium transition-all ${
+                          isActive
+                            ? 'border border-gold/30 bg-gold/[0.12] text-gold-light shadow-[inset_0_1px_0_rgba(246,228,160,0.2)]'
+                            : 'text-pearl/80 hover:bg-white/[0.05] hover:text-gold-light'
+                        }`}
+                      >
+                        <span>{item.name}</span>
+                        {isActive && (
+                          <span className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_8px_rgba(212,175,55,0.9)]" />
+                        )}
+                      </Link>
+                    </motion.div>
+                  )
+                })}
+                <div className="pt-3 mt-2 border-t border-white/10 flex flex-col gap-2 text-sm">
                   {status === 'authenticated' ? (
                     <Link
                       href="/account"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="text-gray-300 hover:text-gold"
+                      className="px-3.5 py-1.5 text-gray-300 hover:text-gold"
                     >
                       My Account
                     </Link>
@@ -432,17 +482,21 @@ export default function Header() {
                     <Link
                       href="/auth/login?callbackUrl=/account"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="text-gray-300 hover:text-gold"
+                      className="px-3.5 py-1.5 text-gray-300 hover:text-gold"
                     >
                       My Account
                     </Link>
                   )}
-                  <Link href="/wishlist" className="text-gray-300 hover:text-gold">
+                  <Link
+                    href="/wishlist"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="px-3.5 py-1.5 text-gray-300 hover:text-gold"
+                  >
                     Wishlist
                   </Link>
                   {status !== 'authenticated' && (
-                    <Link href="/auth/login">
-                      <Button variant="gold" size="lg" className="w-full">
+                    <Link href="/auth/login" onClick={() => setMobileMenuOpen(false)}>
+                      <Button variant="gold" size="default" className="w-full mt-1">
                         Login
                       </Button>
                     </Link>
@@ -452,6 +506,14 @@ export default function Header() {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Scroll-linked Liquid Champagne Hairline */}
+        {!pathname?.startsWith('/admin') && (
+          <motion.div
+            style={{ scaleX: smoothScrollProgress, transformOrigin: 'left center' }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] bg-[linear-gradient(90deg,#b38728_0%,#f8e9ae_50%,#f2c6c2_100%)] opacity-85"
+          />
+        )}
       </header>
     </>
   )

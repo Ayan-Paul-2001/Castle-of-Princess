@@ -150,34 +150,34 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   }
 
   return (
-    <div className="min-h-screen silk-overlay">
-      <section className="px-4 py-20">
+    <div className="min-h-screen silk-overlay overflow-x-clip">
+      <section className="px-4 py-6 sm:py-14">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
-            <span className="inline-flex rounded-full border border-gold/25 bg-gold/10 px-5 py-2 text-xs uppercase tracking-[0.32em] text-gold">
+            <span className="inline-flex rounded-full border border-gold/25 bg-gold/10 px-3.5 py-1 text-[10px] sm:px-5 sm:py-1.5 sm:text-xs uppercase tracking-[0.26em] text-gold">
               {post.category}
             </span>
-            <h1 className="mx-auto mt-6 max-w-4xl font-playfair text-5xl font-bold leading-tight text-white md:text-7xl">
+            <h1 className="mx-auto mt-3 sm:mt-5 max-w-4xl font-playfair text-2xl sm:text-4xl font-bold leading-tight text-white md:text-6xl">
               {post.title}
             </h1>
-            <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-gray-300">
+            <p className="mx-auto mt-3 sm:mt-5 max-w-3xl text-xs sm:text-base leading-relaxed sm:leading-7 text-gray-300">
               {post.excerpt}
             </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm text-gray-400">
+            <div className="mt-4 sm:mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs sm:text-sm text-gray-400">
               <span>{post.author}</span>
-              <span className="inline-flex items-center gap-2">
-                <CalendarDays className="h-4 w-4 text-gold" />
+              <span className="inline-flex items-center gap-1.5">
+                <CalendarDays className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-gold" />
                 {post.publishedAt}
               </span>
-              <span className="inline-flex items-center gap-2">
-                <Clock3 className="h-4 w-4 text-gold" />
+              <span className="inline-flex items-center gap-1.5">
+                <Clock3 className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-gold" />
                 {post.readTime}
               </span>
             </div>
           </div>
 
-          <div className="relative mt-12 overflow-hidden rounded-[2rem] border border-white/10">
-            <div className="relative aspect-[16/8]">
+          <div className="relative mt-6 sm:mt-10 overflow-hidden rounded-2xl sm:rounded-[2rem] border border-white/10">
+            <div className="relative aspect-[16/9] sm:aspect-[16/8]">
               <Image
                 src={post.image}
                 alt={post.title}
@@ -192,22 +192,22 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         </div>
       </section>
 
-      <section className="px-4 py-6">
-        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.75fr_0.25fr]">
-          <article className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 md:p-10">
-            <div className="space-y-12">
+      <section className="px-4 py-4 sm:py-8 pb-12">
+        <div className="mx-auto grid max-w-6xl gap-5 sm:gap-8 lg:grid-cols-[0.75fr_0.25fr]">
+          <article className="rounded-2xl sm:rounded-[2rem] border border-white/10 bg-white/[0.03] p-5 sm:p-8 md:p-10">
+            <div className="space-y-8 sm:space-y-12">
               {dbPost ? (
                 <div
-                  className="prose prose-invert max-w-none"
+                  className="prose prose-sm sm:prose-base prose-invert max-w-none"
                   dangerouslySetInnerHTML={{ __html: htmlPreview || '' }}
                 />
               ) : (
                 post.sections.map((section) => (
                   <div key={section.heading}>
-                    <h2 className="font-playfair text-3xl text-white md:text-4xl">
+                    <h2 className="font-playfair text-xl sm:text-3xl text-white md:text-4xl">
                       {section.heading}
                     </h2>
-                    <div className="mt-5 space-y-5 text-base leading-8 text-gray-300 md:text-lg">
+                    <div className="mt-3 sm:mt-5 space-y-3.5 sm:space-y-5 text-sm sm:text-base leading-relaxed sm:leading-8 text-gray-300">
                       {section.paragraphs.map((paragraph: string) => (
                         <p key={paragraph}>{paragraph}</p>
                       ))}
@@ -217,51 +217,51 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
               )}
             </div>
 
-            <div className="mt-12 rounded-[1.75rem] border border-gold/20 bg-gold/10 p-7">
-              <h3 className="font-playfair text-2xl text-white">Ready to explore the products?</h3>
-              <p className="mt-3 max-w-2xl text-gray-300">
+            <div className="mt-8 sm:mt-12 rounded-2xl sm:rounded-[1.75rem] border border-gold/20 bg-gold/10 p-5 sm:p-7">
+              <h3 className="font-playfair text-xl sm:text-2xl text-white">Ready to explore the products?</h3>
+              <p className="mt-2 sm:mt-3 max-w-2xl text-xs sm:text-sm text-gray-300">
                 Move from editorial inspiration into curated product discovery with a collection
                 tied directly to this topic.
               </p>
               <Link
                 href={post.ctaHref}
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold via-gold-light to-gold px-6 py-3 font-semibold text-black transition-opacity hover:opacity-90"
+                className="mt-4 sm:mt-6 inline-flex h-9 sm:h-11 items-center gap-1.5 rounded-full bg-gradient-to-r from-gold via-gold-light to-gold px-5 sm:px-6 text-xs sm:text-sm font-semibold text-black transition-opacity hover:opacity-90"
               >
                 {post.ctaLabel}
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </Link>
             </div>
           </article>
 
-          <aside className="space-y-6">
-            <div className="glass rounded-[1.75rem] p-6">
-              <h3 className="font-playfair text-2xl text-white">Key Takeaways</h3>
-              <div className="mt-5 space-y-4">
+          <aside className="space-y-4 sm:space-y-6">
+            <div className="glass rounded-2xl sm:rounded-[1.75rem] p-4 sm:p-6">
+              <h3 className="font-playfair text-lg sm:text-2xl text-white">Key Takeaways</h3>
+              <div className="mt-3.5 sm:mt-5 space-y-2.5 sm:space-y-4">
                 {post.keyPoints.map((point: string) => (
-                  <div key={point} className="flex items-start gap-3">
-                    <span className="mt-2 h-2 w-2 rounded-full bg-gold" />
-                    <p className="text-sm leading-7 text-gray-300">{point}</p>
+                  <div key={point} className="flex items-start gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gold shrink-0" />
+                    <p className="text-xs sm:text-sm leading-relaxed text-gray-300">{point}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="glass rounded-[1.75rem] p-6">
-              <h3 className="font-playfair text-2xl text-white">Continue Reading</h3>
-              <div className="mt-5 space-y-4">
+            <div className="glass rounded-2xl sm:rounded-[1.75rem] p-4 sm:p-6">
+              <h3 className="font-playfair text-lg sm:text-2xl text-white">Continue Reading</h3>
+              <div className="mt-3.5 sm:mt-5 space-y-3 sm:space-y-4">
                 {relatedPosts.map((relatedPost) => (
                   <Link
                     key={relatedPost.slug}
                     href={relatedPost.href}
-                    className="block rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-colors hover:border-gold/30"
+                    className="block rounded-xl sm:rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 sm:p-4 transition-colors hover:border-gold/30"
                   >
-                    <p className="text-xs uppercase tracking-[0.22em] text-gold/70">
+                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gold/75">
                       {relatedPost.category}
                     </p>
-                    <p className="mt-2 font-playfair text-xl text-white">
+                    <p className="mt-1.5 font-playfair text-base sm:text-xl text-white">
                       {relatedPost.title}
                     </p>
-                    <p className="mt-2 text-sm text-gray-400">{relatedPost.readTime}</p>
+                    <p className="mt-1.5 text-xs sm:text-sm text-gray-400">{relatedPost.readTime}</p>
                   </Link>
                 ))}
               </div>

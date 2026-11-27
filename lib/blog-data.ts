@@ -19,15 +19,94 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'seoul-glass-skin-blueprint-2026',
+    title: 'Seoul Glass Skin Blueprint: The 5-Step K-Beauty Ritual for 2026',
+    excerpt:
+      'Master the modern Korean glass-skin routine with snail mucin, 5D hyaluronic acid, and zero-white-cast rice sunscreen tailored for Bangladesh.',
+    image:
+      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1400&h=1100&fit=crop&auto=format',
+    category: 'Featured',
+    readTime: '6 min read',
+    publishedAt: 'November 24, 2026',
+    author: 'Castle of Princess Editorial Team',
+    href: '/blog/seoul-glass-skin-blueprint-2026',
+    ctaLabel: 'Shop Royal Glass Skin Kit',
+    ctaHref: '/products/royal-glass-skin-4-step-k-beauty-kit',
+    keyPoints: [
+      'Double cleansing at night removes SPF and urban dust without stripping natural lipids.',
+      'Stack thin watery hydration layers—Heartleaf toner, Snail 96, or Torriden DIVE-IN—for bounce.',
+      'Finish every morning with breathable SPF50+ PA++++ to preserve luminous tone.',
+    ],
+    sections: [
+      {
+        heading: 'Why modern K-beauty favors smart 5-step layering',
+        paragraphs: [
+          'Gone are the days of juggling twelve heavy creams at once. In 2026, Seoul dermatologists and K-beauty editors focus on five high-performing, barrier-respecting layers that let skin breathe even in warm, humid climates.',
+          'Each step plays a deliberate role: gently clear buildup, flood the skin with humectants, treat one key concern, seal with lightweight ceramides, and shield from UV damage.',
+        ],
+      },
+      {
+        heading: 'Build cushiony hydration from water to seal',
+        paragraphs: [
+          'Start on slightly damp skin with Anua Heartleaf 77% Soothing Toner or Beauty of Joseon Ginseng Essence Water. Follow immediately with COSRX Advanced Snail 96 Mucin Power Essence or Torriden DIVE-IN Hyaluronic Acid Serum so moisture binds deep inside the surface layers.',
+          'Seal your glow with Round Lab 1025 Dokdo Lotion or SKIN1004 Centella Soothing Cream—both deliver cloud-light comfort without grease.',
+        ],
+      },
+      {
+        heading: 'Protect your glow every single morning',
+        paragraphs: [
+          'Glass skin clarity disappears fast without daily UV defense. Korean sunscreens like Beauty of Joseon Relief Sun and Round Lab Birch Juice Sun Cream wear like luxe day creams with zero white cast.',
+          'Consistency turns good formulas into unmistakable radiance within four to six weeks.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'korean-sunscreens-compared-rice-birch-centella',
+    title: 'Korean Sunscreens Compared: Rice + Probiotics vs. Birch Juice SPF50+',
+    excerpt:
+      'Choosing the ideal zero-white-cast Korean SPF for oily, dry, or sensitive skin in sunny, humid Bangladesh weather.',
+    image:
+      'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=1400&h=1100&fit=crop&auto=format',
+    category: 'Sun Care',
+    readTime: '5 min read',
+    publishedAt: 'November 18, 2026',
+    author: 'Castle of Princess Editorial Team',
+    href: '/blog/korean-sunscreens-compared-rice-birch-centella',
+    ctaLabel: 'Shop Sun Protection',
+    ctaHref: '/products?category=sun-protection',
+    keyPoints: [
+      'Beauty of Joseon Relief Sun delivers a soft satin finish powered by 30% rice extract.',
+      'Round Lab Birch Juice Sun Cream brings extra dewy moisture for dry or air-conditioned skin.',
+      'Both offer SPF50+ PA++++ protection with next-generation photostable Korean UV filters.',
+    ],
+    sections: [
+      {
+        heading: 'What makes Korean SPF textures feel effortless',
+        paragraphs: [
+          'Modern Korean sunscreens rely on elegant chemical filters paired with soothing botanical extracts and humectants. The result is broad-spectrum UV protection that absorbs like a serum-lotion rather than sitting as a heavy chalky mask.',
+          'Because they feel genuinely pleasant to apply, wearing the full two-finger amount—and reapplying outdoors—becomes second nature.',
+        ],
+      },
+      {
+        heading: 'Picking the right formula for your skin type',
+        paragraphs: [
+          'If you love a velvet-satin finish that doubles as a makeup primer, Beauty of Joseon Relief Sun: Rice + Probiotics is a universal crowd-pleaser across normal, combination, and sensitive skin.',
+          'If your skin leans dry or spends hours in air-conditioned offices, Round Lab Birch Juice Moisturizing Sun Cream cushions skin with Inje birch sap and hyaluronic acid all day long.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'korean-skincare-routine',
     title: 'How to Build a Korean Skincare Routine for Bangladesh Weather',
     excerpt:
       'A balanced routine for humidity, heat, and barrier care using lightweight layers that still feel luxurious.',
     image:
-      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1400&h=1100&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=1400&h=1100&fit=crop&auto=format',
     category: 'Routine Guide',
     readTime: '6 min read',
-    publishedAt: 'May 25, 2026',
+    publishedAt: 'November 10, 2026',
     author: 'Castle of Princess Editorial Team',
     href: '/blog/korean-skincare-routine',
     ctaLabel: 'Shop routine essentials',
@@ -42,28 +121,21 @@ export const blogPosts: BlogPost[] = [
         heading: 'Start with climate-aware cleansing',
         paragraphs: [
           'Bangladesh weather often means heat, humidity, dust, and longer hours outdoors. That makes the first step of a Korean skincare routine especially important. You want a cleanser that removes sweat, sunscreen, and buildup without leaving the skin overly tight.',
-          'A low-pH cleanser works well because it keeps the routine elegant and effective while avoiding that stripped feeling that can trigger more oil or irritation later in the day.',
+          'A low-pH cleanser like COSRX Low pH Good Morning Cleanser or Round Lab Dokdo Cleanser keeps the routine elegant and effective while avoiding that stripped feeling.',
         ],
       },
       {
         heading: 'Layer hydration without making skin heavy',
         paragraphs: [
           'The best K-beauty routines for this climate rely on fluid layers rather than thick texture overload. A lightweight toner, followed by a treatment essence or serum, gives skin hydration while still feeling breathable.',
-          'If the skin is combination or oily, one serum and one gel-cream moisturiser is usually enough. Dry or barrier-weakened skin can go one step richer at night with a more cushioning moisturiser.',
+          'If the skin is combination or oily, one serum and one gel-cream moisturiser like SKIN1004 Centella Soothing Cream is usually enough.',
         ],
       },
       {
         heading: 'Keep actives strategic and elegant',
         paragraphs: [
-          'A premium routine is not about adding the most steps. It is about choosing the fewest steps that work together. Acne-prone skin may benefit from BHA or niacinamide, while dull skin can lean into brightening ingredients like vitamin C, rice extract, or propolis.',
+          'A premium routine is not about adding the most steps. It is about choosing the fewest steps that work together. Acne-prone skin thrives with BHA and Heartleaf, while dark spots respond beautifully to 10% Niacinamide + 4% TXA.',
           'Keep the routine calm, consistent, and visually refined. Your results usually improve more from regularity than from aggressive product rotation.',
-        ],
-      },
-      {
-        heading: 'Never skip daytime protection',
-        paragraphs: [
-          'Sunscreen completes the routine. It protects against visible darkening, post-acne marks, and dehydration caused by sun exposure. In a hot climate, elegant UV protection should feel lightweight, fresh, and easy to reapply.',
-          'When sunscreen feels beautiful on the skin, consistency becomes effortless. That is one of the biggest reasons Korean skincare routines remain so effective in daily life.',
         ],
       },
     ],
@@ -77,7 +149,7 @@ export const blogPosts: BlogPost[] = [
       'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1400&h=1100&fit=crop&auto=format',
     category: 'Glow',
     readTime: '5 min read',
-    publishedAt: 'May 25, 2026',
+    publishedAt: 'October 28, 2026',
     author: 'Castle of Princess Editorial Team',
     href: '/blog/glass-skin-guide',
     ctaLabel: 'Shop glass skin edit',
@@ -99,14 +171,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'Use formulas that build clarity and bounce',
         paragraphs: [
           'Toners and essences with rice, snail mucin, panthenol, or hyaluronic acid are ideal because they bring both water content and a cushioned finish to the skin. These formulas help create the soft, luminous look associated with modern glow routines.',
-          'A serum can then add focus, whether that means extra brightening, calmness, or elasticity.',
-        ],
-      },
-      {
-        heading: 'Finish with a polished glow, not an oily one',
-        paragraphs: [
-          'A lightweight moisturiser is often enough during the day, especially in warm weather. The goal is a satin-fresh finish that holds moisture in place without sliding into visible oiliness.',
-          'The best glass skin results come from balance. When the skin barrier is supported, the glow looks expensive, healthy, and naturally lit from within.',
+          'A serum like Beauty of Joseon Glow Serum (Propolis + Niacinamide) can then add focus for extra brightness and bounce.',
         ],
       },
     ],
@@ -120,14 +185,14 @@ export const blogPosts: BlogPost[] = [
       'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1400&h=1100&fit=crop&auto=format',
     category: 'Acne Care',
     readTime: '7 min read',
-    publishedAt: 'May 25, 2026',
+    publishedAt: 'October 14, 2026',
     author: 'Castle of Princess Editorial Team',
     href: '/blog/acne-treatment',
     ctaLabel: 'Shop acne care',
     ctaHref: '/products?concern=acne',
     keyPoints: [
       'BHA helps with congestion, but hydration keeps acne routines sustainable.',
-      'Soothing ingredients matter just as much as treatment actives.',
+      'Soothing ingredients like Heartleaf and Centella matter just as much as treatment actives.',
       'Consistent, moderate skincare usually outperforms harsh routines.',
     ],
     sections: [
@@ -135,21 +200,14 @@ export const blogPosts: BlogPost[] = [
         heading: 'Treat breakouts without punishing the skin',
         paragraphs: [
           'Many acne routines fail because they become too aggressive too quickly. Over-cleansing, over-exfoliating, or combining too many actives can leave the skin reactive, dehydrated, and more inflamed.',
-          'K-beauty routines tend to work well because they blend treatment with comfort. That means clarifying ingredients are usually paired with hydration and calmness.',
+          'K-beauty routines work so well because clarifying ingredients are paired with comforting botanical extracts.',
         ],
       },
       {
         heading: 'Look for actives with a clear role',
         paragraphs: [
-          'BHA helps unclog pores and smooth congestion. Niacinamide can support oil balance and tone. Tea tree, centella, or heartleaf can calm visible irritation and help routines feel more wearable for sensitive breakout-prone skin.',
-          'Instead of stacking every trend ingredient together, choose one or two targeted steps and let them work consistently for several weeks.',
-        ],
-      },
-      {
-        heading: 'Hydration protects progress',
-        paragraphs: [
-          'Acne skin still needs moisture. A well-hydrated skin barrier is more resilient and often less reactive overall. Lightweight layers, soothing toners, and a breathable moisturiser help the routine stay comfortable.',
-          'This is where premium skincare feels different. The best formulas are effective, but they also keep the skin looking calm, refined, and balanced while you treat the concern.',
+          'Some By Mi AHA BHA PHA Miracle Toner helps unclog pores and smooth congestion. Anua Heartleaf 77% Toner and SKIN1004 Centella Ampoule calm visible redness so your routine stays wearable every day.',
+          'Once active breakouts calm down, Anua Niacinamide 10% + TXA 4% Serum helps fade lingering post-acne marks cleanly.',
         ],
       },
     ],
@@ -158,41 +216,27 @@ export const blogPosts: BlogPost[] = [
     slug: 'brand-review',
     title: 'Best Korean Skincare Brands to Start With in 2026',
     excerpt:
-      'A quick editorial guide to COSRX, Beauty of Joseon, Anua, Some By Mi, and Round Lab.',
+      'An insider guide to COSRX, Beauty of Joseon, Anua, Some By Mi, Round Lab, SKIN1004, Laneige, Innisfree & Torriden.',
     image:
       'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1400&h=1100&fit=crop&auto=format',
     category: 'Brand Review',
-    readTime: '4 min read',
-    publishedAt: 'May 25, 2026',
+    readTime: '5 min read',
+    publishedAt: 'October 2, 2026',
     author: 'Castle of Princess Editorial Team',
     href: '/blog/brand-review',
     ctaLabel: 'Browse brand collections',
     ctaHref: '/brands',
     keyPoints: [
-      'Each brand serves a slightly different skin mood, concern, and texture preference.',
-      'The best starting point depends on your concern, not on hype alone.',
-      'A curated store experience helps narrow premium brands into practical choices.',
+      'Each Korean brand specializes in a distinct hero ingredient philosophy.',
+      'Start with your primary skin concern rather than chasing viral hype alone.',
+      'Mix and match gentle staples across brands for a bespoke luxury routine.',
     ],
     sections: [
       {
-        heading: 'Start with your skin goal',
+        heading: 'What each iconic K-beauty house does best',
         paragraphs: [
-          'The easiest way to choose a Korean skincare brand is by asking what your skin needs most right now. Barrier comfort, breakouts, glow, calmness, and lightweight moisture all point toward different hero brands.',
-          'When a store curates carefully, the brand page becomes a shortcut rather than a wall of names.',
-        ],
-      },
-      {
-        heading: 'What each major brand does well',
-        paragraphs: [
-          'COSRX is a strong starting point for repair, gentle acne care, and dependable daily essentials. Beauty of Joseon leans into glow, brightening, and elegant Hanbang-inspired formulas. Anua is excellent for calming stressed, reactive complexions.',
-          'Some By Mi is more treatment-focused, especially for pores and texture. Round Lab is often the comfort choice for soft hydration and barrier support.',
-        ],
-      },
-      {
-        heading: 'Luxury discovery should still feel practical',
-        paragraphs: [
-          'A premium skincare shopping experience should feel beautiful, but it also needs to guide you clearly. The best brand edits make it obvious where to start and where to go next.',
-          'That is why curated brand libraries matter. They transform product discovery into a more confident, more emotionally engaging journey.',
+          'COSRX excels at barrier repair and dependable daily staples like Snail 96 Essence. Beauty of Joseon blends traditional Hanbang botanicals like rice, ginseng, and propolis into silk-smooth modern textures.',
+          'Anua and SKIN1004 are unmatched for soothing sensitive or breakout-prone skin with Heartleaf and pure Madagascar Centella. Round Lab and Torriden lead Seoul hydration charts with deep-sea minerals and 5D Hyaluronic Acid, while Laneige turns night routines into indulgent lip and sleeping mask rituals.',
         ],
       },
     ],

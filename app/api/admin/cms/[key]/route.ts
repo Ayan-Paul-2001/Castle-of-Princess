@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { auth } from '@/lib/auth/config'
 import { getCmsPage, saveCmsPage, type CmsPageKey } from '@/lib/cms/page-service'
+
+export const dynamic = 'force-dynamic'
 
 function isCmsKey(value: string): value is CmsPageKey {
   return value === 'home' || value === 'brands' || value === 'about'
@@ -30,7 +33,9 @@ export async function GET(
   }
 
   const page = await getCmsPage(key)
-  return NextResponse.json(page)
+  return NextResponse.json(page, {
+    headers: { 'Cache-Control': 'no-store, max-age=0' },
+  })
 }
 
 export async function PUT(
@@ -54,5 +59,16 @@ export async function PUT(
   }
 
   const saved = await saveCmsPage(key, { title: body.title, sections: body.sections })
-  return NextResponse.json(saved)
+
+  try {
+    if (key === 'home') revalidatePath('/')
+    if (key === 'brands') revalidatePath('/brands')
+    if (key === 'about') revalidatePath('/about')
+  } catch {
+    // Ignore revalidation errors in non-ISR contexts
+  }
+
+  return NextResponse.json(saved, {
+    headers: { 'Cache-Control': 'no-store, max-age=0' },
+  })
 }

@@ -9,7 +9,17 @@ import { Button } from '@/components/ui/button'
 import { mockProducts, type MockProduct } from '@/lib/products-mock'
 import { getMockProducts, getAdminCategories, getAdminBrands } from '@/lib/products-store'
 
-const defaultBrands = ['COSRX', 'Beauty of Joseon', 'Anua', 'Some By Mi', 'Round Lab']
+const defaultBrands = [
+  'COSRX',
+  'Beauty of Joseon',
+  'Anua',
+  'Some By Mi',
+  'Round Lab',
+  'SKIN1004',
+  'Laneige',
+  'Innisfree',
+  'Torriden',
+]
 const skinTypes = ['Dry', 'Oily', 'Combination', 'Sensitive', 'Normal']
 const skinConcerns = ['Acne', 'Aging', 'Brightening', 'Hydration', 'Pore', 'Dark Spots']
 
@@ -20,6 +30,11 @@ const defaultCategories = [
   'moisturiser',
   'sun-protection',
   'face-mask',
+  'exfoliator',
+  'eye-care',
+  'lip-care',
+  'makeup-remover',
+  'skin-care-set-kits',
 ]
 
 const defaultCategoryLabels: Record<string, string> = {
@@ -29,6 +44,11 @@ const defaultCategoryLabels: Record<string, string> = {
   moisturiser: 'Moisturiser',
   'sun-protection': 'Sun Protection',
   'face-mask': 'Face Mask',
+  exfoliator: 'Exfoliator',
+  'eye-care': 'Eye Care',
+  'lip-care': 'Lip Care',
+  'makeup-remover': 'Makeup Remover',
+  'skin-care-set-kits': 'Skin Care Sets & Kits',
 }
 
 const sortOptions = [
@@ -83,13 +103,13 @@ function ProductsPageInner() {
   const searchFromQuery = searchParams.get('search')
   const sortFromQuery = searchParams.get('sort')
   const featuredFromQuery = searchParams.get('featured')
+  const onSaleFromQuery = searchParams.get('onSale')
   const flagFromQuery = searchParams.get('flag') || searchParams.get('tag')
   const initialConcernFilters = parseConcernFilters(concernFromQuery)
 
   const [products, setProducts] = useState<MockProduct[]>(mockProducts)
   const [search, setSearch] = useState(searchFromQuery || '')
   const [selectedFlag, setSelectedFlag] = useState<string | null>(flagFromQuery)
-  const [isSearchedFromHeader, setIsSearchedFromHeader] = useState(!!searchFromQuery)
   const [selectedCategories, setSelectedCategories] = useState<string[]>(
     categoryFromQuery ? [categoryFromQuery] : []
   )
@@ -107,6 +127,8 @@ function ProductsPageInner() {
   const [showFilters, setShowFilters] = useState(false)
   const [isSortOpen, setIsSortOpen] = useState(false)
   const [featuredOnly, setFeaturedOnly] = useState(featuredFromQuery === 'true')
+  const [onSaleOnly, setOnSaleOnly] = useState(onSaleFromQuery === 'true')
+  const [visibleCount, setVisibleCount] = useState(12)
 
   const [categoriesList, setCategoriesList] = useState<any[]>([])
   const [brandsList, setBrandsList] = useState<string[]>([])
@@ -150,7 +172,6 @@ function ProductsPageInner() {
     const searchParam = searchParams.get('search')
     const flagParam = searchParams.get('flag') || searchParams.get('tag')
     setSearch(searchParam || '')
-    setIsSearchedFromHeader(!!searchParam)
     setSelectedCategories(searchParams.get('category') ? [searchParams.get('category') as string] : [])
     setSelectedBrands(searchParams.get('brand') ? [searchParams.get('brand') as string] : [])
     setSelectedSkinTypes(concernFilters.skinTypes)
@@ -158,6 +179,8 @@ function ProductsPageInner() {
     setSelectedFlag(flagParam)
     setSortBy(searchParams.get('sort') || 'featured')
     setFeaturedOnly(searchParams.get('featured') === 'true')
+    setOnSaleOnly(searchParams.get('onSale') === 'true')
+    setVisibleCount(12)
   }, [searchParams])
 
   const toggleBrand = (brand: string) => {
@@ -188,7 +211,6 @@ function ProductsPageInner() {
 
   const clearFilters = () => {
     setSearch('')
-    setIsSearchedFromHeader(false)
     setSelectedCategories([])
     setSelectedBrands([])
     setSelectedSkinTypes([])
@@ -197,6 +219,8 @@ function ProductsPageInner() {
     setPriceRange([0, 10000])
     setSortBy('featured')
     setFeaturedOnly(false)
+    setOnSaleOnly(false)
+    setVisibleCount(12)
     router.push('/products')
   }
 
@@ -207,6 +231,7 @@ function ProductsPageInner() {
     selectedSkinTypes.length > 0 ||
     selectedConcerns.length > 0 ||
     featuredOnly ||
+    onSaleOnly ||
     priceRange[0] > 0 ||
     priceRange[1] < 10000
 
@@ -244,6 +269,7 @@ function ProductsPageInner() {
         activePrice >= priceRange[0] && activePrice <= priceRange[1]
 
       const matchesFeatured = !featuredOnly || product.featured
+      const matchesOnSale = !onSaleOnly || Boolean(product.onSale || product.salePrice)
 
       const matchesFlag = !selectedFlag || (
         (product.visibilityFlags && product.visibilityFlags.some(f => f.toLowerCase().trim() === selectedFlag.toLowerCase().trim())) ||
@@ -261,6 +287,7 @@ function ProductsPageInner() {
         matchesConcern &&
         matchesPrice &&
         matchesFeatured &&
+        matchesOnSale &&
         matchesFlag
       )
     })
@@ -300,6 +327,7 @@ function ProductsPageInner() {
   }, [
     products,
     featuredOnly,
+    onSaleOnly,
     priceRange,
     search,
     selectedBrands,
@@ -310,6 +338,10 @@ function ProductsPageInner() {
     categoryLabels,
     sortBy,
   ])
+
+  const displayedProducts = useMemo(() => {
+    return filteredProducts.slice(0, visibleCount)
+  }, [filteredProducts, visibleCount])
 
   const activeCategoryTitle =
     selectedCategories.length === 1
@@ -323,80 +355,83 @@ function ProductsPageInner() {
   }, [sortBy])
 
   return (
-    <div className="min-h-screen py-12 px-4 silk-overlay">
+    <div className="min-h-screen py-6 sm:py-12 px-4 silk-overlay overflow-x-clip">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="font-playfair text-5xl md:text-6xl font-bold text-gradient-gold mb-4">
+        <div className="text-center mb-6 sm:mb-10">
+          <span className="inline-flex items-center gap-2 font-cinzel text-[10px] sm:text-xs uppercase tracking-[0.28em] text-gold/90 mb-2">
+            <span className="h-px w-4 bg-gold/50" />
+            Seoul Curated Shop
+            <span className="h-px w-4 bg-gold/50" />
+          </span>
+          <h1 className="font-playfair text-2xl sm:text-4xl md:text-5xl font-bold text-gradient-gold mb-2 sm:mb-3">
             {activeCategoryTitle
               ? `${activeCategoryTitle} Collection`
               : activeBrandTitle
                 ? `${activeBrandTitle} Collection`
                 : 'Our Products'}
           </h1>
-          <p className="text-gray-400 max-w-2xl mx-auto">
+          <p className="font-lora text-xs sm:text-base text-gray-400 max-w-2xl mx-auto">
             {activeCategoryTitle
               ? `Browsing products from the ${activeCategoryTitle} category.`
               : activeBrandTitle
                 ? `Browsing the curated ${activeBrandTitle} selection.`
-                : 'Discover premium Korean skincare products for your daily routine'}
+                : 'Discover authentic Korean skincare rituals crafted for luminous, barrier-healthy skin.'}
           </p>
         </div>
 
         {selectedFlag && (
-          <div className="mb-8 flex items-center justify-between rounded-2xl border border-gold/40 bg-gold/10 p-4 sm:px-6 backdrop-blur-md shadow-[0_0_30px_rgba(212,175,55,0.15)] animate-in fade-in duration-300">
-            <div className="flex items-center gap-3">
-              <Sparkles className="h-6 w-6 text-gold shrink-0" />
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.25em] text-gold/80 font-semibold">
+          <div className="mb-5 sm:mb-8 flex items-center justify-between gap-3 rounded-2xl border border-gold/40 bg-gold/10 p-3.5 sm:px-6 backdrop-blur-md shadow-[0_0_30px_rgba(212,175,55,0.15)] animate-in fade-in duration-300">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <Sparkles className="h-5 w-5 text-gold shrink-0" />
+              <div className="min-w-0">
+                <p className="text-[10px] uppercase tracking-[0.22em] text-gold/80 font-semibold">
                   Filtered by Visibility Flag
                 </p>
-                <p className="text-lg font-bold text-white font-playfair">{selectedFlag}</p>
+                <p className="text-sm sm:text-lg font-bold text-white font-playfair truncate">{selectedFlag}</p>
               </div>
             </div>
             <Button
               variant="outline"
               size="sm"
               onClick={() => setSelectedFlag(null)}
-              className="rounded-full border-gold/30 text-gold hover:bg-gold/20"
+              className="rounded-full border-gold/30 text-gold hover:bg-gold/20 shrink-0"
             >
-              Clear Flag ×
+              Clear ×
             </Button>
           </div>
         )}
 
         {/* Search & Filter Bar */}
-        <div className="mb-8">
-          <div className="flex flex-col md:flex-row gap-4">
-            {!isSearchedFromHeader && (
-              <div className="relative flex-1">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
-                <input
-                  type="search"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search products..."
-                  className="w-full pl-12 pr-4 py-3 bg-black/50 border border-white/10 rounded-full focus:outline-none focus:border-gold transition-colors"
-                />
-              </div>
-            )}
+        <div className="mb-5 sm:mb-8">
+          <div className="flex flex-col md:flex-row gap-2.5 sm:gap-4">
+            <div className="relative flex-1">
+              <Search className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-gray-500" />
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search products..."
+                className="w-full h-10 sm:h-12 pl-10 sm:pl-12 pr-4 text-xs sm:text-sm bg-black/50 border border-white/10 rounded-full text-white placeholder-gray-400 focus:outline-none focus:border-gold transition-colors"
+              />
+            </div>
 
-            <div className="flex gap-4">
+            <div className="flex gap-2.5 sm:gap-4">
               <Button
                 variant="outline"
                 onClick={() => setShowFilters(!showFilters)}
-                className="md:hidden"
+                className="md:hidden h-10 px-3.5 text-xs shrink-0"
               >
-                <SlidersHorizontal className="w-4 h-4 mr-2" />
+                <SlidersHorizontal className="w-3.5 h-3.5 mr-1.5" />
                 Filters
                 {hasActiveFilters && (
-                  <span className="ml-2 w-2 h-2 bg-gold rounded-full" />
+                  <span className="ml-1.5 w-2 h-2 bg-gold rounded-full" />
                 )}
               </Button>
 
-              <div className="relative min-w-[190px] md:min-w-[230px] z-30">
-                <div className="pointer-events-none absolute inset-y-0 left-5 z-10 flex items-center">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.28em] text-gold/70">
+              <div className="relative flex-1 sm:flex-initial min-w-[165px] md:min-w-[230px] z-30">
+                <div className="pointer-events-none absolute inset-y-0 left-3.5 sm:left-5 z-10 flex items-center">
+                  <span className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em] text-gold/70">
                     Sort
                   </span>
                 </div>
@@ -405,7 +440,7 @@ function ProductsPageInner() {
                 <button
                   type="button"
                   onClick={() => setIsSortOpen(!isSortOpen)}
-                  className="h-[52px] w-full flex items-center justify-between rounded-full border border-white/10 bg-white/[0.05] pl-20 pr-5 text-sm text-white shadow-[0_10px_30px_rgba(0,0,0,0.22)] backdrop-blur-xl transition-all duration-300 hover:border-gold/30 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 text-left"
+                  className="h-10 sm:h-12 w-full flex items-center justify-between rounded-full border border-white/10 bg-white/[0.05] pl-14 sm:pl-20 pr-3.5 sm:pr-5 text-xs sm:text-sm text-white shadow-[0_10px_30px_rgba(0,0,0,0.22)] backdrop-blur-xl transition-all duration-300 hover:border-gold/30 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 text-left"
                 >
                   <span className="truncate">{selectedSortOption.label}</span>
                   <ChevronDown className={`h-4 w-4 text-gold/80 transition-transform duration-300 shrink-0 ${isSortOpen ? 'rotate-180' : ''}`} />
@@ -481,7 +516,7 @@ function ProductsPageInner() {
                   className="w-full accent-gold"
                 />
               </div>
-              <div>
+              <div className="space-y-2">
                 <label className="flex items-center gap-3 cursor-pointer group">
                   <input
                     type="checkbox"
@@ -491,6 +526,17 @@ function ProductsPageInner() {
                   />
                   <span className="text-sm text-gray-400 group-hover:text-white transition-colors">
                     Featured products only
+                  </span>
+                </label>
+                <label className="flex items-center gap-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    checked={onSaleOnly}
+                    onChange={() => setOnSaleOnly((value) => !value)}
+                    className="w-4 h-4 rounded border-white/20 bg-black/50 text-gold focus:ring-gold focus:ring-offset-0"
+                  />
+                  <span className="text-sm text-gray-400 group-hover:text-white transition-colors">
+                    On sale offers only
                   </span>
                 </label>
               </div>
@@ -544,7 +590,7 @@ function ProductsPageInner() {
                   />
                 </div>
 
-                <div>
+                <div className="space-y-2">
                   <label className="flex items-center gap-3 cursor-pointer group">
                     <input
                       type="checkbox"
@@ -554,6 +600,17 @@ function ProductsPageInner() {
                     />
                     <span className="text-sm text-gray-400 group-hover:text-white transition-colors">
                       Featured products only
+                    </span>
+                  </label>
+                  <label className="flex items-center gap-3 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      checked={onSaleOnly}
+                      onChange={() => setOnSaleOnly((value) => !value)}
+                      className="w-4 h-4 rounded border-white/20 bg-black/50 text-gold focus:ring-gold focus:ring-offset-0"
+                    />
+                    <span className="text-sm text-gray-400 group-hover:text-white transition-colors">
+                      On sale offers only
                     </span>
                   </label>
                 </div>
@@ -585,34 +642,39 @@ function ProductsPageInner() {
               </div>
             )}
 
-            <div className="mb-6 flex flex-wrap items-center gap-3 text-sm text-gray-400">
-              <span className="glass rounded-full px-4 py-2 text-gold">
+            <div className="mb-4 sm:mb-6 flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-400">
+              <span className="glass rounded-full px-3 py-1 sm:px-4 sm:py-1.5 text-gold">
                 {filteredProducts.length} Products Found
               </span>
               {search && (
-                <span className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2">
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 sm:px-4 sm:py-1.5">
                   Search: {search}
                 </span>
               )}
               {featuredOnly && (
-                <span className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2">
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 sm:px-4 sm:py-1.5">
                   Featured Only
                 </span>
               )}
+              {onSaleOnly && (
+                <span className="rounded-full border border-gold/30 bg-gold/10 px-3 py-1 sm:px-4 sm:py-1.5 text-gold">
+                  On Sale
+                </span>
+              )}
               {activeBrandTitle && (
-                <span className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2">
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 sm:px-4 sm:py-1.5">
                   Brand: {activeBrandTitle}
                 </span>
               )}
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:gap-6 sm:grid-cols-2 xl:grid-cols-3">
-              {filteredProducts.map((product, index) => (
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-6 xl:grid-cols-3">
+              {displayedProducts.map((product, index) => (
                 <motion.div
                   key={product.id}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}
+                  transition={{ delay: Math.min(index, 8) * 0.04 }}
                 >
                   <ProductCard {...product} />
                 </motion.div>
@@ -620,23 +682,29 @@ function ProductsPageInner() {
             </div>
 
             {filteredProducts.length === 0 && (
-              <div className="glass mt-6 rounded-3xl p-10 text-center">
-                <h3 className="font-playfair text-3xl text-white">No products found</h3>
-                <p className="mt-3 text-gray-400">
+              <div className="glass mt-6 rounded-2xl sm:rounded-3xl p-6 sm:p-10 text-center">
+                <h3 className="font-playfair text-2xl sm:text-3xl text-white">No products found</h3>
+                <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-gray-400">
                   Try another category or clear the current filters to see more products.
                 </p>
-                <Button variant="outline" className="mt-6" onClick={clearFilters}>
+                <Button variant="outline" size="default" className="mt-5" onClick={clearFilters}>
                   Clear Filters
                 </Button>
               </div>
             )}
 
             {/* Load More */}
-            <div className="text-center mt-12">
-              <Button variant="outline" size="xl">
-                Load More Products
-              </Button>
-            </div>
+            {filteredProducts.length > visibleCount && (
+              <div className="text-center mt-8 sm:mt-12">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  onClick={() => setVisibleCount((count) => count + 12)}
+                >
+                  Load More Products ({filteredProducts.length - visibleCount} remaining)
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       </div>
