@@ -39,14 +39,13 @@ Luxury-themed Korean skincare &amp; K-Beauty eCommerce web application for Bangl
 
 Sign in at **`/auth/login`** (admin accounts automatically redirect to **`/admin`**).
 
-### 1. Seeded Admin Accounts (`npm run seed:admins`)
+### 1. Seeded Default Admin Account (`npm run seed:admins`)
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
-| **Development Admin** | `admin@castle.local` | `admin12345` |
-| **Store Owner Admin** | `castleofprinces@gmail.com` | `Admin@owner` |
+| **Default Admin** | `admin@castle.local` | `admin12345` |
 
-Run the admin seeder to create or reset these accounts in MongoDB:
+Run the admin seeder to create or reset this account in MongoDB:
 
 ```bash
 npm run seed:admins

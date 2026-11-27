@@ -60,15 +60,21 @@ async function seed() {
       name: 'Development Admin',
       role: 'admin',
       isVerified: true
-    },
-    {
-      email: 'castleofprinces@gmail.com',
-      password: 'Admin@owner',
-      name: 'Castle of Princes Admin',
-      role: 'admin',
-      isVerified: true
     }
   ];
+
+  if (env.DEFAULT_ADMIN_EMAIL && env.DEFAULT_ADMIN_PASSWORD) {
+    const customEmail = env.DEFAULT_ADMIN_EMAIL.toLowerCase().trim();
+    if (!adminsToSeed.some((a) => a.email === customEmail)) {
+      adminsToSeed.push({
+        email: customEmail,
+        password: env.DEFAULT_ADMIN_PASSWORD,
+        name: env.DEFAULT_ADMIN_NAME || 'Store Admin',
+        role: 'admin',
+        isVerified: true,
+      });
+    }
+  }
 
   for (const admin of adminsToSeed) {
     const existingUser = await User.findOne({ email: admin.email.toLowerCase() });
