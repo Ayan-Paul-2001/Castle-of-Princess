@@ -3,9 +3,11 @@
 import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import Image from 'next/image'
-import { ShoppingBag, User, Search, Menu, X, Heart } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Button } from '@/components/ui/button'
+import {
+  BookOpen, Droplets, Heart, House, Info, LayoutDashboard, Search, ShoppingBag, Store, Tags, User, X,
+} from 'lucide-react'
+import { MobileMenu } from './mobile-menu'
+import { useNavigationGlow } from './use-navigation-glow'
 import { useCartStore } from '@/stores/cart-store'
 import { useWishlistStore } from '@/stores/wishlist-store'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -15,42 +17,13 @@ import { mockProducts, type MockProduct } from '@/lib/products-mock'
 import { getMockProducts } from '@/lib/products-store'
 
 const navigation = [
-  { name: 'Home', href: '/' },
-  { name: 'Shop', href: '/products' },
-  { name: 'Brands', href: '/brands' },
-  { name: 'Skin Concerns', href: '/concerns' },
-  { name: 'Blog', href: '/blog' },
-  { name: 'About Us', href: '/about' },
+  { name: 'Home', icon: House, href: '/' },
+  { name: 'Shop', icon: Store, href: '/products' },
+  { name: 'Brands', icon: Tags, href: '/brands' },
+  { name: 'Skin Concerns', icon: Droplets, href: '/concerns' },
+  { name: 'Blog', icon: BookOpen, href: '/blog' },
+  { name: 'About Us', icon: Info, href: '/about' },
 ]
-
-function NavigationLight() {
-  const canvas = useRef<HTMLCanvasElement>(null)
-
-  useEffect(() => {
-    if (!canvas.current) return
-    const element = canvas.current
-    const media = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)')
-    let dispose: (() => void) | undefined
-    let cancelled = false
-    function update() {
-      dispose?.()
-      dispose = undefined
-      if (!media.matches) return
-      import('./navigation-glow').then(({ attachGlow }) => {
-        if (!cancelled && media.matches && !dispose) dispose = attachGlow(element)
-      }).catch(() => { /* The static highlight remains available. */ })
-    }
-    update()
-    media.addEventListener('change', update)
-    return () => {
-      cancelled = true
-      media.removeEventListener('change', update)
-      dispose?.()
-    }
-  }, [])
-
-  return <canvas ref={canvas} aria-hidden="true" />
-}
 
 export default function Header() {
   const pathname = usePathname()
@@ -59,6 +32,8 @@ export default function Header() {
   const { getTotalItems, openCart } = useCartStore()
   const { getTotalItems: getWishlistTotalItems } = useWishlistStore()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const menuToggle = useRef<HTMLButtonElement>(null)
+  const { canvas } = useNavigationGlow(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const searchToggle = useRef<HTMLButtonElement>(null)
   const [showSuggestions, setShowSuggestions] = useState(false)
@@ -89,7 +64,7 @@ export default function Header() {
   const navItems = useMemo(() => {
     const items = [...navigation]
     if (status === 'authenticated' && role === 'admin') {
-      items.push({ name: 'Dashboard', href: '/admin' })
+      items.push({ name: 'Dashboard', icon: LayoutDashboard, href: '/admin' })
     }
     return items
   }, [status, role])
@@ -168,7 +143,7 @@ export default function Header() {
       <header className="shop-header relative lg:sticky lg:top-0 z-50">
         <nav className="shop-width" aria-label="Main navigation">
           <div className="shop-nav">
-            <Link href="/" className="shop-wordmark">
+            <Link href="/" className="shop-wordmark" onClick={() => setMobileMenuOpen(false)}>
               <svg viewBox="0 0 48 44" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" aria-hidden="true">
                 <path d="M8 33 3 12l12 13L24 5l9 20 12-13-5 21Q24 29 8 33ZM9 37Q24 33 39 37M12 41Q24 38 36 41" />
                 <path d="m8 32 3-17 9 15M40 32l-3-17-9 15M24 16l-3 7 3 5 3-5Z" />
@@ -179,7 +154,7 @@ export default function Header() {
               {storeSettings.storeName}
             </Link>
             <div className="hidden lg:flex shop-links">
-              <NavigationLight />
+              <canvas ref={canvas} aria-hidden="true" />
               {navItems.map((item) => (
                 <Link key={item.href} href={item.href}
                   aria-current={pathname === item.href || pathname.startsWith(item.href + '/') ? 'page' : undefined}>
@@ -195,18 +170,21 @@ export default function Header() {
               <Link href={user ? '/account' : '/auth/login?callbackUrl=/account'} className="hidden lg:grid" aria-label={user ? 'My account' : 'Log in'}>
                 <User />
               </Link>
-              <Link href="/wishlist" aria-label={'Wishlist, ' + safeWishlistTotalItems + ' items'} className="hidden sm:grid">
+              <Link href="/wishlist" onClick={() => setMobileMenuOpen(false)} aria-label={'Wishlist, ' + safeWishlistTotalItems + ' items'} className="hidden sm:grid">
                 <Heart />
                 {safeWishlistTotalItems > 0 && <span>{safeWishlistTotalItems}</span>}
               </Link>
-              <button type="button" onClick={openCart} aria-label={'Shopping cart, ' + safeTotalItems + ' items'}>
+              <button type="button" onClick={() => { setMobileMenuOpen(false); openCart() }} aria-label={'Shopping cart, ' + safeTotalItems + ' items'}>
                 <ShoppingBag />
                 <span>{safeTotalItems}</span>
               </button>
-              <button className="lg:hidden" type="button" aria-expanded={mobileMenuOpen}
+              <button className="menu-toggle lg:hidden" type="button" ref={menuToggle}
+                aria-controls="mobile-menu" aria-expanded={mobileMenuOpen}
                 onClick={() => { setMobileMenuOpen(!mobileMenuOpen); setSearchOpen(false) }}
                 aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}>
-                {mobileMenuOpen ? <X /> : <Menu />}
+                <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeLinecap="round" aria-hidden="true">
+                  <path d="M3 6h18" /><path d="M3 12h18" /><path d="M3 18h18" />
+                </svg>
               </button>
             </div>
           </div>
@@ -308,86 +286,10 @@ export default function Header() {
               )}
             </div>
           )}
+          <MobileMenu items={navItems} pathname={pathname} signedIn={status === 'authenticated'}
+            wishlistCount={safeWishlistTotalItems} open={mobileMenuOpen} setOpen={setMobileMenuOpen}
+            toggle={menuToggle} />
         </nav>
-
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:hidden overflow-hidden glass-dark border-t border-gold/15"
-            >
-              <div className="px-4 py-4 space-y-1.5">
-                {navItems.map((item, idx) => {
-                  const isActive =
-                    item.href === '/'
-                      ? pathname === '/'
-                      : pathname === item.href || pathname.startsWith(`${item.href}/`)
-                  return (
-                    <motion.div
-                      key={item.name}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.24, delay: idx * 0.035 }}
-                    >
-                      <Link
-                        href={item.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`flex items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium transition-all ${
-                          isActive
-                            ? 'border border-gold/30 bg-gold/[0.12] text-gold-light shadow-[inset_0_1px_0_rgba(246,228,160,0.2)]'
-                            : 'text-pearl/80 hover:bg-white/[0.05] hover:text-gold-light'
-                        }`}
-                      >
-                        <span>{item.name}</span>
-                        {isActive && (
-                          <span className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_8px_rgba(212,175,55,0.9)]" />
-                        )}
-                      </Link>
-                    </motion.div>
-                  )
-                })}
-                <div className="pt-3 mt-2 border-t border-white/10 flex flex-col gap-2 text-sm">
-                  {status === 'authenticated' ? (
-                    <Link
-                      href="/account"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="px-3.5 py-1.5 text-gray-300 hover:text-gold"
-                    >
-                      My Account
-                    </Link>
-                  ) : (
-                    <Link
-                      href="/auth/login?callbackUrl=/account"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="px-3.5 py-1.5 text-gray-300 hover:text-gold"
-                    >
-                      My Account
-                    </Link>
-                  )}
-                  <Link
-                    href="/wishlist"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="px-3.5 py-1.5 text-gray-300 hover:text-gold"
-                  >
-                    Wishlist
-                  </Link>
-                  {status !== 'authenticated' && (
-                    <Link href="/auth/login" onClick={() => setMobileMenuOpen(false)}>
-                      <Button variant="gold" size="default" className="w-full mt-1">
-                        Login
-                      </Button>
-                    </Link>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
       </header>
     </>
   )
