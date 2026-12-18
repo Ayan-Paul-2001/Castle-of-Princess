@@ -48,7 +48,7 @@ export async function GET() {
 
   // Serve our local multi-resolution ICO binary directly
   try {
-    const icoPath = path.join(process.cwd(), 'public', 'favicon.ico')
+    const icoPath = path.join(process.cwd(), 'public', 'default-favicon.ico')
     const icoBuffer = fs.readFileSync(icoPath)
     return new NextResponse(icoBuffer, {
       headers: {

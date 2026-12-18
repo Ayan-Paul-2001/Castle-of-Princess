@@ -17,7 +17,7 @@ export async function GET() {
   }
 
   const BlogPost = await getBlogModel()
-  const filter = { status: 'published' }
+  const filter = { status: 'published' } as const
   
   const posts = await BlogPost.find(filter)
     .sort({ publishedAt: -1, updatedAt: -1 })

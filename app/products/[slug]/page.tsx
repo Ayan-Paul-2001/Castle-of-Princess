@@ -13,7 +13,7 @@ import { formatPrice } from '@/lib/utils/cn'
 import { Button } from '@/components/ui/button'
 import toast from 'react-hot-toast'
 import { mockProducts, type MockProduct } from '@/lib/products-mock'
-import { getMockProducts, getAdminReviews, saveAdminReview, type AdminReview } from '@/lib/products-store'
+import { getMockProducts, getAdminReviews, isDemoReview, saveAdminReview, type AdminReview } from '@/lib/products-store'
 import { getOptimizedImageUrl } from '@/lib/utils/cloudinary-url'
 
 export default function ProductDetailsPage({
@@ -265,9 +265,11 @@ export default function ProductDetailsPage({
 
               {/* Wishlist Button */}
               <button
+                aria-label={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
+                aria-pressed={inWishlist}
                 onClick={handleToggleWishlist}
                 className={`absolute top-3 right-3 sm:top-4 sm:right-4 p-2 sm:p-3 rounded-full backdrop-blur-xl transition-all hover:scale-110 ${
-                  inWishlist ? 'bg-red-500 text-white' : 'bg-white/10 text-white hover:bg-white/20'
+                  inWishlist ? 'bg-red-500 text-white' : 'bg-white/90 text-stone-900 hover:bg-white'
                 }`}
               >
                 <Heart className={`w-4 h-4 sm:w-5 sm:h-5 ${inWishlist ? 'fill-current' : ''}`} />
@@ -275,7 +277,7 @@ export default function ProductDetailsPage({
             </div>
 
             {/* Thumbnails */}
-            <div className="grid grid-cols-4 sm:grid-cols-3 gap-2.5 sm:gap-4">
+            {mockProduct.images.length > 1 && <div className="grid grid-cols-4 sm:grid-cols-3 gap-2.5 sm:gap-4">
               {(mockProduct.images || []).map((image, index) => (
                 <button
                   key={index}
@@ -302,7 +304,7 @@ export default function ProductDetailsPage({
                   />
                 </button>
               ))}
-            </div>
+            </div>}
           </motion.div>
 
           {/* Product Info */}
@@ -312,13 +314,13 @@ export default function ProductDetailsPage({
             className="space-y-4 sm:space-y-6"
           >
             <div>
-              <p className="text-gold text-xs sm:text-sm uppercase tracking-[0.2em] font-medium mb-1.5">{mockProduct.brand}</p>
-              <h1 className="font-playfair text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-2.5 sm:mb-4">
+              <p className="text-gold text-xs sm:text-sm uppercase tracking-[0.2em] font-medium mb-1.5">{mockProduct.brand}{mockProduct.size && <> · {mockProduct.size}</>}</p>
+              <h1 className="font-cormorant text-3xl sm:text-4xl md:text-5xl font-semibold text-[var(--cream)] mb-2.5 sm:mb-4">
                 {mockProduct.name}
               </h1>
 
               {/* Rating */}
-              <div className="flex items-center gap-2.5 sm:gap-4">
+              {totalReviews > 0 && <div className="flex items-center gap-2.5 sm:gap-4">
                 <div className="flex items-center">
                   {[...Array(5)].map((_, i) => (
                     <Star
@@ -332,14 +334,14 @@ export default function ProductDetailsPage({
                   ))}
                 </div>
                 <span className="text-xs sm:text-sm text-gray-400">
-                  {averageRating} ({totalReviews} reviews)
+                  {averageRating} ({totalReviews} review{totalReviews === 1 ? '' : 's'})
                 </span>
-              </div>
+              </div>}
             </div>
 
             {/* Price */}
             <div className="flex items-baseline gap-3 sm:gap-4">
-              <span className="text-2xl sm:text-4xl font-bold text-gold">
+              <span className="text-2xl sm:text-3xl font-semibold text-[var(--champagne)]">
                 {formatPrice(mockProduct.salePrice || mockProduct.price)}
               </span>
               {mockProduct.salePrice && (
@@ -376,15 +378,19 @@ export default function ProductDetailsPage({
               <span className="text-xs sm:text-sm text-gray-400">Quantity:</span>
               <div className="flex items-center gap-2.5 sm:gap-4">
                 <button
+                  aria-label="Decrease quantity"
+                  disabled={quantity <= 1}
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="p-1.5 sm:p-2 glass rounded-full hover:bg-white/10 transition-colors"
+                  className="grid place-items-center h-11 w-11 glass rounded-full hover:bg-white/10 transition-colors disabled:opacity-50"
                 >
                   <Minus className="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
                 <span className="w-8 sm:w-10 text-center text-sm sm:text-lg font-medium">{quantity}</span>
                 <button
+                  aria-label="Increase quantity"
+                  disabled={quantity >= mockProduct.stock}
                   onClick={() => setQuantity(Math.min(mockProduct.stock, quantity + 1))}
-                  className="p-1.5 sm:p-2 glass rounded-full hover:bg-white/10 transition-colors"
+                  className="grid place-items-center h-11 w-11 glass rounded-full hover:bg-white/10 transition-colors disabled:opacity-50"
                 >
                   <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
@@ -430,7 +436,7 @@ export default function ProductDetailsPage({
 
             {/* Accordions */}
             <div className="space-y-4 pt-6">
-              <Accordion
+              {mockProduct.description !== mockProduct.shortDescription && <Accordion
                 title="Description"
                 expanded={expanded === 'description'}
                 onToggle={() => setExpanded(expanded === 'description' ? null : 'description')}
@@ -442,7 +448,7 @@ export default function ProductDetailsPage({
                     </p>
                   ))}
                 </div>
-              </Accordion>
+              </Accordion>}
 
               <Accordion
                 title="Ingredients"
@@ -452,13 +458,13 @@ export default function ProductDetailsPage({
                 <p className="text-gray-300">{mockProduct.ingredients}</p>
               </Accordion>
 
-              <Accordion
+              {mockProduct.howToUse && <Accordion
                 title="How to Use"
                 expanded={expanded === 'howToUse'}
                 onToggle={() => setExpanded(expanded === 'howToUse' ? null : 'howToUse')}
               >
                 <p className="text-gray-300">{mockProduct.howToUse}</p>
-              </Accordion>
+              </Accordion>}
 
               <Accordion
                 title="Shipping & Returns"
@@ -627,8 +633,10 @@ export default function ProductDetailsPage({
                         ))}
                       </div>
                     </div>
-                    <p className="text-xs text-gray-500">
-                      By <span className="text-white font-medium">{review.customer}</span>
+                    {review.title && <h3 className="font-semibold text-pearl">{review.title}</h3>}
+                    <p className="text-xs text-gray-300">
+                      By <span className="text-white font-medium">{review.customer}</span>{' '}
+                      {isDemoReview(review) && <span className="ml-2 text-[var(--champagne)]">Demo review</span>}
                     </p>
                   </div>
                 </div>

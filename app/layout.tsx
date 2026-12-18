@@ -9,6 +9,7 @@ import {
   Plus_Jakarta_Sans,
 } from 'next/font/google'
 import './globals.css'
+import './storefront.css'
 import { Toaster } from 'react-hot-toast'
 import Providers from '@/components/layout/providers'
 
@@ -158,11 +159,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${playfair.variable} ${jakarta.variable} ${inter.variable} ${cormorant.variable} ${cinzel.variable} ${bodoni.variable} ${lora.variable}`}
       suppressHydrationWarning
     >
       <head>
-        <link rel="preload" as="image" href="/hero-1.webp" type="image/webp" fetchPriority="high" />
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />

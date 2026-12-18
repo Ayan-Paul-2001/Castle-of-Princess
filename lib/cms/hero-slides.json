@@ -1,0 +1,32 @@
+[
+  {
+    "eyebrow": "Authentic Korean Skincare",
+    "title": "The Art of<br><em>Glass Skin</em>",
+    "description": "Discover handpicked K-beauty essentials for a luminous, healthy glow. Delivered across Bangladesh.",
+    "image": "/joseon.webp",
+    "primaryHref": "/products",
+    "primaryLabel": "Shop Collection",
+    "secondaryHref": "/brands",
+    "secondaryLabel": "Explore Brands"
+  },
+  {
+    "eyebrow": "Serums & Essences",
+    "title": "Layers of<br><em>Hydration</em>",
+    "description": "Find a lightweight serum or a silky essence to layer between your toner and moisturiser.",
+    "image": "/serums.webp",
+    "primaryHref": "/products?category=serum-essence",
+    "primaryLabel": "Shop Serums",
+    "secondaryHref": "/products?category=toner-mist",
+    "secondaryLabel": "Explore Toners"
+  },
+  {
+    "eyebrow": "Skin Care Sets",
+    "title": "Your Daily<br><em>Ritual</em>",
+    "description": "Try a new routine with travel-sized favourites and sets from our Korean skincare collection.",
+    "image": "/travel-kit.webp",
+    "primaryHref": "/products?category=skin-care-set-kits",
+    "primaryLabel": "Shop Sets",
+    "secondaryHref": "/products?onSale=true",
+    "secondaryLabel": "View Offers"
+  }
+]

@@ -27,7 +27,7 @@ async function getDbPost(slug: string) {
       import('@/lib/db/models/blog-post'),
     ])
     await connectDB()
-    const filter = { slug, status: 'published' }
+    const filter = { slug, status: 'published' } as const
     return await BlogPost.findOne(filter).lean()
   } catch (error) {
     return null

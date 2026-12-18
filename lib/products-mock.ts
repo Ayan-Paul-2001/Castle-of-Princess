@@ -7,6 +7,7 @@ export interface MockProduct {
   name: string
   slug: string
   image: string
+  size?: string
   images: string[]
   price: number
   salePrice?: number
@@ -70,10 +71,11 @@ function adminProductToMock(prod: AdminProduct): MockProduct {
     name: prod.name,
     slug: prod.slug,
     image: primary,
+    size: prod.variants?.length === 1 && prod.variants[0].name === 'Size' ? prod.variants[0].value : undefined,
     images: urls.length > 0 ? urls : [primary],
     price: prod.price,
     salePrice: prod.salePrice || undefined,
-    rating: prod.rating || 4.8,
+    rating: prod.rating ?? 0,
     reviewCount: prod.reviewCount || 0,
     featured: prod.featured,
     trending: prod.trending,

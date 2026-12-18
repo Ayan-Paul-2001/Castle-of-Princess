@@ -135,9 +135,9 @@ async function generate() {
     { size: 32, buffer: png32 },
     { size: 48, buffer: png48 },
   ])
-  fs.writeFileSync(path.join(publicDir, 'favicon.ico'), icoBuffer)
+  fs.writeFileSync(path.join(publicDir, 'default-favicon.ico'), icoBuffer)
 
-  console.log('Successfully built unique Castle of Princess PNG icons & multi-resolution favicon.ico!')
+  console.log('Successfully built Castle of Princess PNG icons & multi-resolution default-favicon.ico!')
 }
 
 generate().catch((err) => {

@@ -21,7 +21,7 @@ export async function GET(
 
   const BlogPost = await getBlogModel()
   const { slug } = await context.params
-  const filter = { slug, status: 'published' }
+  const filter = { slug, status: 'published' } as const
   const post = await BlogPost.findOne(filter).lean()
   if (!post) {
     return NextResponse.json({ error: 'Not found' }, { status: 404 })

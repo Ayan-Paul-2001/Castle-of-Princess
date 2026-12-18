@@ -104,64 +104,8 @@ function buildCmsPages() {
           type: 'home.hero',
           enabled: true,
           data: {
-            autoSlideMs: 5000,
-            particles: [
-              { left: '8%', top: '18%', delay: '0.2s' },
-              { left: '15%', top: '70%', delay: '1.1s' },
-              { left: '22%', top: '38%', delay: '0.7s' },
-              { left: '30%', top: '82%', delay: '1.8s' },
-              { left: '37%', top: '16%', delay: '0.4s' },
-              { left: '43%', top: '58%', delay: '1.4s' },
-              { left: '51%', top: '26%', delay: '0.9s' },
-              { left: '59%', top: '76%', delay: '1.6s' },
-              { left: '66%', top: '35%', delay: '0.6s' },
-              { left: '74%', top: '63%', delay: '1.3s' },
-              { left: '82%', top: '22%', delay: '0.5s' },
-              { left: '89%', top: '48%', delay: '1.9s' },
-            ],
-            slides: [
-              {
-                eyebrow: 'Luxury K-Beauty',
-                title: 'Glossy Rituals For Radiant Skin',
-                description:
-                  'Discover authentic Korean skincare and cosmetics curated for modern beauty lovers in Bangladesh.',
-                accent:
-                  'Exclusive Seoul bestsellers, barrier icons, and silky formulas in one luxury destination.',
-                image:
-                  'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1600&q=80',
-                primaryHref: '/products',
-                primaryLabel: 'Shop The Collection',
-                secondaryHref: '/products?featured=true',
-                secondaryLabel: 'View Featured',
-              },
-              {
-                eyebrow: 'Glass Skin Edit',
-                title: 'Hydration That Looks Like Light',
-                description:
-                  'Build a glow-first routine with Snail Mucin, 5D Hyaluronic Acid, and Hanbang essences from iconic Korean brands.',
-                accent: 'Shop glossy textures and barrier-loving formulas for luminous skin.',
-                image:
-                  'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1600&q=80',
-                primaryHref: '/products?concern=glass-skin',
-                primaryLabel: 'Shop Glass Skin',
-                secondaryHref: '/products?category=serum-essence',
-                secondaryLabel: 'Explore Serums',
-              },
-              {
-                eyebrow: 'Flash Beauty Drop',
-                title: 'New Season. New Princess Energy.',
-                description:
-                  'Elevate your beauty shelf with trending Korean skincare, viral sunscreens, and limited-time luxury offers.',
-                accent:
-                  'Use code GLOW10 for 10% off orders over ৳2,000 + free nationwide delivery.',
-                image:
-                  'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1600&q=80',
-                primaryHref: '/products?onSale=true',
-                primaryLabel: 'Shop Offers',
-                secondaryHref: '/about',
-                secondaryLabel: 'Our Story',
-              },
-            ],
+            autoSlideMs: 0,
+            slides: require('../lib/cms/hero-slides.json'),
           },
         },
         {

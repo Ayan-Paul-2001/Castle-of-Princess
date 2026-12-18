@@ -9,6 +9,7 @@ import AdminPanel from '@/components/admin/admin-panel'
 import { Button } from '@/components/ui/button'
 import {
   getAdminReviews,
+  isDemoReview,
   saveAdminReview,
   deleteAdminReview,
   getAdminProducts,
@@ -153,6 +154,7 @@ export default function AdminReviewsPage() {
                 <div className="flex-1 space-y-2">
                   <div className="flex flex-wrap items-center gap-3">
                     <p className="font-semibold text-white text-lg">{review.title || 'Product Review'}</p>
+                    {isDemoReview(review) && <span className="text-xs text-gold-light">Demo review</span>}
                     <div className="flex items-center">
                       {[...Array(5)].map((_, i) => (
                         <Star

@@ -8,14 +8,17 @@
     "SKIN1004",
     "Laneige",
     "Innisfree",
-    "Torriden"
+    "Torriden",
+    "medicube",
+    "mixsoon",
+    "Haruharu Wonder"
   ],
   "categories": [
     {
       "id": "cat_1",
       "name": "Cleanser",
       "slug": "cleanser",
-      "productCount": 2,
+      "productCount": 6,
       "featured": true,
       "image": "/categories/Cleanser.jpg"
     },
@@ -23,7 +26,7 @@
       "id": "cat_2",
       "name": "Toner & Mist",
       "slug": "toner-mist",
-      "productCount": 3,
+      "productCount": 9,
       "featured": true,
       "image": "/categories/toner-mist.jpg"
     },
@@ -31,7 +34,7 @@
       "id": "cat_3",
       "name": "Serum & Essence",
       "slug": "serum-essence",
-      "productCount": 5,
+      "productCount": 9,
       "featured": true,
       "image": "/categories/serum-essence.jpg"
     },
@@ -39,7 +42,7 @@
       "id": "cat_4",
       "name": "Moisturiser",
       "slug": "moisturiser",
-      "productCount": 2,
+      "productCount": 7,
       "featured": true,
       "image": "/categories/Moisturiser.jpg"
     },
@@ -47,7 +50,7 @@
       "id": "cat_5",
       "name": "Sun Protection",
       "slug": "sun-protection",
-      "productCount": 2,
+      "productCount": 4,
       "featured": true,
       "image": "/categories/sun-protection.jpg"
     },
@@ -55,7 +58,7 @@
       "id": "cat_6",
       "name": "Face Mask",
       "slug": "face-mask",
-      "productCount": 2,
+      "productCount": 6,
       "featured": true,
       "image": "/categories/face-mask.jpg"
     },
@@ -63,7 +66,7 @@
       "id": "cat_7",
       "name": "Exfoliator",
       "slug": "exfoliator",
-      "productCount": 1,
+      "productCount": 5,
       "featured": false,
       "image": "/categories/Exfoliator.jpg"
     },
@@ -71,7 +74,7 @@
       "id": "cat_8",
       "name": "Eye Care",
       "slug": "eye-care",
-      "productCount": 1,
+      "productCount": 4,
       "featured": false,
       "image": "/categories/eye-care.jpg"
     },
@@ -79,7 +82,7 @@
       "id": "cat_9",
       "name": "Lip Care",
       "slug": "lip-care",
-      "productCount": 1,
+      "productCount": 4,
       "featured": false,
       "image": "/categories/lip-care.jpg"
     },
@@ -87,7 +90,7 @@
       "id": "cat_10",
       "name": "Makeup Remover",
       "slug": "makeup-remover",
-      "productCount": 1,
+      "productCount": 6,
       "featured": false,
       "image": "/categories/makeup-remover.jpg"
     },
@@ -95,7 +98,7 @@
       "id": "cat_11",
       "name": "Skin Care Sets & Kits",
       "slug": "skin-care-set-kits",
-      "productCount": 1,
+      "productCount": 4,
       "featured": false,
       "image": "/categories/skin-care-set-kits.jpg"
     }
@@ -1095,6 +1098,2682 @@
         "keywords": ["korean skincare kit bd", "glass skin gift set", "k-beauty bundle bangladesh"]
       },
       "sku": "COP-KIT-020"
+    },
+    {
+      "id": "prod_21",
+      "name": "Beauty of Joseon Dynasty Cream",
+      "slug": "beauty-of-joseon-dynasty-cream",
+      "description": "A rich moisturiser with rice bran water, ginseng and squalane for a soft, dewy finish.",
+      "shortDescription": "A rich moisturiser with rice bran water, ginseng and squalane for a soft, dewy finish.",
+      "brand": "Beauty of Joseon",
+      "category": "Moisturiser",
+      "price": 2650,
+      "stock": 10,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_21_img_1",
+          "url": "/products/beauty-of-joseon-dynasty-cream.webp",
+          "alt": "Beauty of Joseon Dynasty Cream — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "hydration",
+        "Beauty of Joseon"
+      ],
+      "ingredients": "Highlights: rice bran water, ginseng, squalane. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_21_var_1",
+          "name": "Size",
+          "value": "50 ml",
+          "stock": 10,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": true,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Beauty of Joseon Dynasty Cream",
+        "description": "A rich moisturiser with rice bran water, ginseng and squalane for a soft, dewy finish.",
+        "keywords": [
+          "Beauty of Joseon",
+          "Dynasty Cream",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-21",
+      "sourceUrl": "https://beautyofjoseon.com/products/dynasty-cream"
+    },
+    {
+      "id": "prod_22",
+      "name": "medicube Zero Pore Pad 2.0",
+      "slug": "medicube-zero-pore-pad-2-0",
+      "description": "Dual-sided toner pads pair a textured surface with a smooth side for a quick exfoliating step.",
+      "shortDescription": "Dual-sided toner pads pair a textured surface with a smooth side for a quick exfoliating step.",
+      "brand": "medicube",
+      "category": "Exfoliator",
+      "price": 2850,
+      "stock": 11,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_22_img_1",
+          "url": "/products/medicube-zero-pore-pad-2-0.webp",
+          "alt": "medicube Zero Pore Pad 2.0 — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "combination"
+      ],
+      "skinConcerns": [
+        "pores"
+      ],
+      "tags": [
+        "pores",
+        "medicube"
+      ],
+      "ingredients": "Highlights: AHA, BHA. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_22_var_1",
+          "name": "Size",
+          "value": "70 pads",
+          "stock": 11,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": true,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "medicube Zero Pore Pad 2.0",
+        "description": "Dual-sided toner pads pair a textured surface with a smooth side for a quick exfoliating step.",
+        "keywords": [
+          "medicube",
+          "Zero Pore Pad 2.0",
+          "pores"
+        ]
+      },
+      "sku": "COP-DEMO-22",
+      "sourceUrl": "https://medicube.us/products/zero-pore-pad-1"
+    },
+    {
+      "id": "prod_23",
+      "name": "medicube Collagen Night Wrapping Mask",
+      "slug": "medicube-collagen-night-wrapping-mask",
+      "description": "A peel-off overnight mask that forms a thin, flexible layer as it dries.",
+      "shortDescription": "A peel-off overnight mask that forms a thin, flexible layer as it dries.",
+      "brand": "medicube",
+      "category": "Face Mask",
+      "price": 2450,
+      "stock": 12,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_23_img_1",
+          "url": "/products/medicube-collagen-night-wrapping-mask.webp",
+          "alt": "medicube Collagen Night Wrapping Mask — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "hydration",
+        "medicube"
+      ],
+      "ingredients": "Highlights: collagen, niacinamide. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_23_var_1",
+          "name": "Size",
+          "value": "75 ml",
+          "stock": 12,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "medicube Collagen Night Wrapping Mask",
+        "description": "A peel-off overnight mask that forms a thin, flexible layer as it dries.",
+        "keywords": [
+          "medicube",
+          "Collagen Night Wrapping Mask",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-23",
+      "sourceUrl": "https://medicube.us/products/collagen-night-wrapping-mask"
+    },
+    {
+      "id": "prod_24",
+      "name": "mixsoon Bean Essence",
+      "slug": "mixsoon-bean-essence",
+      "description": "A silky, slightly stretchy essence made with fermented soybean and fruit extracts.",
+      "shortDescription": "A silky, slightly stretchy essence made with fermented soybean and fruit extracts.",
+      "brand": "mixsoon",
+      "category": "Serum & Essence",
+      "price": 2950,
+      "stock": 13,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_24_img_1",
+          "url": "/products/mixsoon-bean-essence.webp",
+          "alt": "mixsoon Bean Essence — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "hydration",
+        "mixsoon"
+      ],
+      "ingredients": "Highlights: fermented soybean, pomegranate. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_24_var_1",
+          "name": "Size",
+          "value": "50 ml",
+          "stock": 13,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": true,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "mixsoon Bean Essence",
+        "description": "A silky, slightly stretchy essence made with fermented soybean and fruit extracts.",
+        "keywords": [
+          "mixsoon",
+          "Bean Essence",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-24",
+      "sourceUrl": "https://mixsoon.us/products/mixsoon-bean-essence-50ml"
+    },
+    {
+      "id": "prod_25",
+      "name": "mixsoon Bean Cleansing Oil",
+      "slug": "mixsoon-bean-cleansing-oil",
+      "description": "A lightweight first cleanse to lift makeup and sunscreen before your water-based cleanser.",
+      "shortDescription": "A lightweight first cleanse to lift makeup and sunscreen before your water-based cleanser.",
+      "brand": "mixsoon",
+      "category": "Makeup Remover",
+      "price": 2200,
+      "stock": 14,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_25_img_1",
+          "url": "/products/mixsoon-bean-cleansing-oil.webp",
+          "alt": "mixsoon Bean Cleansing Oil — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "combination"
+      ],
+      "skinConcerns": [
+        "cleansing"
+      ],
+      "tags": [
+        "cleansing",
+        "mixsoon"
+      ],
+      "ingredients": "Highlights: soybean oil, jojoba seed oil. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_25_var_1",
+          "name": "Size",
+          "value": "195 ml",
+          "stock": 14,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "mixsoon Bean Cleansing Oil",
+        "description": "A lightweight first cleanse to lift makeup and sunscreen before your water-based cleanser.",
+        "keywords": [
+          "mixsoon",
+          "Bean Cleansing Oil",
+          "cleansing"
+        ]
+      },
+      "sku": "COP-DEMO-25",
+      "sourceUrl": "https://mixsoon.us/products/mixsoon-bean-cleansing-oil-195ml"
+    },
+    {
+      "id": "prod_26",
+      "name": "Haruharu Wonder Black Rice Hyaluronic Toner — Unscented",
+      "slug": "haruharu-wonder-black-rice-hyaluronic-toner-unscented",
+      "description": "A fragrance-free watery toner with fermented black rice and hyaluronic acid.",
+      "shortDescription": "A fragrance-free watery toner with fermented black rice and hyaluronic acid.",
+      "brand": "Haruharu Wonder",
+      "category": "Toner & Mist",
+      "price": 1950,
+      "stock": 15,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_26_img_1",
+          "url": "/products/haruharu-wonder-black-rice-hyaluronic-toner-unscented.webp",
+          "alt": "Haruharu Wonder Black Rice Hyaluronic Toner — Unscented — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "hydration",
+        "Haruharu Wonder"
+      ],
+      "ingredients": "Highlights: black rice, hyaluronic acid. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_26_var_1",
+          "name": "Size",
+          "value": "150 ml",
+          "stock": 15,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": true,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Haruharu Wonder Black Rice Hyaluronic Toner — Unscented",
+        "description": "A fragrance-free watery toner with fermented black rice and hyaluronic acid.",
+        "keywords": [
+          "Haruharu Wonder",
+          "Black Rice Hyaluronic Toner — Unscented",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-26",
+      "sourceUrl": "https://haruharuwonder.com/products/haruharuwonder-black-rice-hyaluronic-toner-for-sensitive-skin"
+    },
+    {
+      "id": "prod_27",
+      "name": "Haruharu Wonder Black Rice Bakuchiol Eye Cream",
+      "slug": "haruharu-wonder-black-rice-bakuchiol-eye-cream",
+      "description": "A light, unscented eye cream with bakuchiol and fermented black rice.",
+      "shortDescription": "A light, unscented eye cream with bakuchiol and fermented black rice.",
+      "brand": "Haruharu Wonder",
+      "category": "Eye Care",
+      "price": 1850,
+      "stock": 16,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_27_img_1",
+          "url": "/products/haruharu-wonder-black-rice-bakuchiol-eye-cream.webp",
+          "alt": "Haruharu Wonder Black Rice Bakuchiol Eye Cream — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "combination"
+      ],
+      "skinConcerns": [
+        "aging"
+      ],
+      "tags": [
+        "aging",
+        "Haruharu Wonder"
+      ],
+      "ingredients": "Highlights: bakuchiol, black rice. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_27_var_1",
+          "name": "Size",
+          "value": "20 ml",
+          "stock": 16,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Haruharu Wonder Black Rice Bakuchiol Eye Cream",
+        "description": "A light, unscented eye cream with bakuchiol and fermented black rice.",
+        "keywords": [
+          "Haruharu Wonder",
+          "Black Rice Bakuchiol Eye Cream",
+          "aging"
+        ]
+      },
+      "sku": "COP-DEMO-27",
+      "sourceUrl": "https://haruharuwonder.com/products/haruharuwonder-black-rice-bakuchiol-eye-cream-20ml"
+    },
+    {
+      "id": "prod_28",
+      "name": "Laneige Lip Glowy Balm — Berry",
+      "slug": "laneige-lip-glowy-balm-berry",
+      "description": "A pocket-sized berry balm that leaves a sheer pink tint and a glossy finish.",
+      "shortDescription": "A pocket-sized berry balm that leaves a sheer pink tint and a glossy finish.",
+      "brand": "Laneige",
+      "category": "Lip Care",
+      "price": 1650,
+      "stock": 17,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_28_img_1",
+          "url": "/products/laneige-lip-glowy-balm-berry.webp",
+          "alt": "Laneige Lip Glowy Balm — Berry — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "hydration",
+        "Laneige"
+      ],
+      "ingredients": "Highlights: shea butter, murumuru butter. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_28_var_1",
+          "name": "Size",
+          "value": "10 g",
+          "stock": 17,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Laneige Lip Glowy Balm — Berry",
+        "description": "A pocket-sized berry balm that leaves a sheer pink tint and a glossy finish.",
+        "keywords": [
+          "Laneige",
+          "Lip Glowy Balm — Berry",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-28",
+      "sourceUrl": "https://us.laneige.com/products/lip-glowy-balm"
+    },
+    {
+      "id": "prod_29",
+      "name": "Round Lab 1025 Dokdo Travel Kit",
+      "slug": "round-lab-1025-dokdo-travel-kit",
+      "description": "A compact introduction to the Dokdo range with travel sizes for your everyday routine.",
+      "shortDescription": "A compact introduction to the Dokdo range with travel sizes for your everyday routine.",
+      "brand": "Round Lab",
+      "category": "Skin Care Sets & Kits",
+      "price": 2100,
+      "stock": 18,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_29_img_1",
+          "url": "/products/round-lab-1025-dokdo-travel-kit.webp",
+          "alt": "Round Lab 1025 Dokdo Travel Kit — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "hydration",
+        "Round Lab"
+      ],
+      "ingredients": "Highlights: Dokdo deep sea water. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_29_var_1",
+          "name": "Size",
+          "value": "Travel set",
+          "stock": 18,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Round Lab 1025 Dokdo Travel Kit",
+        "description": "A compact introduction to the Dokdo range with travel sizes for your everyday routine.",
+        "keywords": [
+          "Round Lab",
+          "1025 Dokdo Travel Kit",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-29",
+      "sourceUrl": "https://roundlab.com/products/dokdo-travel-kit"
+    },
+    {
+      "id": "prod_30",
+      "name": "Beauty of Joseon Green Plum Refreshing Cleanser",
+      "slug": "beauty-of-joseon-green-plum-refreshing-cleanser",
+      "description": "A soft gel cleanser with plum water and mung bean extract that rinses away daily buildup.",
+      "shortDescription": "A soft gel cleanser with plum water and mung bean extract that rinses away daily buildup.",
+      "brand": "Beauty of Joseon",
+      "category": "Cleanser",
+      "price": 1550,
+      "stock": 19,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_30_img_1",
+          "url": "/products/beauty-of-joseon-green-plum-refreshing-cleanser.webp",
+          "alt": "Beauty of Joseon Green Plum Refreshing Cleanser — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "combination"
+      ],
+      "skinConcerns": [
+        "cleansing"
+      ],
+      "tags": [
+        "cleansing",
+        "Beauty of Joseon"
+      ],
+      "ingredients": "Highlights: plum water, mung bean extract. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_30_var_1",
+          "name": "Size",
+          "value": "100 ml",
+          "stock": 19,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Beauty of Joseon Green Plum Refreshing Cleanser",
+        "description": "A soft gel cleanser with plum water and mung bean extract that rinses away daily buildup.",
+        "keywords": [
+          "Beauty of Joseon",
+          "Green Plum Refreshing Cleanser",
+          "cleansing"
+        ]
+      },
+      "sku": "COP-DEMO-30",
+      "sourceUrl": "https://beautyofjoseon.com/products/green-plum-refreshing-cleanser"
+    },
+    {
+      "id": "prod_31",
+      "name": "Beauty of Joseon Matte Sun Stick: Mugwort + Camelia",
+      "slug": "beauty-of-joseon-matte-sun-stick-mugwort-camelia",
+      "description": "A portable sunscreen stick with a soft matte finish and a twist-up base.",
+      "shortDescription": "A portable sunscreen stick with a soft matte finish and a twist-up base.",
+      "brand": "Beauty of Joseon",
+      "category": "Sun Protection",
+      "price": 1990,
+      "stock": 20,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_31_img_1",
+          "url": "/products/beauty-of-joseon-matte-sun-stick-mugwort-camelia.webp",
+          "alt": "Beauty of Joseon Matte Sun Stick: Mugwort + Camelia — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "combination"
+      ],
+      "skinConcerns": [
+        "sun protection"
+      ],
+      "tags": [
+        "sun protection",
+        "Beauty of Joseon"
+      ],
+      "ingredients": "Highlights: mugwort, camellia. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_31_var_1",
+          "name": "Size",
+          "value": "18 g",
+          "stock": 20,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Beauty of Joseon Matte Sun Stick: Mugwort + Camelia",
+        "description": "A portable sunscreen stick with a soft matte finish and a twist-up base.",
+        "keywords": [
+          "Beauty of Joseon",
+          "Matte Sun Stick: Mugwort + Camelia",
+          "sun protection"
+        ]
+      },
+      "sku": "COP-DEMO-31",
+      "sourceUrl": "https://beautyofjoseon.com/products/matte-sun-stick-mugwort-camelia"
+    },
+    {
+      "id": "prod_32",
+      "name": "Beauty of Joseon Red Bean Refreshing Pore Mask",
+      "slug": "beauty-of-joseon-red-bean-refreshing-pore-mask",
+      "description": "A creamy rinse-off mask with kaolin clay and fine red bean particles.",
+      "shortDescription": "A creamy rinse-off mask with kaolin clay and fine red bean particles.",
+      "brand": "Beauty of Joseon",
+      "category": "Face Mask",
+      "price": 2090,
+      "stock": 21,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_32_img_1",
+          "url": "/products/beauty-of-joseon-red-bean-refreshing-pore-mask.webp",
+          "alt": "Beauty of Joseon Red Bean Refreshing Pore Mask — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "combination"
+      ],
+      "skinConcerns": [
+        "pores"
+      ],
+      "tags": [
+        "pores",
+        "Beauty of Joseon"
+      ],
+      "ingredients": "Highlights: kaolin, red bean. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_32_var_1",
+          "name": "Size",
+          "value": "140 ml",
+          "stock": 21,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Beauty of Joseon Red Bean Refreshing Pore Mask",
+        "description": "A creamy rinse-off mask with kaolin clay and fine red bean particles.",
+        "keywords": [
+          "Beauty of Joseon",
+          "Red Bean Refreshing Pore Mask",
+          "pores"
+        ]
+      },
+      "sku": "COP-DEMO-32",
+      "sourceUrl": "https://beautyofjoseon.com/products/red-bean-refreshing-pore-mask"
+    },
+    {
+      "id": "prod_33",
+      "name": "COSRX Advanced Snail 92 All In One Cream",
+      "slug": "cosrx-advanced-snail-92-all-in-one-cream",
+      "description": "A bouncy gel cream that spreads in a thin, silky layer and leaves a dewy finish.",
+      "shortDescription": "A bouncy gel cream that spreads in a thin, silky layer and leaves a dewy finish.",
+      "brand": "COSRX",
+      "category": "Moisturiser",
+      "price": 2490,
+      "stock": 8,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_33_img_1",
+          "url": "/products/cosrx-advanced-snail-92-all-in-one-cream.webp",
+          "alt": "COSRX Advanced Snail 92 All In One Cream — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "COSRX",
+        "hydration",
+        "snail secretion filtrate"
+      ],
+      "ingredients": "Highlights: snail secretion filtrate. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_33_var_1",
+          "name": "Size",
+          "value": "100 g",
+          "stock": 8,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": true,
+      "trending": true,
+      "onSale": false,
+      "seo": {
+        "title": "COSRX Advanced Snail 92 All In One Cream",
+        "description": "A bouncy gel cream that spreads in a thin, silky layer and leaves a dewy finish.",
+        "keywords": [
+          "COSRX",
+          "Advanced Snail 92 All In One Cream",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-33",
+      "sourceUrl": "https://www.cosrx.com/products/advanced-snail-92-all-in-one-cream"
+    },
+    {
+      "id": "prod_34",
+      "name": "COSRX Advanced Snail Peptide Eye Cream",
+      "slug": "cosrx-advanced-snail-peptide-eye-cream",
+      "description": "A pump-dispensed cream with a cushiony texture for the delicate eye area.",
+      "shortDescription": "A pump-dispensed cream with a cushiony texture for the delicate eye area.",
+      "brand": "COSRX",
+      "category": "Eye Care",
+      "price": 2790,
+      "stock": 15,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_34_img_1",
+          "url": "/products/cosrx-advanced-snail-peptide-eye-cream.webp",
+          "alt": "COSRX Advanced Snail Peptide Eye Cream — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "aging"
+      ],
+      "tags": [
+        "COSRX",
+        "aging",
+        "snail secretion filtrate",
+        "peptides"
+      ],
+      "ingredients": "Highlights: snail secretion filtrate, peptides. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_34_var_1",
+          "name": "Size",
+          "value": "25 ml",
+          "stock": 15,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "COSRX Advanced Snail Peptide Eye Cream",
+        "description": "A pump-dispensed cream with a cushiony texture for the delicate eye area.",
+        "keywords": [
+          "COSRX",
+          "Advanced Snail Peptide Eye Cream",
+          "aging"
+        ]
+      },
+      "sku": "COP-DEMO-34",
+      "sourceUrl": "https://www.cosrx.com/products/advanced-snail-peptide-eye-cream"
+    },
+    {
+      "id": "prod_35",
+      "name": "COSRX Advanced Snail Mucin Gel Cleanser",
+      "slug": "cosrx-advanced-snail-mucin-gel-cleanser",
+      "description": "A clear gel that works up into a fine lather for a quick daily cleanse.",
+      "shortDescription": "A clear gel that works up into a fine lather for a quick daily cleanse.",
+      "brand": "COSRX",
+      "category": "Cleanser",
+      "price": 1690,
+      "salePrice": 1490,
+      "stock": 22,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_35_img_1",
+          "url": "/products/cosrx-advanced-snail-mucin-gel-cleanser.webp",
+          "alt": "COSRX Advanced Snail Mucin Gel Cleanser — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "COSRX",
+        "hydration",
+        "snail secretion filtrate"
+      ],
+      "ingredients": "Highlights: snail secretion filtrate. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_35_var_1",
+          "name": "Size",
+          "value": "150 ml",
+          "stock": 22,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": true,
+      "seo": {
+        "title": "COSRX Advanced Snail Mucin Gel Cleanser",
+        "description": "A clear gel that works up into a fine lather for a quick daily cleanse.",
+        "keywords": [
+          "COSRX",
+          "Advanced Snail Mucin Gel Cleanser",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-35",
+      "sourceUrl": "https://www.cosrx.com/products/advanced-snail-mucin-gel-cleanser"
+    },
+    {
+      "id": "prod_36",
+      "name": "COSRX AHA 7 Whitehead Power Liquid",
+      "slug": "cosrx-aha-7-whitehead-power-liquid",
+      "description": "A liquid exfoliant with glycolic acid for uneven surface texture.",
+      "shortDescription": "A liquid exfoliant with glycolic acid for uneven surface texture.",
+      "brand": "COSRX",
+      "category": "Exfoliator",
+      "price": 2190,
+      "stock": 29,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_36_img_1",
+          "url": "/products/cosrx-aha-7-whitehead-power-liquid.webp",
+          "alt": "COSRX AHA 7 Whitehead Power Liquid — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "brightening"
+      ],
+      "tags": [
+        "COSRX",
+        "brightening",
+        "glycolic acid"
+      ],
+      "ingredients": "Highlights: glycolic acid. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_36_var_1",
+          "name": "Size",
+          "value": "100 ml",
+          "stock": 29,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "COSRX AHA 7 Whitehead Power Liquid",
+        "description": "A liquid exfoliant with glycolic acid for uneven surface texture.",
+        "keywords": [
+          "COSRX",
+          "AHA 7 Whitehead Power Liquid",
+          "brightening"
+        ]
+      },
+      "sku": "COP-DEMO-36",
+      "sourceUrl": "https://www.cosrx.com/products/aha-7-whitehead-power-liquid"
+    },
+    {
+      "id": "prod_37",
+      "name": "COSRX BHA Blackhead Power Liquid",
+      "slug": "cosrx-bha-blackhead-power-liquid",
+      "description": "A leave-on BHA exfoliant in a lightweight liquid format for a pore-focused routine.",
+      "shortDescription": "A leave-on BHA exfoliant in a lightweight liquid format for a pore-focused routine.",
+      "brand": "COSRX",
+      "category": "Exfoliator",
+      "price": 2350,
+      "stock": 36,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_37_img_1",
+          "url": "/products/cosrx-bha-blackhead-power-liquid.webp",
+          "alt": "COSRX BHA Blackhead Power Liquid — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "oily",
+        "combination"
+      ],
+      "skinConcerns": [
+        "pore"
+      ],
+      "tags": [
+        "COSRX",
+        "pore",
+        "betaine salicylate"
+      ],
+      "ingredients": "Highlights: betaine salicylate. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_37_var_1",
+          "name": "Size",
+          "value": "100 ml",
+          "stock": 36,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "COSRX BHA Blackhead Power Liquid",
+        "description": "A leave-on BHA exfoliant in a lightweight liquid format for a pore-focused routine.",
+        "keywords": [
+          "COSRX",
+          "BHA Blackhead Power Liquid",
+          "pore"
+        ]
+      },
+      "sku": "COP-DEMO-37",
+      "sourceUrl": "https://www.cosrx.com/products/bha-blackhead-power-liquid"
+    },
+    {
+      "id": "prod_38",
+      "name": "COSRX Full Fit Propolis Synergy Toner",
+      "slug": "cosrx-full-fit-propolis-synergy-toner",
+      "description": "A golden toner with a little more body than water and a softly glossy finish.",
+      "shortDescription": "A golden toner with a little more body than water and a softly glossy finish.",
+      "brand": "COSRX",
+      "category": "Toner & Mist",
+      "price": 1850,
+      "stock": 14,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_38_img_1",
+          "url": "/products/cosrx-full-fit-propolis-synergy-toner.webp",
+          "alt": "COSRX Full Fit Propolis Synergy Toner — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "COSRX",
+        "hydration",
+        "propolis",
+        "honey extract"
+      ],
+      "ingredients": "Highlights: propolis, honey extract. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_38_var_1",
+          "name": "Size",
+          "value": "150 ml",
+          "stock": 14,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "COSRX Full Fit Propolis Synergy Toner",
+        "description": "A golden toner with a little more body than water and a softly glossy finish.",
+        "keywords": [
+          "COSRX",
+          "Full Fit Propolis Synergy Toner",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-38",
+      "sourceUrl": "https://www.cosrx.com/products/full-fit-propolis-synergy-toner"
+    },
+    {
+      "id": "prod_39",
+      "name": "COSRX Ultimate Nourishing Rice Overnight Spa Mask",
+      "slug": "cosrx-ultimate-nourishing-rice-overnight-spa-mask",
+      "description": "A smooth, creamy sleeping mask in a squeeze tube for the final step of an evening routine.",
+      "shortDescription": "A smooth, creamy sleeping mask in a squeeze tube for the final step of an evening routine.",
+      "brand": "COSRX",
+      "category": "Face Mask",
+      "price": 1950,
+      "stock": 21,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_39_img_1",
+          "url": "/products/cosrx-ultimate-nourishing-rice-overnight-spa-mask.webp",
+          "alt": "COSRX Ultimate Nourishing Rice Overnight Spa Mask — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "brightening"
+      ],
+      "tags": [
+        "COSRX",
+        "brightening",
+        "rice extract",
+        "niacinamide"
+      ],
+      "ingredients": "Highlights: rice extract, niacinamide. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_39_var_1",
+          "name": "Size",
+          "value": "60 ml",
+          "stock": 21,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "COSRX Ultimate Nourishing Rice Overnight Spa Mask",
+        "description": "A smooth, creamy sleeping mask in a squeeze tube for the final step of an evening routine.",
+        "keywords": [
+          "COSRX",
+          "Ultimate Nourishing Rice Overnight Spa Mask",
+          "brightening"
+        ]
+      },
+      "sku": "COP-DEMO-39",
+      "sourceUrl": "https://www.cosrx.com/products/ultimate-nourishing-rice-overnight-spa-mask"
+    },
+    {
+      "id": "prod_40",
+      "name": "COSRX Salicylic Acid Daily Gentle Cleanser",
+      "slug": "cosrx-salicylic-acid-daily-gentle-cleanser",
+      "description": "A cream-to-foam face wash with salicylic acid for oilier skin.",
+      "shortDescription": "A cream-to-foam face wash with salicylic acid for oilier skin.",
+      "brand": "COSRX",
+      "category": "Cleanser",
+      "price": 1350,
+      "salePrice": 1150,
+      "stock": 28,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_40_img_1",
+          "url": "/products/cosrx-salicylic-acid-daily-gentle-cleanser.webp",
+          "alt": "COSRX Salicylic Acid Daily Gentle Cleanser — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "oily",
+        "combination"
+      ],
+      "skinConcerns": [
+        "acne"
+      ],
+      "tags": [
+        "COSRX",
+        "acne",
+        "salicylic acid"
+      ],
+      "ingredients": "Highlights: salicylic acid. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_40_var_1",
+          "name": "Size",
+          "value": "150 ml",
+          "stock": 28,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": true,
+      "seo": {
+        "title": "COSRX Salicylic Acid Daily Gentle Cleanser",
+        "description": "A cream-to-foam face wash with salicylic acid for oilier skin.",
+        "keywords": [
+          "COSRX",
+          "Salicylic Acid Daily Gentle Cleanser",
+          "acne"
+        ]
+      },
+      "sku": "COP-DEMO-40",
+      "sourceUrl": "https://www.cosrx.com/products/salicylic-acid-daily-gentle-cleanser"
+    },
+    {
+      "id": "prod_41",
+      "name": "COSRX Aloe Soothing Sun Cream",
+      "slug": "cosrx-aloe-soothing-sun-cream",
+      "description": "A creamy aloe sunscreen with a moisturiser-like texture in a portable tube.",
+      "shortDescription": "A creamy aloe sunscreen with a moisturiser-like texture in a portable tube.",
+      "brand": "COSRX",
+      "category": "Sun Protection",
+      "price": 1590,
+      "stock": 35,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_41_img_1",
+          "url": "/products/cosrx-aloe-soothing-sun-cream.webp",
+          "alt": "COSRX Aloe Soothing Sun Cream — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "COSRX",
+        "hydration",
+        "aloe leaf extract"
+      ],
+      "ingredients": "Highlights: aloe leaf extract. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_41_var_1",
+          "name": "Size",
+          "value": "50 ml",
+          "stock": 35,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "COSRX Aloe Soothing Sun Cream",
+        "description": "A creamy aloe sunscreen with a moisturiser-like texture in a portable tube.",
+        "keywords": [
+          "COSRX",
+          "Aloe Soothing Sun Cream",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-41",
+      "sourceUrl": "https://www.cosrx.com/products/aloe-soothing-sun-cream-spf50-pa"
+    },
+    {
+      "id": "prod_42",
+      "name": "COSRX All About Snail Kit",
+      "slug": "cosrx-all-about-snail-kit",
+      "description": "Four travel sizes from the Advanced Snail range, including cleanser, essence, eye cream and moisturiser.",
+      "shortDescription": "Four travel sizes from the Advanced Snail range, including cleanser, essence, eye cream and moisturiser.",
+      "brand": "COSRX",
+      "category": "Skin Care Sets & Kits",
+      "price": 2950,
+      "stock": 13,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_42_img_1",
+          "url": "/products/cosrx-all-about-snail-kit.webp",
+          "alt": "COSRX All About Snail Kit — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "COSRX",
+        "hydration",
+        "snail secretion filtrate"
+      ],
+      "ingredients": "Highlights: snail secretion filtrate. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_42_var_1",
+          "name": "Size",
+          "value": "4 minis",
+          "stock": 13,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "COSRX All About Snail Kit",
+        "description": "Four travel sizes from the Advanced Snail range, including cleanser, essence, eye cream and moisturiser.",
+        "keywords": [
+          "COSRX",
+          "All About Snail Kit",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-42",
+      "sourceUrl": "https://www.cosrx.com/products/all-about-snail-kit-4-step"
+    },
+    {
+      "id": "prod_43",
+      "name": "COSRX Balancium Ceramide Lip Butter Sleeping Mask",
+      "slug": "cosrx-balancium-ceramide-lip-butter-sleeping-mask",
+      "description": "A buttery lip mask in a small pot for an overnight layer of moisture.",
+      "shortDescription": "A buttery lip mask in a small pot for an overnight layer of moisture.",
+      "brand": "COSRX",
+      "category": "Lip Care",
+      "price": 1790,
+      "stock": 20,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_43_img_1",
+          "url": "/products/cosrx-balancium-ceramide-lip-butter-sleeping-mask.webp",
+          "alt": "COSRX Balancium Ceramide Lip Butter Sleeping Mask — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "COSRX",
+        "hydration",
+        "ceramide",
+        "shea butter"
+      ],
+      "ingredients": "Highlights: ceramide, shea butter. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_43_var_1",
+          "name": "Size",
+          "value": "20 g",
+          "stock": 20,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "COSRX Balancium Ceramide Lip Butter Sleeping Mask",
+        "description": "A buttery lip mask in a small pot for an overnight layer of moisture.",
+        "keywords": [
+          "COSRX",
+          "Balancium Ceramide Lip Butter Sleeping Mask",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-43",
+      "sourceUrl": "https://www.cosrx.com/products/lip-sleep-balancium-ceramide-lip-butter-sleeping-mask"
+    },
+    {
+      "id": "prod_44",
+      "name": "COSRX Full Fit Propolis Light Ampoule",
+      "slug": "cosrx-full-fit-propolis-light-ampoule",
+      "description": "A honey-coloured ampoule with a glossy finish and a dropper for precise dispensing.",
+      "shortDescription": "A honey-coloured ampoule with a glossy finish and a dropper for precise dispensing.",
+      "brand": "COSRX",
+      "category": "Serum & Essence",
+      "price": 2450,
+      "stock": 27,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_44_img_1",
+          "url": "/products/cosrx-full-fit-propolis-light-ampoule.webp",
+          "alt": "COSRX Full Fit Propolis Light Ampoule — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "COSRX",
+        "hydration",
+        "propolis extract"
+      ],
+      "ingredients": "Highlights: propolis extract. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_44_var_1",
+          "name": "Size",
+          "value": "30 ml",
+          "stock": 27,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "COSRX Full Fit Propolis Light Ampoule",
+        "description": "A honey-coloured ampoule with a glossy finish and a dropper for precise dispensing.",
+        "keywords": [
+          "COSRX",
+          "Full Fit Propolis Light Ampoule",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-44",
+      "sourceUrl": "https://www.cosrx.com/products/full-fit-propolis-light-ampoule"
+    },
+    {
+      "id": "prod_45",
+      "name": "Beauty of Joseon Ginseng Cleansing Oil",
+      "slug": "beauty-of-joseon-ginseng-cleansing-oil",
+      "description": "A fluid first cleanser that helps lift makeup and sunscreen before a water-based wash.",
+      "shortDescription": "A fluid first cleanser that helps lift makeup and sunscreen before a water-based wash.",
+      "brand": "Beauty of Joseon",
+      "category": "Makeup Remover",
+      "price": 1990,
+      "salePrice": 1790,
+      "stock": 34,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_45_img_1",
+          "url": "/products/beauty-of-joseon-ginseng-cleansing-oil.webp",
+          "alt": "Beauty of Joseon Ginseng Cleansing Oil — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "oily",
+        "combination"
+      ],
+      "skinConcerns": [
+        "pore"
+      ],
+      "tags": [
+        "Beauty of Joseon",
+        "pore",
+        "soybean oil",
+        "ginseng seed oil"
+      ],
+      "ingredients": "Highlights: soybean oil, ginseng seed oil. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_45_var_1",
+          "name": "Size",
+          "value": "210 ml",
+          "stock": 34,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": true,
+      "onSale": true,
+      "seo": {
+        "title": "Beauty of Joseon Ginseng Cleansing Oil",
+        "description": "A fluid first cleanser that helps lift makeup and sunscreen before a water-based wash.",
+        "keywords": [
+          "Beauty of Joseon",
+          "Ginseng Cleansing Oil",
+          "pore"
+        ]
+      },
+      "sku": "COP-DEMO-45",
+      "sourceUrl": "https://beautyofjoseon.com/products/ginseng-cleansing-oil"
+    },
+    {
+      "id": "prod_46",
+      "name": "Beauty of Joseon Radiance Cleansing Balm",
+      "slug": "beauty-of-joseon-radiance-cleansing-balm",
+      "description": "A solid balm that melts into an oil as you massage it over makeup.",
+      "shortDescription": "A solid balm that melts into an oil as you massage it over makeup.",
+      "brand": "Beauty of Joseon",
+      "category": "Makeup Remover",
+      "price": 2050,
+      "stock": 12,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_46_img_1",
+          "url": "/products/beauty-of-joseon-radiance-cleansing-balm.webp",
+          "alt": "Beauty of Joseon Radiance Cleansing Balm — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "Beauty of Joseon",
+        "hydration",
+        "rice bran water"
+      ],
+      "ingredients": "Highlights: rice bran water. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_46_var_1",
+          "name": "Size",
+          "value": "100 ml",
+          "stock": 12,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Beauty of Joseon Radiance Cleansing Balm",
+        "description": "A solid balm that melts into an oil as you massage it over makeup.",
+        "keywords": [
+          "Beauty of Joseon",
+          "Radiance Cleansing Balm",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-46",
+      "sourceUrl": "https://beautyofjoseon.com/products/radiance-cleansing-balm"
+    },
+    {
+      "id": "prod_47",
+      "name": "Beauty of Joseon Apricot Blossom Peeling Gel",
+      "slug": "beauty-of-joseon-apricot-blossom-peeling-gel",
+      "description": "A rinse-off exfoliating gel that rolls into soft little pieces as you massage it.",
+      "shortDescription": "A rinse-off exfoliating gel that rolls into soft little pieces as you massage it.",
+      "brand": "Beauty of Joseon",
+      "category": "Exfoliator",
+      "price": 1650,
+      "stock": 19,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_47_img_1",
+          "url": "/products/beauty-of-joseon-apricot-blossom-peeling-gel.webp",
+          "alt": "Beauty of Joseon Apricot Blossom Peeling Gel — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "brightening"
+      ],
+      "tags": [
+        "Beauty of Joseon",
+        "brightening",
+        "cellulose",
+        "plum blossom water"
+      ],
+      "ingredients": "Highlights: cellulose, plum blossom water. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_47_var_1",
+          "name": "Size",
+          "value": "100 ml",
+          "stock": 19,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Beauty of Joseon Apricot Blossom Peeling Gel",
+        "description": "A rinse-off exfoliating gel that rolls into soft little pieces as you massage it.",
+        "keywords": [
+          "Beauty of Joseon",
+          "Apricot Blossom Peeling Gel",
+          "brightening"
+        ]
+      },
+      "sku": "COP-DEMO-47",
+      "sourceUrl": "https://beautyofjoseon.com/products/apricot-blossom-peeling-gel"
+    },
+    {
+      "id": "prod_48",
+      "name": "Beauty of Joseon Red Bean Water Gel",
+      "slug": "beauty-of-joseon-red-bean-water-gel",
+      "description": "A lightweight alternative to a rich face cream, with a fresh gel texture and a soft finish.",
+      "shortDescription": "A lightweight alternative to a rich face cream, with a fresh gel texture and a soft finish.",
+      "brand": "Beauty of Joseon",
+      "category": "Moisturiser",
+      "price": 2090,
+      "stock": 26,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_48_img_1",
+          "url": "/products/beauty-of-joseon-red-bean-water-gel.webp",
+          "alt": "Beauty of Joseon Red Bean Water Gel — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "Beauty of Joseon",
+        "hydration",
+        "red bean extract",
+        "peptides"
+      ],
+      "ingredients": "Highlights: red bean extract, peptides. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_48_var_1",
+          "name": "Size",
+          "value": "100 ml",
+          "stock": 26,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Beauty of Joseon Red Bean Water Gel",
+        "description": "A lightweight alternative to a rich face cream, with a fresh gel texture and a soft finish.",
+        "keywords": [
+          "Beauty of Joseon",
+          "Red Bean Water Gel",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-48",
+      "sourceUrl": "https://beautyofjoseon.com/products/red-bean-water-gel/"
+    },
+    {
+      "id": "prod_49",
+      "name": "Beauty of Joseon Glow Deep Serum — Rice + Alpha-Arbutin",
+      "slug": "beauty-of-joseon-glow-deep-serum-rice-alpha-arbutin",
+      "description": "A milky, quick-spreading serum for routines focused on uneven tone.",
+      "shortDescription": "A milky, quick-spreading serum for routines focused on uneven tone.",
+      "brand": "Beauty of Joseon",
+      "category": "Serum & Essence",
+      "price": 1990,
+      "stock": 33,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_49_img_1",
+          "url": "/products/beauty-of-joseon-glow-deep-serum-rice-alpha-arbutin.webp",
+          "alt": "Beauty of Joseon Glow Deep Serum — Rice + Alpha-Arbutin — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "dark spots"
+      ],
+      "tags": [
+        "Beauty of Joseon",
+        "dark spots",
+        "rice bran water",
+        "alpha-arbutin"
+      ],
+      "ingredients": "Highlights: rice bran water, alpha-arbutin. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_49_var_1",
+          "name": "Size",
+          "value": "30 ml",
+          "stock": 33,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": true,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Beauty of Joseon Glow Deep Serum — Rice + Alpha-Arbutin",
+        "description": "A milky, quick-spreading serum for routines focused on uneven tone.",
+        "keywords": [
+          "Beauty of Joseon",
+          "Glow Deep Serum — Rice + Alpha-Arbutin",
+          "dark spots"
+        ]
+      },
+      "sku": "COP-DEMO-49",
+      "sourceUrl": "https://beautyofjoseon.com/products/glow-deep-serum-rice-alpha-arbutin"
+    },
+    {
+      "id": "prod_50",
+      "name": "Beauty of Joseon Revive Serum — Ginseng + Snail Mucin",
+      "slug": "beauty-of-joseon-revive-serum-ginseng-snail-mucin",
+      "description": "A lightly viscous ginseng serum that layers easily under a face cream.",
+      "shortDescription": "A lightly viscous ginseng serum that layers easily under a face cream.",
+      "brand": "Beauty of Joseon",
+      "category": "Serum & Essence",
+      "price": 1950,
+      "salePrice": 1750,
+      "stock": 11,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_50_img_1",
+          "url": "/products/beauty-of-joseon-revive-serum-ginseng-snail-mucin.webp",
+          "alt": "Beauty of Joseon Revive Serum — Ginseng + Snail Mucin — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "aging"
+      ],
+      "tags": [
+        "Beauty of Joseon",
+        "aging",
+        "ginseng root water",
+        "snail secretion filtrate"
+      ],
+      "ingredients": "Highlights: ginseng root water, snail secretion filtrate. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_50_var_1",
+          "name": "Size",
+          "value": "30 ml",
+          "stock": 11,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": true,
+      "seo": {
+        "title": "Beauty of Joseon Revive Serum — Ginseng + Snail Mucin",
+        "description": "A lightly viscous ginseng serum that layers easily under a face cream.",
+        "keywords": [
+          "Beauty of Joseon",
+          "Revive Serum — Ginseng + Snail Mucin",
+          "aging"
+        ]
+      },
+      "sku": "COP-DEMO-50",
+      "sourceUrl": "https://beautyofjoseon.com/products/revive-serum-ginseng-snail-mucin"
+    },
+    {
+      "id": "prod_51",
+      "name": "Beauty of Joseon Green Plum Refreshing Toner — AHA + BHA",
+      "slug": "beauty-of-joseon-green-plum-refreshing-toner-aha-bha",
+      "description": "A watery exfoliating toner pairing green plum with AHA and BHA.",
+      "shortDescription": "A watery exfoliating toner pairing green plum with AHA and BHA.",
+      "brand": "Beauty of Joseon",
+      "category": "Toner & Mist",
+      "price": 1790,
+      "stock": 18,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_51_img_1",
+          "url": "/products/beauty-of-joseon-green-plum-refreshing-toner-aha-bha.webp",
+          "alt": "Beauty of Joseon Green Plum Refreshing Toner — AHA + BHA — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "oily",
+        "combination"
+      ],
+      "skinConcerns": [
+        "pore"
+      ],
+      "tags": [
+        "Beauty of Joseon",
+        "pore",
+        "plum water",
+        "glycolic acid",
+        "salicylic acid"
+      ],
+      "ingredients": "Highlights: plum water, glycolic acid, salicylic acid. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_51_var_1",
+          "name": "Size",
+          "value": "150 ml",
+          "stock": 18,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Beauty of Joseon Green Plum Refreshing Toner — AHA + BHA",
+        "description": "A watery exfoliating toner pairing green plum with AHA and BHA.",
+        "keywords": [
+          "Beauty of Joseon",
+          "Green Plum Refreshing Toner — AHA + BHA",
+          "pore"
+        ]
+      },
+      "sku": "COP-DEMO-51",
+      "sourceUrl": "https://beautyofjoseon.com/products/green-plum-refreshing-toner-aha-bha"
+    },
+    {
+      "id": "prod_52",
+      "name": "Beauty of Joseon Calming Barrier Sheet Mask",
+      "slug": "beauty-of-joseon-calming-barrier-sheet-mask",
+      "description": "An individually wrapped, essence-soaked sheet mask for a quiet evening at home.",
+      "shortDescription": "An individually wrapped, essence-soaked sheet mask for a quiet evening at home.",
+      "brand": "Beauty of Joseon",
+      "category": "Face Mask",
+      "price": 390,
+      "stock": 25,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_52_img_1",
+          "url": "/products/beauty-of-joseon-calming-barrier-sheet-mask.webp",
+          "alt": "Beauty of Joseon Calming Barrier Sheet Mask — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "Beauty of Joseon",
+        "hydration",
+        "centella asiatica"
+      ],
+      "ingredients": "Highlights: centella asiatica. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_52_var_1",
+          "name": "Size",
+          "value": "1 sheet",
+          "stock": 25,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Beauty of Joseon Calming Barrier Sheet Mask",
+        "description": "An individually wrapped, essence-soaked sheet mask for a quiet evening at home.",
+        "keywords": [
+          "Beauty of Joseon",
+          "Calming Barrier Sheet Mask",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-52",
+      "sourceUrl": "https://beautyofjoseon.com/products/calming-barrier-sheet-mask-us"
+    },
+    {
+      "id": "prod_53",
+      "name": "Laneige Water Bank Blue Hyaluronic Cream Moisturizer",
+      "slug": "laneige-water-bank-blue-hyaluronic-cream-moisturizer",
+      "description": "A cushiony moisturising cream in the signature blue Water Bank jar.",
+      "shortDescription": "A cushiony moisturising cream in the signature blue Water Bank jar.",
+      "brand": "Laneige",
+      "category": "Moisturiser",
+      "price": 4250,
+      "stock": 32,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_53_img_1",
+          "url": "/products/laneige-water-bank-blue-hyaluronic-cream-moisturizer.webp",
+          "alt": "Laneige Water Bank Blue Hyaluronic Cream Moisturizer — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "Laneige",
+        "hydration",
+        "blue hyaluronic acid"
+      ],
+      "ingredients": "Highlights: blue hyaluronic acid. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_53_var_1",
+          "name": "Size",
+          "value": "50 ml",
+          "stock": 32,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Laneige Water Bank Blue Hyaluronic Cream Moisturizer",
+        "description": "A cushiony moisturising cream in the signature blue Water Bank jar.",
+        "keywords": [
+          "Laneige",
+          "Water Bank Blue Hyaluronic Cream Moisturizer",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-53",
+      "sourceUrl": "https://us.laneige.com/products/water-bank-blue-hyaluronic-cream-moisturizer"
+    },
+    {
+      "id": "prod_54",
+      "name": "Laneige Cream Skin Toner & Moisturizer",
+      "slug": "laneige-cream-skin-toner-moisturizer",
+      "description": "A milky liquid that combines a toner texture with a soft, creamy finish.",
+      "shortDescription": "A milky liquid that combines a toner texture with a soft, creamy finish.",
+      "brand": "Laneige",
+      "category": "Toner & Mist",
+      "price": 3490,
+      "stock": 10,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_54_img_1",
+          "url": "/products/laneige-cream-skin-toner-moisturizer.webp",
+          "alt": "Laneige Cream Skin Toner & Moisturizer — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "Laneige",
+        "hydration",
+        "ceramides",
+        "peptides"
+      ],
+      "ingredients": "Highlights: ceramides, peptides. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_54_var_1",
+          "name": "Size",
+          "value": "170 ml",
+          "stock": 10,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Laneige Cream Skin Toner & Moisturizer",
+        "description": "A milky liquid that combines a toner texture with a soft, creamy finish.",
+        "keywords": [
+          "Laneige",
+          "Cream Skin Toner & Moisturizer",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-54",
+      "sourceUrl": "https://us.laneige.com/products/cream-skin-toner-moisturizer"
+    },
+    {
+      "id": "prod_55",
+      "name": "Laneige Lip Sleeping Mask — Gummy Bear",
+      "slug": "laneige-lip-sleeping-mask-gummy-bear",
+      "description": "A glossy overnight lip mask with a playful grape candy scent.",
+      "shortDescription": "A glossy overnight lip mask with a playful grape candy scent.",
+      "brand": "Laneige",
+      "category": "Lip Care",
+      "price": 2190,
+      "salePrice": 1990,
+      "stock": 17,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_55_img_1",
+          "url": "/products/laneige-lip-sleeping-mask-gummy-bear.webp",
+          "alt": "Laneige Lip Sleeping Mask — Gummy Bear — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "Laneige",
+        "hydration",
+        "shea butter"
+      ],
+      "ingredients": "Highlights: shea butter. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_55_var_1",
+          "name": "Size",
+          "value": "20 g",
+          "stock": 17,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": true,
+      "trending": true,
+      "onSale": true,
+      "seo": {
+        "title": "Laneige Lip Sleeping Mask — Gummy Bear",
+        "description": "A glossy overnight lip mask with a playful grape candy scent.",
+        "keywords": [
+          "Laneige",
+          "Lip Sleeping Mask — Gummy Bear",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-55",
+      "sourceUrl": "https://us.laneige.com/products/lip-sleeping-mask"
+    },
+    {
+      "id": "prod_56",
+      "name": "Laneige Bouncy & Firm Eye Sleeping Mask",
+      "slug": "laneige-bouncy-firm-eye-sleeping-mask",
+      "description": "A pink pot of cooling gel designed for the eye area at bedtime.",
+      "shortDescription": "A pink pot of cooling gel designed for the eye area at bedtime.",
+      "brand": "Laneige",
+      "category": "Eye Care",
+      "price": 3790,
+      "stock": 24,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_56_img_1",
+          "url": "/products/laneige-bouncy-firm-eye-sleeping-mask.webp",
+          "alt": "Laneige Bouncy & Firm Eye Sleeping Mask — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "aging"
+      ],
+      "tags": [
+        "Laneige",
+        "aging",
+        "peony extract",
+        "collagen"
+      ],
+      "ingredients": "Highlights: peony extract, collagen. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_56_var_1",
+          "name": "Size",
+          "value": "20 g",
+          "stock": 24,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Laneige Bouncy & Firm Eye Sleeping Mask",
+        "description": "A pink pot of cooling gel designed for the eye area at bedtime.",
+        "keywords": [
+          "Laneige",
+          "Bouncy & Firm Eye Sleeping Mask",
+          "aging"
+        ]
+      },
+      "sku": "COP-DEMO-56",
+      "sourceUrl": "https://us.laneige.com/products/bouncy-firm-eye-sleeping-mask"
+    },
+    {
+      "id": "prod_57",
+      "name": "SKIN1004 Madagascar Centella Light Cleansing Oil",
+      "slug": "skin1004-madagascar-centella-light-cleansing-oil",
+      "description": "A light cleansing oil that turns milky on contact with water.",
+      "shortDescription": "A light cleansing oil that turns milky on contact with water.",
+      "brand": "SKIN1004",
+      "category": "Makeup Remover",
+      "price": 2190,
+      "stock": 31,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_57_img_1",
+          "url": "/products/skin1004-madagascar-centella-light-cleansing-oil.webp",
+          "alt": "SKIN1004 Madagascar Centella Light Cleansing Oil — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "oily",
+        "combination"
+      ],
+      "skinConcerns": [
+        "pore"
+      ],
+      "tags": [
+        "SKIN1004",
+        "pore",
+        "centella asiatica",
+        "sunflower seed oil"
+      ],
+      "ingredients": "Highlights: centella asiatica, sunflower seed oil. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_57_var_1",
+          "name": "Size",
+          "value": "200 ml",
+          "stock": 31,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "SKIN1004 Madagascar Centella Light Cleansing Oil",
+        "description": "A light cleansing oil that turns milky on contact with water.",
+        "keywords": [
+          "SKIN1004",
+          "Madagascar Centella Light Cleansing Oil",
+          "pore"
+        ]
+      },
+      "sku": "COP-DEMO-57",
+      "sourceUrl": "https://www.skin1004.com/products/skin1004-madagascar-centella-light-cleansing-oil"
+    },
+    {
+      "id": "prod_58",
+      "name": "SKIN1004 Madagascar Centella Ampoule Foam",
+      "slug": "skin1004-madagascar-centella-ampoule-foam",
+      "description": "A creamy second cleanser that whips into a dense foam.",
+      "shortDescription": "A creamy second cleanser that whips into a dense foam.",
+      "brand": "SKIN1004",
+      "category": "Cleanser",
+      "price": 1490,
+      "stock": 9,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_58_img_1",
+          "url": "/products/skin1004-madagascar-centella-ampoule-foam.webp",
+          "alt": "SKIN1004 Madagascar Centella Ampoule Foam — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "SKIN1004",
+        "hydration",
+        "centella asiatica"
+      ],
+      "ingredients": "Highlights: centella asiatica. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_58_var_1",
+          "name": "Size",
+          "value": "125 ml",
+          "stock": 9,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "SKIN1004 Madagascar Centella Ampoule Foam",
+        "description": "A creamy second cleanser that whips into a dense foam.",
+        "keywords": [
+          "SKIN1004",
+          "Madagascar Centella Ampoule Foam",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-58",
+      "sourceUrl": "https://www.skin1004.com/products/skin1004-madagascar-centella-ampoule-foam"
+    },
+    {
+      "id": "prod_59",
+      "name": "SKIN1004 Madagascar Centella Travel Kit",
+      "slug": "skin1004-madagascar-centella-travel-kit",
+      "description": "A five-piece Centella routine in miniature, from cleansing oil to face cream.",
+      "shortDescription": "A five-piece Centella routine in miniature, from cleansing oil to face cream.",
+      "brand": "SKIN1004",
+      "category": "Skin Care Sets & Kits",
+      "price": 3250,
+      "stock": 16,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_59_img_1",
+          "url": "/products/skin1004-madagascar-centella-travel-kit.webp",
+          "alt": "SKIN1004 Madagascar Centella Travel Kit — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "SKIN1004",
+        "hydration",
+        "centella asiatica"
+      ],
+      "ingredients": "Highlights: centella asiatica. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_59_var_1",
+          "name": "Size",
+          "value": "5 minis",
+          "stock": 16,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": true,
+      "trending": true,
+      "onSale": false,
+      "seo": {
+        "title": "SKIN1004 Madagascar Centella Travel Kit",
+        "description": "A five-piece Centella routine in miniature, from cleansing oil to face cream.",
+        "keywords": [
+          "SKIN1004",
+          "Madagascar Centella Travel Kit",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-59",
+      "sourceUrl": "https://www.skin1004.com/products/skin1004-madagascar-centella-travel-kit"
+    },
+    {
+      "id": "prod_60",
+      "name": "SKIN1004 Madagascar Centella Toning Toner",
+      "slug": "skin1004-madagascar-centella-toning-toner",
+      "description": "A watery toner with centella and PHA for a light layer after cleansing.",
+      "shortDescription": "A watery toner with centella and PHA for a light layer after cleansing.",
+      "brand": "SKIN1004",
+      "category": "Toner & Mist",
+      "price": 1890,
+      "salePrice": 1690,
+      "stock": 23,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_60_img_1",
+          "url": "/products/skin1004-madagascar-centella-toning-toner.webp",
+          "alt": "SKIN1004 Madagascar Centella Toning Toner — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "brightening"
+      ],
+      "tags": [
+        "SKIN1004",
+        "brightening",
+        "centella asiatica",
+        "gluconolactone"
+      ],
+      "ingredients": "Highlights: centella asiatica, gluconolactone. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_60_var_1",
+          "name": "Size",
+          "value": "210 ml",
+          "stock": 23,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": true,
+      "seo": {
+        "title": "SKIN1004 Madagascar Centella Toning Toner",
+        "description": "A watery toner with centella and PHA for a light layer after cleansing.",
+        "keywords": [
+          "SKIN1004",
+          "Madagascar Centella Toning Toner",
+          "brightening"
+        ]
+      },
+      "sku": "COP-DEMO-60",
+      "sourceUrl": "https://www.skin1004.com/products/skin1004-madagascar-centella-toning-toner"
+    },
+    {
+      "id": "prod_61",
+      "name": "Round Lab Birch Moisturizing Cream",
+      "slug": "round-lab-birch-moisturizing-cream",
+      "description": "A smooth gel cream with birch sap in a generously sized jar.",
+      "shortDescription": "A smooth gel cream with birch sap in a generously sized jar.",
+      "brand": "Round Lab",
+      "category": "Moisturiser",
+      "price": 2890,
+      "stock": 30,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_61_img_1",
+          "url": "/products/round-lab-birch-moisturizing-cream.webp",
+          "alt": "Round Lab Birch Moisturizing Cream — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "Round Lab",
+        "hydration",
+        "birch sap"
+      ],
+      "ingredients": "Highlights: birch sap. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_61_var_1",
+          "name": "Size",
+          "value": "80 ml",
+          "stock": 30,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Round Lab Birch Moisturizing Cream",
+        "description": "A smooth gel cream with birch sap in a generously sized jar.",
+        "keywords": [
+          "Round Lab",
+          "Birch Moisturizing Cream",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-61",
+      "sourceUrl": "https://roundlab.com/products/birch-moisturizing-cream"
+    },
+    {
+      "id": "prod_62",
+      "name": "Round Lab 1025 Dokdo Toner",
+      "slug": "round-lab-1025-dokdo-toner",
+      "description": "A clear, water-light toner that layers easily underneath a serum.",
+      "shortDescription": "A clear, water-light toner that layers easily underneath a serum.",
+      "brand": "Round Lab",
+      "category": "Toner & Mist",
+      "price": 1850,
+      "stock": 8,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_62_img_1",
+          "url": "/products/round-lab-1025-dokdo-toner.webp",
+          "alt": "Round Lab 1025 Dokdo Toner — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "Round Lab",
+        "hydration",
+        "deep sea water",
+        "panthenol"
+      ],
+      "ingredients": "Highlights: deep sea water, panthenol. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_62_var_1",
+          "name": "Size",
+          "value": "200 ml",
+          "stock": 8,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Round Lab 1025 Dokdo Toner",
+        "description": "A clear, water-light toner that layers easily underneath a serum.",
+        "keywords": [
+          "Round Lab",
+          "1025 Dokdo Toner",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-62",
+      "sourceUrl": "https://roundlab.com/products/1025-dokdo-toner"
+    },
+    {
+      "id": "prod_63",
+      "name": "Round Lab 1025 Dokdo Cleansing Oil",
+      "slug": "round-lab-1025-dokdo-cleansing-oil",
+      "description": "A pump-dispensed oil for removing layers of makeup and sunscreen.",
+      "shortDescription": "A pump-dispensed oil for removing layers of makeup and sunscreen.",
+      "brand": "Round Lab",
+      "category": "Makeup Remover",
+      "price": 2290,
+      "stock": 15,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_63_img_1",
+          "url": "/products/round-lab-1025-dokdo-cleansing-oil.webp",
+          "alt": "Round Lab 1025 Dokdo Cleansing Oil — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "oily",
+        "combination"
+      ],
+      "skinConcerns": [
+        "pore"
+      ],
+      "tags": [
+        "Round Lab",
+        "pore",
+        "deep sea water"
+      ],
+      "ingredients": "Highlights: deep sea water. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_63_var_1",
+          "name": "Size",
+          "value": "200 ml",
+          "stock": 15,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Round Lab 1025 Dokdo Cleansing Oil",
+        "description": "A pump-dispensed oil for removing layers of makeup and sunscreen.",
+        "keywords": [
+          "Round Lab",
+          "1025 Dokdo Cleansing Oil",
+          "pore"
+        ]
+      },
+      "sku": "COP-DEMO-63",
+      "sourceUrl": "https://roundlab.com/products/1025-dokdo-cleansing-oil"
+    },
+    {
+      "id": "prod_64",
+      "name": "Round Lab Birch Moisturizing Toner",
+      "slug": "round-lab-birch-moisturizing-toner",
+      "description": "A fresh, light toner with birch sap in a large bottle for everyday layering.",
+      "shortDescription": "A fresh, light toner with birch sap in a large bottle for everyday layering.",
+      "brand": "Round Lab",
+      "category": "Toner & Mist",
+      "price": 2450,
+      "stock": 22,
+      "soldCount": 0,
+      "createdAt": "2026-12-18",
+      "images": [
+        {
+          "id": "prod_64_img_1",
+          "url": "/products/round-lab-birch-moisturizing-toner.webp",
+          "alt": "Round Lab Birch Moisturizing Toner — demo illustration",
+          "isPrimary": true
+        }
+      ],
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "skinConcerns": [
+        "hydration"
+      ],
+      "tags": [
+        "Round Lab",
+        "hydration",
+        "birch sap"
+      ],
+      "ingredients": "Highlights: birch sap. See packaging for the complete list.",
+      "variants": [
+        {
+          "id": "prod_64_var_1",
+          "name": "Size",
+          "value": "300 ml",
+          "stock": 22,
+          "priceModifier": 0
+        }
+      ],
+      "rating": 0,
+      "reviewCount": 0,
+      "status": "active",
+      "featured": false,
+      "trending": false,
+      "onSale": false,
+      "seo": {
+        "title": "Round Lab Birch Moisturizing Toner",
+        "description": "A fresh, light toner with birch sap in a large bottle for everyday layering.",
+        "keywords": [
+          "Round Lab",
+          "Birch Moisturizing Toner",
+          "hydration"
+        ]
+      },
+      "sku": "COP-DEMO-64",
+      "sourceUrl": "https://roundlab.com/products/birch-moisturizing-toner"
     }
   ],
   "orders": [
@@ -1879,6 +4558,456 @@
       "title": "Courier box arrived slightly dented",
       "comment": "Product inside was sealed and fine, though outer courier carton had a corner dent.",
       "status": "rejected"
+    },
+    {
+      "id": "demo-review-19",
+      "product": "Round Lab 1025 Dokdo Cleanser",
+      "customer": "Nabila R.",
+      "rating": 4,
+      "title": "A little goes a long way",
+      "comment": "I used too much the first time. A pea-sized amount made enough foam for my whole face.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-21",
+      "product": "Beauty of Joseon Dynasty Cream",
+      "customer": "Tania S.",
+      "rating": 5,
+      "title": "My night cream pick",
+      "comment": "I keep this jar on my bedside table. It feels rich on my cheeks and a small dab is enough, even with the AC on.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-22",
+      "product": "medicube Zero Pore Pad 2.0",
+      "customer": "Farhin A.",
+      "rating": 4,
+      "title": "Two textures in one pad",
+      "comment": "I like the smooth side around my nose. The jar takes up quite a bit of space in my travel bag, though.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-23",
+      "product": "medicube Collagen Night Wrapping Mask",
+      "customer": "Sadia M.",
+      "rating": 4,
+      "title": "Worth the wait",
+      "comment": "I have to give it time to dry before bed. Peeling it off in the morning is my favourite part.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-24",
+      "product": "mixsoon Bean Essence",
+      "customer": "Raisa H.",
+      "rating": 5,
+      "title": "Layers well under makeup",
+      "comment": "The stringy texture surprised me at first. Once I started using a smaller amount it sat beautifully under my foundation.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-25",
+      "product": "mixsoon Bean Cleansing Oil",
+      "customer": "Arifa N.",
+      "rating": 4,
+      "title": "Easy first cleanse",
+      "comment": "Two pumps take off my tinted sunscreen. I still use a separate remover for waterproof mascara.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-26",
+      "product": "Haruharu Wonder Black Rice Hyaluronic Toner — Unscented",
+      "customer": "Mahira T.",
+      "rating": 5,
+      "title": "Finally a quiet toner",
+      "comment": "No perfume smell when I open the bottle. I pat it in with my hands and go straight to moisturiser.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-27",
+      "product": "Haruharu Wonder Black Rice Bakuchiol Eye Cream",
+      "customer": "Ayesha K.",
+      "rating": 4,
+      "title": "Tiny amount needed",
+      "comment": "I only need a fraction of a pump for both eyes. A full pump was too much under my concealer.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-28",
+      "product": "Laneige Lip Glowy Balm — Berry",
+      "customer": "Nadia J.",
+      "rating": 5,
+      "title": "Always in my handbag",
+      "comment": "I can put it on without a mirror on the way to work. The pink tint is very sheer and the berry scent is lovely.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-29",
+      "product": "Round Lab 1025 Dokdo Travel Kit",
+      "customer": "Ishrat D.",
+      "rating": 4,
+      "title": "Weekend size",
+      "comment": "Packed this for a three-day trip to Sylhet. Everything fit in one little pouch, but I wish the labels were bigger.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-30",
+      "product": "Beauty of Joseon Green Plum Refreshing Cleanser",
+      "customer": "Lamia A.",
+      "rating": 5,
+      "title": "Soft gel texture",
+      "comment": "It works into a light foam and rinses quickly. I like it best as my morning wash.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-31",
+      "product": "Beauty of Joseon Matte Sun Stick: Mugwort + Camelia",
+      "customer": "Reema S.",
+      "rating": 4,
+      "title": "Handy on the go",
+      "comment": "The flat shape fits my bag pocket perfectly. It glides better over bare skin than over my powder.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-32",
+      "product": "Beauty of Joseon Red Bean Refreshing Pore Mask",
+      "customer": "Orin F.",
+      "rating": 4,
+      "title": "A relaxed Friday ritual",
+      "comment": "I like the creamy texture. The little red bean bits take a few extra splashes of water to rinse away.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-33",
+      "product": "COSRX Advanced Snail 92 All In One Cream",
+      "customer": "Mehzabin I.",
+      "rating": 5,
+      "title": "Nice under sunscreen",
+      "comment": "It stretches a bit when I scoop it out, but the finish is much lighter than I expected. My sunscreen layers well over it.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-34",
+      "product": "COSRX Advanced Snail Peptide Eye Cream",
+      "customer": "Tisha R.",
+      "rating": 4,
+      "title": "Love the pump",
+      "comment": "The pump is easier to keep tidy than my old eye cream jar. I use just a small dot on each side.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-35",
+      "product": "COSRX Advanced Snail Mucin Gel Cleanser",
+      "customer": "Anika M.",
+      "rating": 4,
+      "title": "Gentle lather",
+      "comment": "I use this after an oil cleanser. It foams up quickly and there is no heavy scent left behind.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-36",
+      "product": "COSRX AHA 7 Whitehead Power Liquid",
+      "customer": "Rumana K.",
+      "rating": 3,
+      "title": "Prefer the pump to a dropper",
+      "comment": "The packaging is practical, but the texture stays tacky on my forehead longer than I like.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-37",
+      "product": "COSRX BHA Blackhead Power Liquid",
+      "customer": "Safa N.",
+      "rating": 4,
+      "title": "Light on my T-zone",
+      "comment": "The liquid spreads easily over my nose and chin. I appreciate being able to control the amount with the pump.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-38",
+      "product": "COSRX Full Fit Propolis Synergy Toner",
+      "customer": "Rida A.",
+      "rating": 5,
+      "title": "My favourite toner texture",
+      "comment": "It has a little more slip than water, so it stays in my palms instead of running down my wrists.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-39",
+      "product": "COSRX Ultimate Nourishing Rice Overnight Spa Mask",
+      "customer": "Sumaiya H.",
+      "rating": 5,
+      "title": "A staple for overnight trips",
+      "comment": "I pack this instead of my bulky night cream jar. The cap has stayed shut through two trips so far.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-40",
+      "product": "COSRX Salicylic Acid Daily Gentle Cleanser",
+      "customer": "Fariha S.",
+      "rating": 4,
+      "title": "Foams up fast",
+      "comment": "A tiny squeeze gives a lot of foam. I like the clean finish after a long commute, though the scent is noticeable.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-41",
+      "product": "COSRX Aloe Soothing Sun Cream",
+      "customer": "Afsana B.",
+      "rating": 4,
+      "title": "Creamy finish",
+      "comment": "It feels more like a lotion than the watery sunscreens I usually buy. I prefer it on days when I skip makeup.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-42",
+      "product": "COSRX All About Snail Kit",
+      "customer": "Keya D.",
+      "rating": 5,
+      "title": "Good way to try the range",
+      "comment": "I bought the kit for the essence and ended up liking the little cream best. The sizes were just right for a week away.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-43",
+      "product": "COSRX Balancium Ceramide Lip Butter Sleeping Mask",
+      "customer": "Shaila R.",
+      "rating": 5,
+      "title": "Stays on overnight",
+      "comment": "I put a thin layer on before bed and can still feel it in the morning. The little pot lasts ages.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-44",
+      "product": "COSRX Full Fit Propolis Light Ampoule",
+      "customer": "Ritu P.",
+      "rating": 4,
+      "title": "Golden glow",
+      "comment": "I love the glow on my cheeks. I use less on my forehead because it can look a bit shiny by lunchtime.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-45",
+      "product": "Beauty of Joseon Ginseng Cleansing Oil",
+      "customer": "Maliha J.",
+      "rating": 4,
+      "title": "Spreads without tugging",
+      "comment": "I can massage this over a full face of makeup with very little effort. It has an earthy scent I needed a few days to get used to.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-46",
+      "product": "Beauty of Joseon Radiance Cleansing Balm",
+      "customer": "Zara F.",
+      "rating": 5,
+      "title": "Better for travelling",
+      "comment": "I switched from a liquid oil to this balm for trips. No leaking in my bag and it melts quickly in my hands.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-47",
+      "product": "Beauty of Joseon Apricot Blossom Peeling Gel",
+      "customer": "Nusaira H.",
+      "rating": 3,
+      "title": "Messy at the sink",
+      "comment": "The gel rolls up just like I expected. It takes a bit of work to get the little pieces out of my hairline.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-48",
+      "product": "Beauty of Joseon Red Bean Water Gel",
+      "customer": "Trina S.",
+      "rating": 5,
+      "title": "Light enough for humid days",
+      "comment": "I usually avoid heavy creams in Dhaka summers. This gel disappears into my skin before I finish getting ready.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-49",
+      "product": "Beauty of Joseon Glow Deep Serum — Rice + Alpha-Arbutin",
+      "customer": "Moumita D.",
+      "rating": 4,
+      "title": "Easy to layer",
+      "comment": "The milky drops spread smoothly over my toner. I like the texture, although I would love a bigger bottle.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-50",
+      "product": "Beauty of Joseon Revive Serum — Ginseng + Snail Mucin",
+      "customer": "Nishat A.",
+      "rating": 5,
+      "title": "Smooth under cream",
+      "comment": "I bought this for my evening routine. The dropper picks up just enough for my face and the serum feels silky.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-51",
+      "product": "Beauty of Joseon Green Plum Refreshing Toner — AHA + BHA",
+      "customer": "Tasnim B.",
+      "rating": 4,
+      "title": "Fresh texture",
+      "comment": "I expected something thicker from the colour. This is really watery and fits nicely into my evening routine.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-52",
+      "product": "Beauty of Joseon Calming Barrier Sheet Mask",
+      "customer": "Jannat S.",
+      "rating": 4,
+      "title": "Plenty of essence",
+      "comment": "The sheet stayed put while I read a book. The nose flap was a little short for me, but there was plenty of serum in the packet.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-53",
+      "product": "Laneige Water Bank Blue Hyaluronic Cream Moisturizer",
+      "customer": "Ariya N.",
+      "rating": 5,
+      "title": "Comfortable in the office",
+      "comment": "I work under AC most of the day and love how this cream feels on my cheeks. The blue jar looks lovely too.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-54",
+      "product": "Laneige Cream Skin Toner & Moisturizer",
+      "customer": "Tahmina R.",
+      "rating": 5,
+      "title": "My rushed morning pick",
+      "comment": "The milky texture gives me the finish I like without having to layer several products before work.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-55",
+      "product": "Laneige Lip Sleeping Mask — Gummy Bear",
+      "customer": "Misha T.",
+      "rating": 4,
+      "title": "Sweet grape scent",
+      "comment": "It smells like grape candy and has a nice thick texture. I prefer a lighter balm during the day.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-56",
+      "product": "Laneige Bouncy & Firm Eye Sleeping Mask",
+      "customer": "Rafia L.",
+      "rating": 4,
+      "title": "Cooling gel",
+      "comment": "I like the cool feel when I tap this on before bed. I only need a tiny amount, so the pot should last a while.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-57",
+      "product": "SKIN1004 Madagascar Centella Light Cleansing Oil",
+      "customer": "Oishi M.",
+      "rating": 5,
+      "title": "Quick rinse",
+      "comment": "It turns milky as soon as I add water. I like that I can rinse it away without reaching for a washcloth.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-58",
+      "product": "SKIN1004 Madagascar Centella Ampoule Foam",
+      "customer": "Ira H.",
+      "rating": 4,
+      "title": "Rich foam",
+      "comment": "Just a little of this gives me a really dense lather. The cap can get slippery with wet hands.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-59",
+      "product": "SKIN1004 Madagascar Centella Travel Kit",
+      "customer": "Nazia K.",
+      "rating": 5,
+      "title": "Five minis in one pouch",
+      "comment": "I took this to Cox’s Bazar and left my big bottles at home. The cleansing oil was the first mini I finished.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-60",
+      "product": "SKIN1004 Madagascar Centella Toning Toner",
+      "customer": "Sabrina A.",
+      "rating": 4,
+      "title": "Light after cleansing",
+      "comment": "It feels almost like water and dries quickly. I find it easier to pour onto a cotton pad than into my hand.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-61",
+      "product": "Round Lab Birch Moisturizing Cream",
+      "customer": "Amina S.",
+      "rating": 5,
+      "title": "Soft finish",
+      "comment": "The gel cream feels cool as I spread it over my face. A small scoop is enough for my cheeks and neck.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-62",
+      "product": "Round Lab 1025 Dokdo Toner",
+      "customer": "Zinia T.",
+      "rating": 5,
+      "title": "Simple and light",
+      "comment": "I wanted a toner that would sit under my usual serum without changing the finish. This does exactly that.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-63",
+      "product": "Round Lab 1025 Dokdo Cleansing Oil",
+      "customer": "Rukaiya D.",
+      "rating": 4,
+      "title": "Practical pump",
+      "comment": "The bottle is easy to use with one hand. It removed my base makeup well, but I still needed a second pass for eyeliner.",
+      "status": "approved",
+      "demo": true
+    },
+    {
+      "id": "demo-review-64",
+      "product": "Round Lab Birch Moisturizing Toner",
+      "customer": "Sharmeen B.",
+      "rating": 4,
+      "title": "Generous bottle",
+      "comment": "I use it on my face and neck every morning. The large bottle is great at home but I decant it for travel.",
+      "status": "approved",
+      "demo": true
     }
   ],
   "shippingSettings": {

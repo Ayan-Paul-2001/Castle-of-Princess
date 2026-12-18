@@ -42,10 +42,10 @@ export const checkoutSchema = z.object({
   city: z.string().min(2, 'City is required'),
   postalCode: z.string().min(4, 'Please enter a valid postal code'),
   shippingZone: z.enum(['dhaka', 'outside'], {
-    required_error: 'Please select a shipping zone',
+    error: 'Please select a shipping zone',
   }),
   paymentMethod: z.enum(['cod', 'bkash', 'nagad'], {
-    required_error: 'Please select a payment method',
+    error: 'Please select a payment method',
   }),
   walletPhone: z.string().optional(),
   walletTransactionId: z.string().optional(),

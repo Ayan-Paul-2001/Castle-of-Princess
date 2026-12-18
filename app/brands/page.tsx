@@ -1,5 +1,7 @@
 'use client'
 
+import { useEffect, useState } from 'react'
+import { getMockProducts } from '@/lib/products-store'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
@@ -29,10 +31,31 @@ export default function BrandsPage() {
     icon: iconMap[item.icon as keyof typeof iconMap] ?? Star,
   }))
 
-  const brands = brandGrid.items ?? []
+  const [catalog, setCatalog] = useState<ReturnType<typeof getMockProducts>>([])
+  useEffect(() => {
+    const refresh = () => setCatalog(getMockProducts())
+    refresh()
+    window.addEventListener('cop:syncComplete', refresh)
+    return () => window.removeEventListener('cop:syncComplete', refresh)
+  }, [])
+
+  const curated = brandGrid.items ?? []
+  const additional = Array.from(new Set(catalog.map((p) => p.brand).filter(Boolean)))
+    .filter((name) => !curated.some((item: { name: string }) => item.name === name))
+    .map((name) => {
+      const products = catalog.filter((p) => p.brand === name)
+      return {
+        name,
+        image: products[0].image,
+        tagline: products[0].name.replace(name, '').trim(),
+        description: products[0].shortDescription,
+        specialties: Array.from(new Set(products.map((p) => p.category.replaceAll('-', ' ')))),
+      }
+    })
+  const brands = [...curated, ...additional]
 
   return (
-    <div className="min-h-screen silk-overlay overflow-x-clip">
+    <div className="store-home min-h-screen overflow-x-clip">
       {page.sections.map((section) => {
         if (!section.enabled) return null
 
@@ -51,7 +74,7 @@ export default function BrandsPage() {
                       <span className="luxury-pill px-3.5 py-1 text-[10px] sm:px-4 sm:py-1.5 sm:text-[11px] font-cinzel uppercase tracking-[0.26em] text-gold-light">
                         <CmsRichText content={hero.badge} as="span" />
                       </span>
-                      <h1 className="mt-3 sm:mt-5 max-w-3xl font-playfair text-2xl sm:text-4xl font-bold leading-tight text-pearl md:text-6xl">
+                      <h1 className="mt-3 sm:mt-5 max-w-3xl font-cormorant text-4xl sm:text-5xl font-medium leading-tight text-pearl md:text-6xl">
                         <CmsRichText content={hero.title} as="span" />
                       </h1>
                       <CmsRichText

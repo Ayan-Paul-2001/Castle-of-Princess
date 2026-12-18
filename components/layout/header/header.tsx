@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import Image from 'next/image'
 import { ShoppingBag, User, Search, Menu, X, Heart } from 'lucide-react'
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { useCartStore } from '@/stores/cart-store'
 import { useWishlistStore } from '@/stores/wishlist-store'
@@ -16,12 +16,41 @@ import { getMockProducts } from '@/lib/products-store'
 
 const navigation = [
   { name: 'Home', href: '/' },
-  { name: 'Products', href: '/products' },
+  { name: 'Shop', href: '/products' },
   { name: 'Brands', href: '/brands' },
   { name: 'Skin Concerns', href: '/concerns' },
   { name: 'Blog', href: '/blog' },
-  { name: 'About', href: '/about' },
+  { name: 'About Us', href: '/about' },
 ]
+
+function NavigationLight() {
+  const canvas = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    if (!canvas.current) return
+    const element = canvas.current
+    const media = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)')
+    let dispose: (() => void) | undefined
+    let cancelled = false
+    function update() {
+      dispose?.()
+      dispose = undefined
+      if (!media.matches) return
+      import('./navigation-glow').then(({ attachGlow }) => {
+        if (!cancelled && media.matches && !dispose) dispose = attachGlow(element)
+      }).catch(() => { /* The static highlight remains available. */ })
+    }
+    update()
+    media.addEventListener('change', update)
+    return () => {
+      cancelled = true
+      media.removeEventListener('change', update)
+      dispose?.()
+    }
+  }, [])
+
+  return <canvas ref={canvas} aria-hidden="true" />
+}
 
 export default function Header() {
   const pathname = usePathname()
@@ -30,15 +59,10 @@ export default function Header() {
   const { getTotalItems, openCart } = useCartStore()
   const { getTotalItems: getWishlistTotalItems } = useWishlistStore()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [hoveredNav, setHoveredNav] = useState<string | null>(null)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const searchToggle = useRef<HTMLButtonElement>(null)
   const [showSuggestions, setShowSuggestions] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
-  const { scrollYProgress } = useScroll()
-  const smoothScrollProgress = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 32,
-    restDelta: 0.001,
-  })
   const [catalog, setCatalog] = useState<MockProduct[]>(mockProducts)
   const [storeSettings, setStoreSettings] = useState({
     storeName: 'Castle of Princess',
@@ -47,9 +71,10 @@ export default function Header() {
   useEffect(() => {
     const q = searchParams.get('search') || ''
     setSearchQuery(q)
-  }, [searchParams])
+    setSearchOpen(false)
+    setMobileMenuOpen(false)
+  }, [searchParams, pathname])
 
-  const [activeSuggestion, setActiveSuggestion] = useState(-1)
   const [isMounted, setIsMounted] = useState(false)
   const searchBoxRef = useRef<HTMLDivElement | null>(null)
   const totalItems = getTotalItems()
@@ -94,9 +119,9 @@ export default function Header() {
   const navigateToSearch = (query: string) => {
     const trimmed = query.trim()
     if (!trimmed) return
+    setSearchOpen(false)
     setMobileMenuOpen(false)
     setShowSuggestions(false)
-    setActiveSuggestion(-1)
     router.push(`/products?search=${encodeURIComponent(trimmed)}`)
   }
 
@@ -128,8 +153,9 @@ export default function Header() {
     const handlePointerDown = (event: MouseEvent) => {
       const target = event.target as Node | null
       if (!target) return
-      if (searchBoxRef.current && !searchBoxRef.current.contains(target)) {
+      if (searchBoxRef.current && !searchBoxRef.current.contains(target) && !searchToggle.current?.contains(target)) {
         setShowSuggestions(false)
+        setSearchOpen(false)
       }
     }
 
@@ -137,206 +163,60 @@ export default function Header() {
     return () => window.removeEventListener('mousedown', handlePointerDown)
   }, [])
 
-  useEffect(() => {
-    if (activeSuggestion === -1) return
-    if (activeSuggestion >= suggestions.length) {
-      setActiveSuggestion(suggestions.length - 1)
-    }
-  }, [activeSuggestion, suggestions.length])
-
   return (
     <>
-      <header className="relative lg:sticky lg:top-0 z-50 glass-dark border-b border-gold/15">
-        <nav className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-14 sm:h-16 lg:h-20">
-            {/* Logo */}
-            <div className="flex-shrink-0">
-              <Link href="/" className="group flex items-center gap-2 sm:gap-2.5">
-                <span className="relative h-8 w-8 sm:h-10 sm:w-10 shrink-0 overflow-hidden rounded-xl shadow-[0_0_16px_rgba(212,175,55,0.28)] transition-transform duration-300 group-hover:scale-105">
-                  <Image
-                    src="/icon-192.png"
-                    alt="Castle of Princess emblem"
-                    fill
-                    sizes="40px"
-                    className="object-contain"
-                    priority
-                  />
-                </span>
-                <span className="flex flex-col leading-none">
-                  <span className="font-playfair text-lg sm:text-2xl md:text-[1.7rem] font-bold tracking-tight text-gradient-gold">
-                    {storeSettings.storeName}
-                  </span>
-                  <span className="hidden sm:block mt-0.5 font-cinzel text-[8px] uppercase tracking-[0.38em] text-gold/65">
-                    Seoul Curated Atelier
-                  </span>
-                </span>
-              </Link>
-            </div>
-
-            {/* Desktop Navigation — Floating Luxury Glass Rail with Spring Morphing */}
-            <div
-              onMouseLeave={() => setHoveredNav(null)}
-              className="hidden lg:flex items-center gap-0.5 rounded-full border border-white/[0.08] bg-white/[0.025] p-1 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(246,228,160,0.09),0_10px_28px_-14px_rgba(0,0,0,0.8)]"
-            >
-              {navItems.map((item) => {
-                const isActive =
-                  item.href === '/'
-                    ? pathname === '/'
-                    : pathname === item.href || pathname.startsWith(`${item.href}/`)
-                const isHovered = hoveredNav === item.href
-
-                return (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onMouseEnter={() => setHoveredNav(item.href)}
-                    className={`relative rounded-full px-3.5 py-1.5 text-[13px] font-medium tracking-[0.03em] transition-colors duration-200 ${
-                      isActive
-                        ? 'text-gold-light'
-                        : 'text-pearl/75 hover:text-pearl'
-                    }`}
-                  >
-                    {/* Gliding soft frosted hover halo */}
-                    {isHovered && !isActive && (
-                      <motion.span
-                        layoutId="header-nav-hover-halo"
-                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                        className="absolute inset-0 rounded-full bg-white/[0.06] border border-white/[0.08]"
-                      />
-                    )}
-
-                    {/* Shared-element spring morphing champagne-gold active pill */}
-                    {isActive && (
-                      <>
-                        <motion.span
-                          layoutId="header-nav-active-pill"
-                          transition={{
-                            type: 'spring',
-                            stiffness: 360,
-                            damping: 30,
-                            mass: 0.85,
-                          }}
-                          className="absolute inset-0 rounded-full border border-gold/40 bg-[linear-gradient(135deg,rgba(212,175,55,0.22)_0%,rgba(246,228,160,0.08)_55%,rgba(232,196,196,0.12)_100%)] shadow-[inset_0_1px_0_rgba(255,250,224,0.34),0_0_22px_-4px_rgba(212,175,55,0.45)]"
-                        />
-                        <motion.span
-                          layoutId="header-nav-active-beam"
-                          transition={{
-                            type: 'spring',
-                            stiffness: 380,
-                            damping: 32,
-                          }}
-                          className="absolute -bottom-[1px] left-1/2 h-[2px] w-7 -translate-x-1/2 rounded-full bg-[linear-gradient(90deg,transparent,#f8e9ae,#d4af37,#f8e9ae,transparent)] shadow-[0_0_10px_rgba(212,175,55,0.95)]"
-                        />
-                      </>
-                    )}
-
-                    <span className="relative z-10">{item.name}</span>
-                  </Link>
-                )
-              })}
-            </div>
-
-            {/* Desktop Actions */}
-            <div className="hidden lg:flex items-center space-x-4">
-              {status === 'authenticated' ? (
-                <Link
-                  href="/account"
-                  className="p-2 text-gray-300 hover:text-gold transition-colors"
-                  title="My Account"
-                >
-                  <User className="w-5 h-5" />
+      <header className="shop-header relative lg:sticky lg:top-0 z-50">
+        <nav className="shop-width" aria-label="Main navigation">
+          <div className="shop-nav">
+            <Link href="/" className="shop-wordmark">
+              <svg viewBox="0 0 48 44" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" aria-hidden="true">
+                <path d="M8 33 3 12l12 13L24 5l9 20 12-13-5 21Q24 29 8 33ZM9 37Q24 33 39 37M12 41Q24 38 36 41" />
+                <path d="m8 32 3-17 9 15M40 32l-3-17-9 15M24 16l-3 7 3 5 3-5Z" />
+                <g fill="currentColor" stroke="none">
+                  <circle cx="24" cy="2.5" r="2.3"/><circle cx="2.5" cy="10" r="2"/><circle cx="45.5" cy="10" r="2"/>
+                </g>
+              </svg>
+              {storeSettings.storeName}
+            </Link>
+            <div className="hidden lg:flex shop-links">
+              <NavigationLight />
+              {navItems.map((item) => (
+                <Link key={item.href} href={item.href}
+                  aria-current={pathname === item.href || pathname.startsWith(item.href + '/') ? 'page' : undefined}>
+                  {item.name}
                 </Link>
-              ) : (
-                <Link
-                  href="/auth/login?callbackUrl=/account"
-                  className="p-2 text-gray-300 hover:text-gold transition-colors"
-                  title="Login"
-                >
-                  <User className="w-5 h-5" />
-                </Link>
-              )}
-
-              <Link
-                href="/wishlist"
-                className="relative p-2 text-gray-300 hover:text-gold transition-colors"
-              >
-                <Heart className="w-5 h-5" />
-                {safeWishlistTotalItems > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-gold text-black text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
-                    {safeWishlistTotalItems}
-                  </span>
-                )}
-              </Link>
-
-              <button
-                onClick={openCart}
-                className="relative p-2 text-gray-300 hover:text-gold transition-colors"
-                aria-label="Shopping Cart"
-              >
-                <ShoppingBag className="w-5 h-5" />
-                {safeTotalItems > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-gold text-black text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
-                    {safeTotalItems}
-                  </span>
-                )}
-              </button>
-
-              <div className="flex items-center min-w-[70px] justify-end">
-                {status === 'unauthenticated' && (
-                  <Link href="/auth/login">
-                    <Button variant="gold" size="sm">
-                      Login
-                    </Button>
-                  </Link>
-                )}
-              </div>
+              ))}
             </div>
-
-            {/* Mobile menu button */}
-            <div className="flex lg:hidden items-center space-x-1.5 sm:space-x-3">
-              <Link
-                href="/wishlist"
-                className="relative p-1.5 sm:p-2 text-gray-300 hover:text-gold"
-                title="Wishlist"
-              >
-                <Heart className="w-5 h-5" />
-                {safeWishlistTotalItems > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 bg-gold text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
-                    {safeWishlistTotalItems}
-                  </span>
-                )}
-              </Link>
-
-              <button
-                onClick={openCart}
-                className="relative p-1.5 sm:p-2 text-gray-300 hover:text-gold"
-                aria-label="Shopping Cart"
-              >
-                <ShoppingBag className="w-5 h-5" />
-                {safeTotalItems > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 bg-gold text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
-                    {safeTotalItems}
-                  </span>
-                )}
+            <div className="shop-tools">
+              <button type="button" ref={searchToggle} aria-label="Search products" aria-expanded={searchOpen}
+                onClick={() => { setSearchOpen(!searchOpen); setMobileMenuOpen(false) }}>
+                {searchOpen ? <X /> : <Search />}
               </button>
-
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-1.5 sm:p-2 text-gray-300 hover:text-gold"
-                aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-              >
-                {mobileMenuOpen ? (
-                  <X className="w-5 h-5 sm:w-6 sm:h-6" />
-                ) : (
-                  <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
-                )}
+              <Link href={user ? '/account' : '/auth/login?callbackUrl=/account'} className="hidden lg:grid" aria-label={user ? 'My account' : 'Log in'}>
+                <User />
+              </Link>
+              <Link href="/wishlist" aria-label={'Wishlist, ' + safeWishlistTotalItems + ' items'} className="hidden sm:grid">
+                <Heart />
+                {safeWishlistTotalItems > 0 && <span>{safeWishlistTotalItems}</span>}
+              </Link>
+              <button type="button" onClick={openCart} aria-label={'Shopping cart, ' + safeTotalItems + ' items'}>
+                <ShoppingBag />
+                <span>{safeTotalItems}</span>
+              </button>
+              <button className="lg:hidden" type="button" aria-expanded={mobileMenuOpen}
+                onClick={() => { setMobileMenuOpen(!mobileMenuOpen); setSearchOpen(false) }}
+                aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}>
+                {mobileMenuOpen ? <X /> : <Menu />}
               </button>
             </div>
           </div>
-
-          {/* Header Search Bar (only visible on the Home page) */}
-          {pathname === '/' && (
-            <div className="pb-3 sm:pb-4 relative max-w-xl mx-auto w-full" ref={searchBoxRef}>
+          {searchOpen && (
+            <div className="shop-search" ref={searchBoxRef} onKeyDown={(event) => {
+              if (event.key === 'Escape') {
+                setSearchOpen(false)
+                searchToggle.current?.focus()
+              }
+            }}>
               <form
                 onSubmit={(e) => {
                   e.preventDefault()
@@ -347,16 +227,17 @@ export default function Header() {
               >
                 <input
                   type="text"
+                  autoFocus
+                  aria-label="Product or brand name"
                   inputMode="search"
                   value={searchQuery}
                   onFocus={() => setShowSuggestions(true)}
                   onChange={(e) => {
                     setSearchQuery(e.target.value)
-                    setActiveSuggestion(-1)
                     setShowSuggestions(true)
                   }}
-                  placeholder="Search products..."
-                  className="w-full h-9 sm:h-10 pl-4 pr-14 bg-black/50 border border-white/10 rounded-full focus:outline-none focus:border-gold transition-colors text-xs sm:text-sm text-white placeholder-gray-400"
+                  placeholder="Search products and brands"
+                  className="w-full h-12 pl-4 pr-14 bg-black/50 border border-white/10 rounded-full focus:outline-none focus:border-gold transition-colors text-xs sm:text-sm text-white placeholder-gray-400"
                 />
                 {searchQuery && (
                   <button
@@ -384,15 +265,15 @@ export default function Header() {
               {showSuggestions && suggestions.length > 0 && (
                 <div className="absolute left-0 right-0 top-[calc(100%-0.25rem)] overflow-hidden rounded-2xl border border-white/10 bg-black/95 backdrop-blur-xl z-50 shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
                   <div className="max-h-[300px] overflow-y-auto p-2">
-                    {suggestions.map((suggestion, index) => (
+                    {suggestions.map((suggestion) => (
                       <button
                         key={suggestion.slug}
                         type="button"
-                        onMouseEnter={() => setActiveSuggestion(index)}
                         onClick={() => {
                           setSearchQuery('')
                           setShowSuggestions(false)
                           setMobileMenuOpen(false)
+                          setSearchOpen(false)
                           router.push(`/products/${suggestion.slug}`)
                         }}
                         className="flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left transition-colors text-gray-200 hover:bg-white/[0.04]"
@@ -400,7 +281,7 @@ export default function Header() {
                         <span className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black/40">
                           <Image
                             src={getOptimizedImageUrl(suggestion.image)}
-                            alt={suggestion.name}
+                            alt=""
                             fill
                             className="object-cover opacity-95"
                             sizes="40px"
@@ -507,13 +388,6 @@ export default function Header() {
           )}
         </AnimatePresence>
 
-        {/* Scroll-linked Liquid Champagne Hairline */}
-        {!pathname?.startsWith('/admin') && (
-          <motion.div
-            style={{ scaleX: smoothScrollProgress, transformOrigin: 'left center' }}
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] bg-[linear-gradient(90deg,#b38728_0%,#f8e9ae_50%,#f2c6c2_100%)] opacity-85"
-          />
-        )}
       </header>
     </>
   )

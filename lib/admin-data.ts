@@ -132,6 +132,7 @@ export type AdminSubscriber = {
 
 export type AdminReview = {
   id: string
+  demo?: boolean
   product: string
   customer: string
   rating: number

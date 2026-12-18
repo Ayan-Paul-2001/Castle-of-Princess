@@ -129,7 +129,7 @@ orderSchema.index({ user: 1 })
 orderSchema.index({ status: 1 })
 orderSchema.index({ createdAt: -1 })
 
-orderSchema.pre('save', async function (next) {
+orderSchema.pre('save', async function () {
   if (this.isNew) {
     const date = new Date()
     const year = date.getFullYear()
@@ -137,7 +137,6 @@ orderSchema.pre('save', async function (next) {
     const count = await mongoose.model('Order').countDocuments()
     this.orderNumber = `CP${year}${month}${String(count + 1).padStart(4, '0')}`
   }
-  next()
 })
 
 if (mongoose.models.Order) {

@@ -137,6 +137,7 @@ export function mapAdminToMock(prod: AdminProduct): MockProduct {
     name: prod.name,
     slug: prod.slug,
     image: imageUrl,
+    size: prod.variants?.length === 1 && prod.variants[0].name === 'Size' ? prod.variants[0].value : undefined,
     images: finalImages,
     price: prod.price,
     salePrice: prod.salePrice || undefined,
@@ -179,6 +180,15 @@ export function getAdminProducts(): AdminProduct[] {
         products = adminProducts
       }
     }
+  }
+
+  // Upgrade only a complete copy of the original demo assortment. Keep saved edits
+  // and leave custom catalogs and the remote database alone.
+  const original = adminProducts.slice(0, products.length)
+  if ([20, 32].includes(products.length) && original.every((seed) =>
+    products.some((item) => item.id === seed.id && item.slug === seed.slug && item.sku === seed.sku)
+  )) {
+    products = [...products, ...adminProducts.slice(original.length)]
   }
 
   const reviews = getAdminReviews()
@@ -492,6 +502,15 @@ export function savePromoPopupConfig(config: PromoPopupConfig): PromoPopupConfig
 
 const REVIEWS_KEY = 'cop_reviews'
 
+const originalReviews = adminReviews.filter((review) => !review.demo)
+const extraReviews = adminReviews.filter((review) => review.demo)
+
+export function isDemoReview(review: AdminReview) {
+  return review.demo || originalReviews.some((seed) =>
+    seed.id === review.id && seed.product === review.product && seed.customer === review.customer
+  )
+}
+
 export function getAdminReviews(): AdminReview[] {
   if (_cachedAdminReviews) return _cachedAdminReviews
 
@@ -507,9 +526,13 @@ export function getAdminReviews(): AdminReview[] {
   }
 
   try {
-    const parsed = JSON.parse(stored)
-    _cachedAdminReviews = parsed
-    return parsed
+    const parsed: AdminReview[] = JSON.parse(stored)
+    // Keep custom reviews, replies and moderation decisions when loading a previous demo.
+    const previousDemo = !parsed.some((item) => item.demo) && originalReviews.every((seed) =>
+      parsed.some((item) => item.id === seed.id && item.product === seed.product)
+    )
+    _cachedAdminReviews = previousDemo ? [...parsed, ...extraReviews] : parsed
+    return _cachedAdminReviews
   } catch (e) {
     return adminReviews
   }
@@ -567,13 +590,7 @@ export function getAdminCategories(): AdminCategory[] {
     }
   }
 
-  const storedProds = typeof window !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null
-  let products: AdminProduct[] = []
-  if (storedProds) {
-    try { products = JSON.parse(storedProds) } catch (e) { products = adminProducts }
-  } else {
-    products = adminProducts
-  }
+  const products = getAdminProducts()
 
   const result = categories.map((cat) => {
     const count = products.filter((p) => {
@@ -632,7 +649,9 @@ export function getAdminBrands(): string[] {
     return DEFAULT_BRANDS
   }
   try {
-    return JSON.parse(stored)
+    const saved: string[] = JSON.parse(stored)
+    const brands = getAdminProducts().map((item) => item.brand)
+    return Array.from(new Set([...saved, ...brands.filter(Boolean)]))
   } catch (e) {
     return DEFAULT_BRANDS
   }

@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useMemo, useState } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
-import { Search, SlidersHorizontal, ChevronDown, Sparkles } from 'lucide-react'
+import { Search, SlidersHorizontal, ChevronDown, Sparkles, X } from 'lucide-react'
 import ProductCard from '@/components/products/product-card'
 import { Button } from '@/components/ui/button'
 import { mockProducts, type MockProduct } from '@/lib/products-mock'
@@ -355,23 +355,23 @@ function ProductsPageInner() {
   }, [sortBy])
 
   return (
-    <div className="min-h-screen py-6 sm:py-12 px-4 silk-overlay overflow-x-clip">
+    <div className="min-h-screen py-6 sm:py-12 px-4 bg-[var(--espresso)] overflow-x-clip">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-6 sm:mb-10">
-          <span className="inline-flex items-center gap-2 font-cinzel text-[10px] sm:text-xs uppercase tracking-[0.28em] text-gold/90 mb-2">
+          <span className="inline-flex items-center gap-2 font-medium text-[10px] sm:text-xs uppercase tracking-[0.28em] text-gold/90 mb-2">
             <span className="h-px w-4 bg-gold/50" />
-            Seoul Curated Shop
+            Korean Skincare
             <span className="h-px w-4 bg-gold/50" />
           </span>
-          <h1 className="font-playfair text-2xl sm:text-4xl md:text-5xl font-bold text-gradient-gold mb-2 sm:mb-3">
+          <h1 className="font-cormorant text-4xl sm:text-5xl md:text-6xl font-medium text-[var(--cream)] mb-2 sm:mb-3">
             {activeCategoryTitle
               ? `${activeCategoryTitle} Collection`
               : activeBrandTitle
                 ? `${activeBrandTitle} Collection`
                 : 'Our Products'}
           </h1>
-          <p className="font-lora text-xs sm:text-base text-gray-400 max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-stone-300 max-w-2xl mx-auto">
             {activeCategoryTitle
               ? `Browsing products from the ${activeCategoryTitle} category.`
               : activeBrandTitle
@@ -411,7 +411,7 @@ function ProductsPageInner() {
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search products..."
+                aria-label="Search products" placeholder="Search products..."
                 className="w-full h-10 sm:h-12 pl-10 sm:pl-12 pr-4 text-xs sm:text-sm bg-black/50 border border-white/10 rounded-full text-white placeholder-gray-400 focus:outline-none focus:border-gold transition-colors"
               />
             </div>
@@ -419,6 +419,7 @@ function ProductsPageInner() {
             <div className="flex gap-2.5 sm:gap-4">
               <Button
                 variant="outline"
+                aria-expanded={showFilters}
                 onClick={() => setShowFilters(!showFilters)}
                 className="md:hidden h-10 px-3.5 text-xs shrink-0"
               >
@@ -489,6 +490,7 @@ function ProductsPageInner() {
             initial={false}
             animate={{ height: showFilters ? 'auto' : 0, opacity: showFilters ? 1 : 0 }}
             className="overflow-hidden md:hidden"
+            style={{ visibility: showFilters ? 'visible' : 'hidden' }}
           >
             <div className="pt-6 grid grid-cols-1 gap-6">
               <FilterSection
@@ -620,31 +622,9 @@ function ProductsPageInner() {
 
           {/* Products Grid */}
           <div className="lg:col-span-3">
-            {activeCategoryTitle && (
-              <div className="mb-6 flex flex-wrap items-center gap-3">
-                <span className="glass rounded-full px-4 py-2 text-xs uppercase tracking-[0.28em] text-gold">
-                  Active Category
-                </span>
-                <span className="rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-sm text-white">
-                  {activeCategoryTitle}
-                </span>
-              </div>
-            )}
-
-            {activeBrandTitle && (
-              <div className="mb-6 flex flex-wrap items-center gap-3">
-                <span className="glass rounded-full px-4 py-2 text-xs uppercase tracking-[0.28em] text-gold">
-                  Active Brand
-                </span>
-                <span className="rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-sm text-white">
-                  {activeBrandTitle}
-                </span>
-              </div>
-            )}
-
             <div className="mb-4 sm:mb-6 flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-400">
-              <span className="glass rounded-full px-3 py-1 sm:px-4 sm:py-1.5 text-gold">
-                {filteredProducts.length} Products Found
+              <span role="status" className="text-stone-300">
+                {filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'}
               </span>
               {search && (
                 <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 sm:px-4 sm:py-1.5">
@@ -661,11 +641,20 @@ function ProductsPageInner() {
                   On Sale
                 </span>
               )}
-              {activeBrandTitle && (
-                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 sm:px-4 sm:py-1.5">
-                  Brand: {activeBrandTitle}
-                </span>
-              )}
+              {selectedCategories.map((category) => (
+                <button key={category} onClick={() => toggleCategory(category)}
+                  aria-label={'Remove category ' + categoryLabels[category]}
+                  className="inline-flex items-center gap-2 min-h-11 rounded-full border border-white/20 px-4 text-stone-200 hover:border-gold">
+                  {categoryLabels[category]} <X size={15} />
+                </button>
+              ))}
+              {selectedBrands.map((brand) => (
+                <button key={brand} onClick={() => toggleBrand(brand)}
+                  aria-label={'Remove brand ' + brand}
+                  className="inline-flex items-center gap-2 min-h-11 rounded-full border border-white/20 px-4 text-stone-200 hover:border-gold">
+                  {brand} <X size={15} />
+                </button>
+              ))}
             </div>
 
             <div className="grid grid-cols-2 gap-2.5 sm:gap-6 xl:grid-cols-3">

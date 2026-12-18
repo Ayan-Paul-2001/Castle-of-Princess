@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useState, FormEvent } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, ChevronLeft, ChevronRight, Search, X, ShieldCheck, Sparkles, Truck, Award } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { ArrowRight, Search, X, Sparkles } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { buttonVariants } from '@/components/ui/button'
 import SectionReveal from '@/components/ui/section-reveal'
@@ -12,63 +12,12 @@ import ProductCard from '@/components/products/product-card'
 import CmsRichText from '@/components/cms/cms-rich-text'
 import { stripCmsHtml } from '@/lib/cms/rich-text'
 import { useCmsPage } from '@/lib/cms/use-cms-page'
-import { getMockProducts, getAdminCategories } from '@/lib/products-store'
+import { defaultCmsPages } from '@/lib/cms/default-pages'
+import { getAdminReviews, type AdminReview, getMockProducts, getAdminCategories } from '@/lib/products-store'
 
-const defaultHeroSlides = [
-  {
-    eyebrow: 'Luxury K-Beauty',
-    title: 'Glossy Rituals For Radiant Skin',
-    description:
-      'Discover premium Korean skincare and cosmetics curated for modern beauty lovers in Bangladesh.',
-    accent: 'Exclusive launches, bestsellers, and silky formulas in one destination.',
-    image: '/hero-1.webp',
-    primaryHref: '/products',
-    primaryLabel: 'Shop The Collection',
-    secondaryHref: '/products?featured=true',
-    secondaryLabel: 'View Featured',
-  },
-  {
-    eyebrow: 'Glass Skin Edit',
-    title: 'Hydration That Looks Like Light',
-    description:
-      'Build a glow-first routine with essences, toners, and serums from iconic Korean skincare brands.',
-    accent: 'Shop glossy textures and barrier-loving formulas for luminous skin.',
-    image:
-      'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=75',
-    primaryHref: '/products?concern=glass-skin',
-    primaryLabel: 'Shop Glass Skin',
-    secondaryHref: '/products?category=serum-essence',
-    secondaryLabel: 'Explore Serums',
-  },
-  {
-    eyebrow: 'Flash Beauty Drop',
-    title: 'New Season. New Princess Energy.',
-    description:
-      'Elevate your beauty shelf with trending Korean skincare, makeup, and limited-time luxury offers.',
-    accent: 'Designed for soft glam mornings, silky nights, and premium gifting.',
-    image:
-      'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1200&q=75',
-    primaryHref: '/products?onSale=true',
-    primaryLabel: 'Shop Offers',
-    secondaryHref: '/about',
-    secondaryLabel: 'Our Story',
-  },
-]
-
-const defaultHeroParticles = [
-  { left: '8%', top: '18%', delay: '0.2s' },
-  { left: '15%', top: '70%', delay: '1.1s' },
-  { left: '22%', top: '38%', delay: '0.7s' },
-  { left: '30%', top: '82%', delay: '1.8s' },
-  { left: '37%', top: '16%', delay: '0.4s' },
-  { left: '43%', top: '58%', delay: '1.4s' },
-  { left: '51%', top: '26%', delay: '0.9s' },
-  { left: '59%', top: '76%', delay: '1.6s' },
-  { left: '66%', top: '35%', delay: '0.6s' },
-  { left: '74%', top: '63%', delay: '1.3s' },
-  { left: '82%', top: '22%', delay: '0.5s' },
-  { left: '89%', top: '48%', delay: '1.9s' },
-]
+import CollectionHero from '@/components/home/collection-hero'
+import { resolveHero } from '@/lib/cms/legacy-hero'
+import defaultHeroSlides from '@/lib/cms/hero-slides.json'
 
 const defaultFeaturedCategories = [
   {
@@ -380,38 +329,7 @@ const defaultFeaturedBrands = [
   'Torriden',
 ]
 
-const defaultCustomerReviews = [
-  {
-    name: 'Nusrat Jahan',
-    location: 'Dhaka',
-    rating: 5,
-    image:
-      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop&auto=format',
-    title: 'The products feel genuinely premium',
-    review:
-      'My order arrived beautifully packed and every product felt authentic. The COSRX essence completely changed my skin texture within weeks.',
-  },
-  {
-    name: 'Farzana Ahmed',
-    location: 'Chattogram',
-    rating: 5,
-    image:
-      'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&auto=format',
-    title: 'Luxury shopping experience',
-    review:
-      'The website looks elegant and the skincare selection is amazing. I loved how easy it was to find products for sensitive skin.',
-  },
-  {
-    name: 'Sadia Rahman',
-    location: 'Sylhet',
-    rating: 5,
-    image:
-      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&h=300&fit=crop&auto=format',
-    title: 'Best K-beauty store I have tried',
-    review:
-      'I ordered toner, cleanser, and sunscreen. Everything was original, delivery was smooth, and my skin has never looked this fresh.',
-  },
-]
+const defaultReviews = defaultCmsPages.home.sections.find((section) => section.type === 'home.reviews')?.data
 
 const defaultLandingBeautyShots = [
   {
@@ -432,7 +350,7 @@ const defaultLandingBeautyShots = [
 ]
 
 export default function Home() {
-  const [activeSlide, setActiveSlide] = useState(0)
+  const [expanded, setExpanded] = useState(false)
   const [newsletterEmail, setNewsletterEmail] = useState('')
   const [subscribing, setSubscribing] = useState(false)
   const [brandSettings, setBrandSettings] = useState({
@@ -445,7 +363,7 @@ export default function Home() {
   const getSectionData = (type: string) =>
     (page.sections.find((section) => section.type === type)?.data ?? {}) as any
 
-  const heroData = getSectionData('home.hero')
+  const heroData = resolveHero(getSectionData('home.hero'))
   const heroSlides = useMemo(() => {
     const fallbackImages = [
       '/categories/Face%20Mask.jpg',
@@ -480,9 +398,6 @@ export default function Home() {
 
     return normalized.length > 0 ? normalized : defaultHeroSlides
   }, [heroData.slides, brandSettings])
-  const heroParticles = (heroData.particles ?? defaultHeroParticles) as any[]
-  const heroAutoSlideMs = Number(heroData.autoSlideMs ?? 5000) || 5000
-
   const [categorySearchQuery, setCategorySearchQuery] = useState('')
   const [realCategories, setRealCategories] = useState<any[]>([])
 
@@ -494,7 +409,7 @@ export default function Home() {
       return rawFeaturedCategories
     }
 
-    const featuredAdmin = realCategories.filter((rc) => rc.featured)
+    const featuredAdmin = realCategories.filter((rc) => expanded || rc.featured)
     const cmsMap = new Map<string, any>()
     rawFeaturedCategories.forEach((item) => {
       cmsMap.set(item.slug.toLowerCase().trim(), item)
@@ -511,7 +426,7 @@ export default function Home() {
         description: cmsCat?.description || `Explore our premium selection of ${rc.name.toLowerCase()} products.`,
       }
     })
-  }, [rawFeaturedCategories, realCategories])
+  }, [rawFeaturedCategories, realCategories, expanded])
 
   const filteredCategories = useMemo(() => {
     if (!categorySearchQuery.trim()) return featuredCategories
@@ -528,11 +443,13 @@ export default function Home() {
   )?.data ?? {}) as any
   const landingBeautyShots = (bestSellingData.beautyShots ?? defaultLandingBeautyShots) as any[]
 
-  const [realProducts, setRealProducts] = useState<any[]>([])
+  const [realProducts, setRealProducts] = useState<ReturnType<typeof getMockProducts>>([])
+  const [demoReviews, setDemoReviews] = useState<AdminReview[]>([])
 
   useEffect(() => {
     const loadLocalData = () => {
       setRealProducts(getMockProducts())
+      setDemoReviews(getAdminReviews().filter((r) => r.demo && r.status === 'approved'))
       setRealCategories(getAdminCategories())
       const savedBrand = localStorage.getItem('cop_brand_settings')
       if (savedBrand) {
@@ -551,6 +468,11 @@ export default function Home() {
       window.removeEventListener('cop:syncComplete', loadLocalData)
     }
   }, [])
+
+  const newArrivals = useMemo(() => realProducts
+    .filter((product) => product.featured && product.stock > 0)
+    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt) || b.id.localeCompare(a.id, undefined, { numeric: true }))
+    .slice(0, 4), [realProducts])
 
   const bestSellingProducts = useMemo(() => {
     const raw = (bestSellingData.products ?? defaultBestSellingProducts) as any[]
@@ -598,7 +520,10 @@ export default function Home() {
   const galleryImages = (galleryData.items ?? defaultGalleryImages) as any[]
 
   const brandsData = getSectionData('home.brands')
-  const featuredBrands = (brandsData.brands ?? defaultFeaturedBrands) as any[]
+  const featuredBrands = Array.from(new Set([
+    ...(brandsData.brands ?? defaultFeaturedBrands),
+    ...newArrivals.map((p) => p.brand).filter(Boolean),
+  ]))
 
   const concernsData = getSectionData('home.concerns')
   const concerns = (concernsData.items ??
@@ -612,7 +537,17 @@ export default function Home() {
     ]) as any[]
 
   const reviewsData = getSectionData('home.reviews')
-  const customerReviews = (reviewsData.items ?? defaultCustomerReviews) as any[]
+  const useDemoReviews = !reviewsData.items || JSON.stringify(reviewsData.items) === JSON.stringify(defaultReviews.items)
+  const customerReviews = useDemoReviews
+    ? demoReviews.flatMap((review) => {
+        const product = realProducts.find((item) => item.name === review.product)
+        if (!product || !product.featured) return []
+        return [{
+          name: review.customer, rating: review.rating, image: product.image,
+          title: review.title, review: review.comment, slug: product.slug, product: product.name,
+        }]
+      }).slice(0, 3)
+    : reviewsData.items
 
   const newsletterData = getSectionData('home.newsletter')
   const newsletterImages = (newsletterData.images ?? landingBeautyShots.slice(0, 2)) as any[]
@@ -623,34 +558,6 @@ export default function Home() {
       (item) => typeof item?.image === 'string' && item.image.trim().length > 0
     )
   }, [galleryImages])
-
-  useEffect(() => {
-    setActiveSlide((current) => {
-      if (heroSlides.length === 0) return 0
-      return Math.min(current, heroSlides.length - 1)
-    })
-  }, [heroSlides.length])
-
-  useEffect(() => {
-    if (heroSlides.length < 2) return
-    const interval = window.setInterval(() => {
-      setActiveSlide((current) => (current + 1) % heroSlides.length)
-    }, heroAutoSlideMs)
-
-    return () => window.clearInterval(interval)
-  }, [heroSlides.length, heroAutoSlideMs])
-
-  const currentSlide = heroSlides[activeSlide] ?? heroSlides[0] ?? defaultHeroSlides[0]
-
-  const goToPreviousSlide = () => {
-    setActiveSlide((current) =>
-      current === 0 ? heroSlides.length - 1 : current - 1
-    )
-  }
-
-  const goToNextSlide = () => {
-    setActiveSlide((current) => (current + 1) % heroSlides.length)
-  }
 
   const handleNewsletterSubmit = async (e: FormEvent) => {
     e.preventDefault()
@@ -701,439 +608,59 @@ export default function Home() {
   }, [page.sections])
 
   return (
-    <main className="min-h-screen overflow-x-clip">
+    <main className="store-home min-h-screen overflow-x-clip">
       {orderedSections.map((section) => {
         if (!section.enabled) return null
 
         switch (section.type) {
           case 'home.hero':
-            return (
-              <div key={section.id}>
-                <section className="relative min-h-[76svh] sm:min-h-[90svh] overflow-hidden">
-                  {/* Cinematic Crossfade + Subtle Ken Burns Background */}
-                  <AnimatePresence mode="sync" initial={false}>
-                    <motion.div
-                      key={`${currentSlide.image}-${activeSlide}`}
-                      initial={{ opacity: 0, scale: 1.07 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 1.02 }}
-                      transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0"
-                    >
-                      <Image
-                        src={currentSlide.image}
-                        alt={stripCmsHtml(currentSlide.title) || 'Hero banner'}
-                        fill
-                        priority
-                        fetchPriority="high"
-                        sizes="100vw"
-                        className="object-cover"
-                      />
-                    </motion.div>
-                  </AnimatePresence>
-
-                  <div className="absolute inset-0 bg-[#07070a]/50" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#07070a]/95 via-[#07070a]/72 to-[#07070a]/25" />
-                  <div className="absolute inset-0 bg-gradient-to-b from-[#07070a]/30 via-transparent to-[#07070a]" />
-                  <div className="absolute inset-0 silk-overlay" />
-
-                  {/* Ambient Champagne Aura Glow */}
-                  <motion.div
-                    key={`hero-aura-${activeSlide}`}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-                    className="pointer-events-none absolute -left-24 top-1/4 h-72 w-72 sm:h-[420px] sm:w-[420px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.16),transparent_70%)] blur-2xl"
-                  />
-
-                  {/* Floating particles */}
-                  <div className="absolute inset-0 hidden overflow-hidden sm:block">
-                    {heroParticles.map((particle, i) => (
-                      <div
-                        key={i}
-                        className="absolute w-1.5 h-1.5 bg-gold-light/25 rounded-full animate-pulse"
-                        style={{
-                          left: particle.left,
-                          top: particle.top,
-                          animationDelay: particle.delay,
-                        }}
-                      />
-                    ))}
-                  </div>
-
-                  <div className="relative z-10 flex min-h-[76svh] sm:min-h-[90svh] items-center px-4 pt-10 pb-8 sm:pt-16 sm:pb-14 lg:pt-20">
-                    <div className="mx-auto grid w-full max-w-7xl gap-6 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_290px] lg:items-end">
-                      <AnimatePresence mode="wait">
-                        <motion.div
-                          key={activeSlide}
-                          initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
-                          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                          exit={{ opacity: 0, y: -12, filter: 'blur(3px)' }}
-                          transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                          className="max-w-4xl text-center sm:text-left"
-                        >
-                          <motion.div
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
-                            className="mb-3 sm:mb-5"
-                          >
-                            <span className="luxury-pill px-3.5 py-1 text-[10px] font-cinzel uppercase tracking-[0.26em] text-gold-light sm:px-5 sm:py-1.5 sm:text-[11px] sm:tracking-[0.32em]">
-                              <Sparkles className="h-3 w-3 text-gold shrink-0" />
-                              <CmsRichText content={currentSlide.eyebrow} as="span" />
-                            </span>
-                          </motion.div>
-
-                          <h1 className="font-playfair text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-pearl sm:text-5xl md:text-6xl xl:text-[4.6rem]">
-                            Castle of Princess
-                          </h1>
-
-                          <motion.h2
-                            initial={{ opacity: 0, y: 12 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.09, ease: [0.22, 1, 0.36, 1] }}
-                            className="mt-2 sm:mt-3.5 max-w-3xl font-cormorant italic text-xl font-semibold leading-snug text-gradient-gold sm:text-4xl md:text-[3.1rem]"
-                          >
-                            <CmsRichText content={currentSlide.title} as="span" />
-                          </motion.h2>
-
-                          <motion.div
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                          >
-                            <CmsRichText
-                              content={currentSlide.description}
-                              as="div"
-                              className="mx-auto mt-2.5 max-w-xl text-xs font-light leading-relaxed text-pearl/80 sm:mx-0 sm:mt-5 sm:text-base md:text-lg"
-                            />
-
-                            <CmsRichText
-                              content={currentSlide.accent}
-                              as="div"
-                              className="mx-auto mt-2 max-w-xl font-cinzel text-[9px] uppercase tracking-[0.22em] text-gold/85 sm:mx-0 sm:mt-3 sm:text-[11px] sm:tracking-[0.26em]"
-                            />
-                          </motion.div>
-
-                          <motion.div
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.48, delay: 0.19, ease: [0.22, 1, 0.36, 1] }}
-                            className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8 sm:justify-start sm:gap-3.5"
-                          >
-                            <Link
-                              href={currentSlide.primaryHref || '/products'}
-                              className={buttonVariants({
-                                variant: 'gold',
-                                className: 'h-9 px-4 text-xs sm:h-11 sm:px-7 sm:text-sm md:h-12 md:px-8',
-                              })}
-                            >
-                              {currentSlide.primaryLabel || 'Shop Collection'}
-                              <ArrowRight className="ml-1.5 h-3.5 w-3.5 sm:ml-2 sm:h-4 sm:w-4 shrink-0" />
-                            </Link>
-                            <Link
-                              href={currentSlide.secondaryHref || '/products?featured=true'}
-                              className={buttonVariants({
-                                variant: 'outline',
-                                className: 'h-9 px-4 text-xs sm:h-11 sm:px-7 sm:text-sm md:h-12 md:px-8',
-                              })}
-                            >
-                              {currentSlide.secondaryLabel || 'View Featured'}
-                            </Link>
-                          </motion.div>
-
-                          {/* Subtle Editorial Metrics */}
-                          <div className="mt-5 sm:mt-8 flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2 border-t border-white/10 pt-4 text-[10px] sm:text-xs text-pearl/70">
-                            <span className="tabular-price"><strong className="font-playfair text-sm sm:text-base text-gold-light">9+</strong> Iconic Seoul Brands</span>
-                            <span className="text-gold/40">✦</span>
-                            <span className="tabular-price"><strong className="font-playfair text-sm sm:text-base text-gold-light">4.9★</strong> Verified Love</span>
-                            <span className="hidden sm:inline text-gold/40">✦</span>
-                            <span className="hidden sm:inline"><strong className="font-playfair text-sm sm:text-base text-gold-light">100%</strong> Authentic Seal</span>
-                          </div>
-                        </motion.div>
-                      </AnimatePresence>
-
-                      <div className="flex flex-col items-center gap-3 sm:gap-5 lg:items-end">
-                        <div className="luxury-card hidden w-full max-w-[290px] rounded-[1.75rem] p-4 lg:block">
-                          <div className="flex items-center justify-between">
-                            <p className="font-cinzel text-[10px] uppercase tracking-[0.3em] text-gold/90">
-                              Editorial Editions
-                            </p>
-                            <span className="tabular-price font-cinzel text-[10px] text-gold/70">
-                              0{activeSlide + 1} / 0{heroSlides.length}
-                            </span>
-                          </div>
-                          <div className="mt-3 space-y-2.5">
-                            {heroSlides.map((slide: any, index: number) => {
-                              const isSlideActive = activeSlide === index
-                              return (
-                                <button
-                                  key={`${stripCmsHtml(slide.title)}-${index}`}
-                                  type="button"
-                                  onClick={() => setActiveSlide(index)}
-                                  className={`relative w-full overflow-hidden rounded-2xl border px-3 py-3 text-left transition-all duration-300 ${
-                                    isSlideActive
-                                      ? 'border-gold/55 bg-gold/[0.09] shadow-[0_0_26px_rgba(212,175,55,0.18)]'
-                                      : 'border-white/10 bg-black/25 hover:border-white/25 hover:bg-white/[0.06]'
-                                  }`}
-                                >
-                                  <div className="flex items-start gap-3">
-                                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-black/40">
-                                      <Image
-                                        src={slide.image}
-                                        alt={stripCmsHtml(slide.title) || 'Slide preview'}
-                                        fill
-                                        className="object-cover"
-                                        sizes="48px"
-                                      />
-                                    </div>
-                                    <div className="min-w-0">
-                                      <p className="font-cinzel text-[9px] uppercase tracking-[0.22em] text-gold/80 line-clamp-1">
-                                        {stripCmsHtml(slide.eyebrow)}
-                                      </p>
-                                      <p className="mt-1 line-clamp-2 font-playfair text-sm text-pearl leading-snug">
-                                        {stripCmsHtml(slide.title)}
-                                      </p>
-                                    </div>
-                                  </div>
-                                  {isSlideActive && (
-                                    <motion.div
-                                      key={`slide-progress-${activeSlide}`}
-                                      initial={{ scaleX: 0 }}
-                                      animate={{ scaleX: 1 }}
-                                      transition={{ duration: heroAutoSlideMs / 1000, ease: 'linear' }}
-                                      style={{ transformOrigin: 'left center' }}
-                                      className="absolute inset-x-0 bottom-0 h-[2px] bg-[linear-gradient(90deg,#c99c28,#f8e9ae,#f2c6c2)]"
-                                    />
-                                  )}
-                                </button>
-                              )
-                            })}
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-2.5 sm:gap-3">
-                          <button
-                            type="button"
-                            onClick={goToPreviousSlide}
-                            className="glass flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full text-pearl transition hover:border-gold/45 hover:text-gold-light active:scale-95"
-                            aria-label="Previous banner"
-                          >
-                            <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
-                          </button>
-                          <div className="flex items-center gap-1.5 sm:gap-2">
-                            {heroSlides.map((slide: any, index: number) => {
-                              const isDotActive = activeSlide === index
-                              return (
-                                <button
-                                  key={`${stripCmsHtml(slide.title)}-${index}`}
-                                  type="button"
-                                  onClick={() => setActiveSlide(index)}
-                                  className={`relative h-1.5 overflow-hidden rounded-full transition-all duration-300 ${
-                                    isDotActive ? 'w-8 sm:w-11 bg-white/20' : 'w-2 bg-white/30 hover:bg-white/50'
-                                  }`}
-                                  aria-label={`Go to banner ${index + 1}`}
-                                >
-                                  {isDotActive && (
-                                    <motion.span
-                                      key={`dot-fill-${activeSlide}`}
-                                      initial={{ scaleX: 0 }}
-                                      animate={{ scaleX: 1 }}
-                                      transition={{ duration: heroAutoSlideMs / 1000, ease: 'linear' }}
-                                      style={{ transformOrigin: 'left center' }}
-                                      className="absolute inset-0 rounded-full bg-[linear-gradient(90deg,#d4af37,#f8e9ae)]"
-                                    />
-                                  )}
-                                </button>
-                              )
-                            })}
-                          </div>
-                          <button
-                            type="button"
-                            onClick={goToNextSlide}
-                            className="glass flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full text-pearl transition hover:border-gold/45 hover:text-gold-light active:scale-95"
-                            aria-label="Next banner"
-                          >
-                            <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-
-                {/* Signature Atelier Values Strip */}
-                <div className="relative border-y border-gold/15 bg-white/[0.02] backdrop-blur-md">
-                  <div className="mx-auto max-w-7xl px-4 py-3.5 sm:py-4">
-                    <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-                      {[
-                        { icon: ShieldCheck, title: 'Direct Seoul Imports', sub: '100% Authentic Seal' },
-                        { icon: Sparkles, title: 'Glass-Skin Formulas', sub: 'Barrier-First K-Beauty' },
-                        { icon: Truck, title: 'Express BD Delivery', sub: 'Free Over ৳2,000' },
-                        { icon: Award, title: 'Curated Luxury', sub: 'Gift-Ready Unboxing' },
-                      ].map((pillar) => (
-                        <div key={pillar.title} className="flex items-center gap-2.5 sm:gap-3">
-                          <span className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border border-gold/25 bg-gold/10 text-gold">
-                            <pillar.icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                          </span>
-                          <div className="min-w-0">
-                            <p className="truncate font-playfair text-xs sm:text-sm font-semibold text-pearl">
-                              {pillar.title}
-                            </p>
-                            <p className="truncate font-cinzel text-[8px] sm:text-[9px] uppercase tracking-[0.18em] text-gold/75">
-                              {pillar.sub}
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )
+            return <CollectionHero key={section.id} slides={heroSlides} autoSlideMs={heroData.autoSlideMs} />
           case 'home.categories':
             return (
-              <SectionReveal key={section.id}>
-                <section className="px-4 py-8 sm:py-16 lg:py-20">
-                <div className="mx-auto max-w-7xl">
-                  <div className="mb-5 sm:mb-10 text-center">
-                    <span className="inline-flex items-center gap-2.5 font-cinzel text-[10px] sm:text-xs uppercase tracking-[0.28em] text-gold/90">
-                      <span className="h-px w-5 bg-gold/50" />
-                      <CmsRichText content={categoriesData.eyebrow} fallback="Categories" as="span" />
-                      <span className="h-px w-5 bg-gold/50" />
-                    </span>
-                    <h2 className="mt-2 sm:mt-3 font-playfair text-2xl sm:text-4xl md:text-5xl font-bold text-pearl">
-                      <CmsRichText content={categoriesData.title} fallback="Explore The Beauty Wardrobe" as="span" />
-                    </h2>
-                    <CmsRichText
-                      content={categoriesData.description}
-                      as="div"
-                      className="mx-auto mt-1.5 sm:mt-3 max-w-2xl font-lora text-xs sm:text-base text-gray-400"
-                    />
-                  </div>
-
-                  {/* Search Bar */}
-                  <div className="mb-5 sm:mb-10 max-w-md sm:max-w-xl mx-auto relative group">
-                    <div className="glass flex items-center rounded-full border border-white/10 px-3.5 py-2 sm:px-5 sm:py-3 focus-within:border-gold/40 focus-within:shadow-[0_0_25px_rgba(212,175,55,0.18)] transition-all duration-300">
-                      <Search className="h-4 w-4 sm:h-5 sm:w-5 text-gold/70 shrink-0 ml-1" />
-                      <input
-                        type="text"
-                        placeholder="Search categories..."
-                        value={categorySearchQuery}
-                        onChange={(e) => setCategorySearchQuery(e.target.value)}
-                        className="w-full bg-transparent text-white placeholder-gray-400 focus:outline-none px-2 sm:px-4 text-xs sm:text-sm font-light text-center"
-                      />
-                      {categorySearchQuery && (
-                        <button
-                          type="button"
-                          onClick={() => setCategorySearchQuery('')}
-                          className="text-gray-400 hover:text-gold transition-colors mr-1"
-                        >
-                          <X className="h-4 w-4" />
-                        </button>
-                      )}
-                    </div>
-                  </div>
-
-                  {filteredCategories.length === 0 ? (
-                    <div className="text-center py-10 sm:py-14 glass rounded-2xl sm:rounded-[2rem] border border-white/5 max-w-lg mx-auto p-5 sm:p-8">
-                      <p className="text-gray-400 text-sm sm:text-base mb-4 font-light">
-                        No categories found matching &quot;{categorySearchQuery}&quot;
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setCategorySearchQuery('')}
-                        className={buttonVariants({ variant: 'outline', size: 'sm', className: 'border-gold/30 hover:border-gold hover:text-gold transition-colors' })}
-                      >
-                        Reset Search
+              <div key={section.id}>
+                <section className="category-shelf" id="categories">
+                  <div className="shop-width">
+                    <div className="shelf-heading">
+                      <h2><CmsRichText content={categoriesData.title === 'Shop By Category' ? 'Shop by Category' : categoriesData.title} fallback="Shop by Category" /></h2>
+                      <button type="button" aria-expanded={expanded} aria-controls="category-list" onClick={() => {
+                        setCategorySearchQuery('')
+                        setExpanded(!expanded)
+                      }}>
+                        {expanded ? <>Show less <X size={17} /></> : <>View all <ArrowRight size={18} /></>}
                       </button>
                     </div>
-                  ) : (
-                    <>
-                      {/* Desktop Grid View */}
-                      <div className="hidden sm:grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-                        {filteredCategories.map((category) => (
-                          <div key={category.slug} className="transition-all duration-300">
-                            <Link
-                              href={`/products?category=${category.slug}`}
-                              className="group block overflow-hidden rounded-[2rem] glass luxury-shadow"
-                            >
-                              <div className="relative aspect-[4/4.6] overflow-hidden">
-                                <Image
-                                  src={category.image}
-                                  alt={stripCmsHtml(category.name)}
-                                  fill
-                                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                                  sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                                  onError={(e) => {
-                                    const target = e.currentTarget as HTMLImageElement
-                                    if (target && !target.src.includes('Cleanser.jpg')) {
-                                      target.src = '/categories/Cleanser.jpg'
-                                    }
-                                  }}
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" />
-                                <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[linear-gradient(135deg,rgba(212,175,55,0.12),transparent_45%,rgba(255,255,255,0.08))]" />
-
-                                <div className="absolute inset-x-0 bottom-0 p-6">
-                                  <div className="glass inline-flex rounded-full px-3.5 py-1.5 text-[11px] uppercase tracking-[0.26em] text-gold">
-                                    Category
-                                  </div>
-                                  <h3 className="mt-3 font-playfair text-2xl lg:text-3xl font-semibold text-white">
-                                    <CmsRichText content={category.name} as="span" />
-                                  </h3>
-                                  <CmsRichText
-                                    content={category.description}
-                                    as="div"
-                                    className="mt-2 max-w-sm text-sm text-gray-300 line-clamp-2"
-                                  />
-                                  <div className="mt-4 inline-flex items-center text-xs font-medium uppercase tracking-[0.18em] text-gold">
-                                    Shop This Category
-                                    <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                                  </div>
-                                </div>
-                              </div>
-                            </Link>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Mobile Grid View */}
-                      <div className="grid grid-cols-3 gap-x-2.5 gap-y-4 sm:hidden">
-                        {filteredCategories.map((category) => (
-                          <div key={category.slug} className="transition-all duration-300">
-                            <Link
-                              href={`/products?category=${category.slug}`}
-                              className="group flex flex-col items-center"
-                            >
-                              <div className="relative w-full aspect-square overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition-all duration-300 group-hover:border-gold/40 luxury-shadow">
-                                <Image
-                                  src={category.image}
-                                  alt={stripCmsHtml(category.name)}
-                                  fill
-                                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                                  sizes="33vw"
-                                  onError={(e) => {
-                                    const target = e.currentTarget as HTMLImageElement
-                                    if (target && !target.src.includes('Cleanser.jpg')) {
-                                      target.src = '/categories/Cleanser.jpg'
-                                    }
-                                  }}
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent" />
-                              </div>
-                              <span className="mt-1.5 text-center text-[11px] font-medium leading-tight text-gray-200 group-hover:text-gold transition-colors duration-300 line-clamp-2">
-                                <CmsRichText content={category.name} as="span" />
-                              </span>
-                            </Link>
-                          </div>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                </div>
-              </section>
-              </SectionReveal>
+                    {expanded && (
+                      <label className="category-filter">
+                        <Search size={18} />
+                        <input type="search" value={categorySearchQuery} placeholder="Search categories" aria-label="Search categories"
+                          onChange={(event) => setCategorySearchQuery(event.target.value)} />
+                      </label>
+                    )}
+                    <div className="category-list" id="category-list">
+                      {filteredCategories.map((cat) => (
+                        <Link key={cat.slug} href={'/products?category=' + encodeURIComponent(cat.slug)}>
+                          <span><Image src={cat.image} fill alt="" sizes="(max-width: 760px) 30vw, 180px" /></span>
+                          <CmsRichText content={cat.name} />
+                        </Link>
+                      ))}
+                    </div>
+                    {!filteredCategories.length && <p role="status">No matching categories.</p>}
+                  </div>
+                </section>
+                {newArrivals.length > 0 && (
+                  <section className="shop-width pb-12">
+                    <div className="shelf-heading">
+                      <h2>New Arrivals</h2>
+                      <Link className="flex items-center min-h-11 gap-2 text-sm text-[var(--champagne)]" href="/products?sort=newest">
+                        Shop all <ArrowRight size={18} />
+                      </Link>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-4">
+                      {newArrivals.map((product) => <ProductCard key={product.id} {...product} featured={false} />)}
+                    </div>
+                  </section>
+                )}
+              </div>
             )
           case 'home.bestSelling':
           case 'home.bestsellers':
@@ -1679,6 +1206,7 @@ export default function Home() {
               </SectionReveal>
             )
           case 'home.reviews':
+            if (!customerReviews.length) return null
             return (
               <SectionReveal key={section.id} showDivider>
                 <section className="py-8 sm:py-16 lg:py-20 px-4">
@@ -1686,21 +1214,21 @@ export default function Home() {
                   <div className="text-center mb-6 sm:mb-12">
                     <span className="inline-flex items-center gap-2.5 font-cinzel text-[10px] sm:text-xs tracking-[0.28em] text-gold/90 uppercase">
                       <span className="h-px w-5 bg-gold/50" />
-                      <CmsRichText content={reviewsData.eyebrow} fallback="Verified Love" as="span" />
+                      <CmsRichText content={useDemoReviews ? 'Demo reviews' : reviewsData.eyebrow} fallback="Customer Reviews" as="span" />
                       <span className="h-px w-5 bg-gold/50" />
                     </span>
                     <h2 className="font-playfair text-2xl sm:text-4xl md:text-5xl font-bold text-pearl mt-2 sm:mt-3">
-                      <CmsRichText content={reviewsData.title} fallback="Customer Reviews" as="span" />
+                      <CmsRichText content={useDemoReviews && reviewsData.title === defaultReviews.title ? 'Customer Reviews' : reviewsData.title} fallback="Customer Reviews" as="span" />
                     </h2>
                     <CmsRichText
-                      content={reviewsData.description}
+                      content={useDemoReviews && reviewsData.description === defaultReviews.description ? '' : reviewsData.description}
                       as="div"
                       className="mx-auto mt-1.5 sm:mt-3 max-w-2xl font-lora text-xs sm:text-base text-gray-400"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
-                    {customerReviews.map((review, index) => (
+                    {customerReviews.map((review: any, index: number) => (
                       <motion.div
                         key={`${review.name}-${index}`}
                         initial={{ opacity: 0, y: 20 }}
@@ -1723,7 +1251,7 @@ export default function Home() {
                             <div className="min-w-0">
                               <h3 className="font-playfair text-base sm:text-xl text-pearl truncate">{review.name}</h3>
                               <p className="mt-0.5 font-cinzel text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-gold/80">
-                                {review.location} · Verified Buyer
+                                {useDemoReviews ? 'Demo review' : review.location}
                               </p>
                             </div>
                           </div>
@@ -1736,19 +1264,24 @@ export default function Home() {
                           </div>
                         </div>
 
-                        <div className="relative mt-5 hidden sm:block overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
-                          <div className="relative aspect-[16/9]">
-                            <Image
-                              src={review.image}
-                              alt={`${review.name} beauty portrait`}
-                              fill
-                              className="object-cover opacity-75"
-                              sizes="(max-width: 1280px) 50vw, 33vw"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
+                        {useDemoReviews ? (
+                          <Link href={'/products/' + review.slug} className="mt-5 text-sm text-[var(--champagne)] hover:underline">
+                            {review.product} <ArrowRight className="inline" size={15} />
+                          </Link>
+                        ) : (
+                          <div className="relative mt-5 hidden sm:block overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+                            <div className="relative aspect-[16/9]">
+                              <Image
+                                src={review.image}
+                                alt={`${review.name} beauty portrait`}
+                                fill
+                                className="object-cover opacity-75"
+                                sizes="(max-width: 1280px) 50vw, 33vw"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
+                            </div>
                           </div>
-                        </div>
-
+                        )}
                         <span aria-hidden="true" className="mt-3 sm:mt-5 font-cormorant text-3xl sm:text-4xl leading-none text-gold/45">
                           “
                         </span>

@@ -8,6 +8,7 @@ const nextConfig = {
     optimizePackageImports: ['lucide-react', 'framer-motion', 'date-fns', 'recharts'],
   },
   images: {
+    qualities: [75, 90, 95],
     unoptimized: true,
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
